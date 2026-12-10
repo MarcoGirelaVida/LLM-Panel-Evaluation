@@ -1,0 +1,10 @@
+[workspace]
+authors = ["MarcoGirela <marcogirelavida@gmail.com>"]
+channels = ['conda-forge']
+name = "LLM-Panel-Evaluation"
+platforms = ['linux-64']
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]

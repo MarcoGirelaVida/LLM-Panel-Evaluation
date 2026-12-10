@@ -221,3 +221,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# Data: never commit raw or processed rows (Preference Dissection is CC-BY-NC-4.0 and gated)
+data/
+*.parquet
+*.arrow
+
+# Secrets
+.env.*
+*.token
+
+# LaTeX build files
+report/build/
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.synctex.gz
+report/*.fls
+report/*.fdb_latexmk
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
