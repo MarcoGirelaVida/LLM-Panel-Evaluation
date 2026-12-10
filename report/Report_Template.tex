@@ -1,0 +1,107 @@
+\documentclass{article}
+
+% if you need to pass options to natbib, use, e.g.:
+%     \PassOptionsToPackage{numbers, compress}{natbib}
+% before loading neurips_2026
+
+% ready for submission
+\usepackage[preprint]{neurips_2026}
+
+% to compile a preprint version, e.g., for submission to arXiv, add the
+% [preprint] option:
+%     \usepackage[preprint]{neurips_2026}
+
+% to compile a camera-ready version, add the [final] option, e.g.:
+%     \usepackage[final]{neurips_2026}
+
+% to avoid loading the natbib package, add option nonatbib:
+%    \usepackage[nonatbib]{neurips_2026}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage[colorlinks=true]{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+
+\title{Predicting Acceptance Probabilities\\ from Trivial Features}
+
+% The \author macro works with any number of authors. There are two commands
+% used to separate the names and addresses of multiple authors: \And and \AND.
+%
+% Using \And between authors leaves it to LaTeX to determine where to break the
+% lines. Using \AND forces a line break at that point. So, if LaTeX puts 3 of 4
+% authors names on the first line, and the last on the second line, try using
+% \AND instead of \And before the third author name.
+
+\author{%
+  Marco Girela Vida\\
+  Matrikelnummer 7601480\\
+  \texttt{marco.girela-vida@student.uni-tuebingen.de} \\
+  \And
+  Natalia Nieto Muñoz\\
+  Matrikelnummer 7636682\\
+  \AND
+  Sophie Marie Pelikan\\
+  Matrikelnummer 6095918\\
+  \And
+  Mario-Andrei Voicu\\
+  Matrikelnummer 7618479\\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  \emph{[Use this abstract to briefly explain what you are planning to do. Here is an example:]} We are planning to use the collection of \href{https://openreview-py.readthedocs.io/en/latest/getting_data.html}{all papers ever \emph{submitted} to the ICLR conference} to see how well paper acceptance can be predicted from trivial features, such as the paper's overall length, number of words or number of figures. We are planning to use logistic regression for this purpose.
+\end{abstract}
+
+You can find a detailed example and instructions on how to use this style file in the attached \texttt{neurips\_2026.tex} file. This includes instructions for how to lay out citations.
+
+The report is at most 4 pages. The Use of AI Tools section, the Statement of Contributions, the references and any appendices follow on additional pages; examiners are not required to read the appendices. If your analysis deviates from your preregistration, say where and why. Give the link to your repository and the tag of the submitted version here: \url{https://github.com/MarcoGirelaVida/LLM-Panel-Evaluation}, tag \texttt{submission}.
+
+\section{Section 1}
+\subsection{Subsectionheader}
+
+\section{Section 2}
+
+\section{Use of AI Tools}
+This section does not count towards the 4 pages. For every AI tool you used, give the tool, the model and its version (as the tool shows it), how you accessed it (free tier, paid subscription, university licence, API), who used it, and what for. Then say how you checked what it produced. If you used no AI tools, say so.
+
+\emph{Here is an example:}
+
+\begin{center}
+\small
+\begin{tabular}{lllll}
+\toprule
+Tool & Model & Access & Used by & Used for \\
+\midrule
+ChatGPT & GPT-5 & paid (ChatGPT Plus) & XX, AA & data cleaning, plots \\
+Claude Code & Claude Sonnet 4.5 & API, team budget & YY & refactoring the pipeline \\
+GitHub Copilot & default & free (GitHub Education) & all & code completion \\
+DeepL & --- & free tier & ZZ & translating documentation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+ChatGPT wrote a first version of the data-cleaning script; AA checked it against the raw files and corrected it, because it had silently dropped all rows with a missing age. Claude Code ran in our repository and changed files directly; YY reviewed every change before committing it and re-ran the analysis to confirm that the numbers in Table~1 did not change.
+
+\section{Statement of Contributions}
+This is the last section before the references.
+Name the specific tasks each team member did; AI tools go in the previous section. This section does not count towards the 4 pages.
+
+\emph{Here is an example:}
+
+XX performed the correlation analysis, organized the data and code for the processing of dataset1 and subdataset2, and created the scatter plot.
+YY created the random forest regression model, performed the data cleaning for the xyz analysis / xyz database, and created the bar charts to display the regression results.
+ZZ researched and collected the raw data, restructured the pipeline for the data analysis, and proof-read the draft for the final report.
+AA performed the data cleaning for dataset1, and performed the Ridge and Lasso regularization.
+All members of the group contributed to writing the report.
+
+\section*{References}
+
+\end{document}
