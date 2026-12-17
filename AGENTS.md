@@ -1,8 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-Instructions for the AI coding agent working in this repository. Read this file fully at the start of every session. Keep it short and current. When something here changes, update it in the same pull request.
+Instructions for any AI coding agent working in this repository (Claude Code, Codex, Cursor and others read this file). Read this file fully at the start of every session. Keep it short and current. When something here changes, update it in the same pull request.
 
 ## 1. What this project is
 
@@ -11,16 +9,16 @@ This is the course project of group 32 in **Data Literacy** (University of Tübi
 In plain words: chatbots are compared by asking people which of two answers is better. People are slow and expensive, so cheap LLM "judges" are used instead, but judges are biased. Prediction-powered inference (PPI) uses a few human votes to correct the judge's bias. The result is still unbiased, but more precise than the humans alone would give. Dorner, Nastl & Hardt (ICLR 2025) proved that **one** judge that is no more accurate than the models it grades can at most halve the number of human votes you need ("twice the data"). We test whether a **committee** of many weak judges (32 in our main dataset) saves more human votes than the best single judge, and whether it gets near or past that factor of two. We also measure how much two things hold it back: judges making the same mistakes, and a single noisy human vote used as the truth.
 
 Read these next, in this order:
-1. `docs/project-brief.md`: motivation, the maths in plain words, data, planned design, open decisions, dates.
-2. `docs/literature-review.md`: what is already published, how novel this is, what results to expect.
-3. `docs/preregistration.md`: **once it exists, it fixes the analysis plan.** It does not exist yet as of 10 Dec 2026.
-4. `docs/analysis-log.md`: what has been tried so far.
+1. `docs/AI/project-brief.md`: motivation, the maths in plain words, data, planned design, open decisions, dates.
+2. `docs/AI/literature-review.md`: what is already published, how novel this is, what results to expect.
+3. `README.md`: **the preregistration (committed 18 Dec 2026). It fixes the hypothesis and the analysis plan.**
+4. `docs/AI/analysis-log.md`: what has been tried so far.
 
 ## 2. Current status (keep this section up to date)
 
 - **10 Dec 2026:** the pitch is done. Nothing has been analysed in this repository yet. An informal look at the main dataset was done earlier, outside the repo (see the brief, section 6). The preregistration must disclose it.
 - **Next deadline: Fri 18 Dec 2026.** By then this repository must be public and hold a `README.md` with the question, dataset, scope and repository URL, agreed with the TA and also submitted on ILIAS. The topic is locked from then on.
-- A one-page preregistration (`docs/preregistration.md`) must be committed **before** any confirmatory analysis.
+- **17–18 Dec 2026:** `README.md` written; it is the preregistration. Once it is committed, its hypothesis, planned analysis and "what would prove us wrong" are fixed. Any change needs a log entry and must be explained in the report.
 
 ## 3. This is an AI-first project
 
@@ -51,14 +49,14 @@ Most code in this repository is written by AI agents (you), directed and reviewe
   - each module opens with a short docstring saying what it does and why;
   - non-obvious statistics gets a comment in plain words plus the formula or paper section it implements.
 - Each PR description says: what changed, why, how it was tested, and anything you are unsure about.
-- Add an entry to `docs/analysis-log.md` in the same PR (section 4).
+- Add an entry to `docs/AI/analysis-log.md` in the same PR (section 4).
 - Keep commits attributed to the AI tool that wrote them (e.g. a `Co-Authored-By` line), so the team can write the AI statement later.
 - Review your own diff before asking for review: run `pixi run lint`, `pixi run typecheck` and `pixi run test`, and reread it for statistical mistakes (section 6).
 
 ## 4. Course rules (non-negotiable)
 
-- **Preregistration first.** No confirmatory analysis before `docs/preregistration.md` is committed. Exploratory work is allowed, but label it exploratory in code, the log and the report. If the analysis departs from the preregistration, log where and why. The report must say so too.
-- **Analysis log** (`docs/analysis-log.md`, newest entry first): what was tried, what failed, and **what an AI tool got wrong and how it was caught**. Be honest about your own mistakes; this log is shared with the TA.
+- **Preregistration first.** No confirmatory analysis before the preregistration (`README.md`) is committed. Exploratory work is allowed, but label it exploratory in code, the log and the report. If the analysis departs from the preregistration, log where and why. The report must say so too.
+- **Analysis log** (`docs/AI/analysis-log.md`, newest entry first): what was tried, what failed, and **what an AI tool got wrong and how it was caught**. Be honest about your own mistakes; this log is shared with the TA.
 - **AI statement:** the report must list every AI tool, model and version, how it was accessed, who used it, for what, and how its output was checked. Record in the log which model you are when you contribute.
 - **Start simple:** try a linear model or plain baseline before anything fancier. More methods do not mean a better grade.
 - **Originality:** code is checked for originality. Copy no notebooks from Kaggle or elsewhere. Cite any borrowed snippet in a comment.
@@ -74,7 +72,7 @@ Most code in this repository is written by AI agents (you), directed and reviewe
   - The repo is public: **commit download scripts and derived summary statistics only, never raw rows.**
 - **MT-Bench human judgments** (verification data), `lmsys/mt_bench_human_judgments`: open, CC-BY-4.0.
 - `data/` is git-ignored. Raw downloads go to `data/raw/`, processed tables to `data/processed/`.
-- Column names, label values and quirks of both datasets are in `docs/project-brief.md`, section 6.
+- Column names, label values and quirks of both datasets are in `docs/AI/project-brief.md`, section 6.
 
 ## 6. Statistical rules for this project (easy to get wrong)
 
@@ -90,18 +88,19 @@ Most code in this repository is written by AI agents (you), directed and reviewe
 
 - The students make research decisions: question, hypotheses, thresholds, which committee rules. Offer options with a recommendation and don't decide silently. Implementation choices are yours: say what you chose and why in the PR.
 - Explain in plain words, with a concrete example first and the formula after.
-- **Never invent numbers, papers or citations.** Check every citation against its source. The arXiv IDs in `docs/literature-review.md` were checked on 10 Dec 2026. Most 2026 papers there are unreviewed preprints.
+- **Never invent numbers, papers or citations.** Check every citation against its source. The arXiv IDs in `docs/AI/literature-review.md` were checked on 10 Dec 2026. Most 2026 papers there are unreviewed preprints.
 - Mark anything you haven't verified as unverified.
 
 ## 8. Repository layout (proposed; update when it changes)
 
 ```
-README.md             course README (question, dataset, scope, URL)
-CLAUDE.md             this file
+README.md             course README and preregistration
+AGENTS.md             this file (agent instructions; Claude Code, Codex and others read it)
 pixi.toml, pixi.lock  environment and tasks
 pyproject.toml        package metadata + ruff/type-checker/pytest config
 .pre-commit-config.yaml, .github/workflows/ci.yml
-docs/                 project-brief.md, literature-review.md, preregistration.md, analysis-log.md
+docs/AI/              project-brief.md, literature-review.md, analysis-log.md
+docs/notes.md         informal meeting notes
 data/                 git-ignored: raw/, processed/
 src/judgecommittee/   data.py (load + validate), estimators.py (classical, PPI, PPI++, committee),
                       committees.py (majority, vote share, top-k, cross-fitted ridge), simulate.py
