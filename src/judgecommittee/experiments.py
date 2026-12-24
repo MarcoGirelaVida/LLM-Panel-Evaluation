@@ -213,7 +213,7 @@ def all_committees(run: Run, draws: int = 400) -> list[Block]:
         blocks.bars(
             "Gain over the baseline",
             bar_rows,
-            "times more votes saved than the baseline",
+            "worth of a vote compared with the baseline",
             0.85,
             (1.0, "same as the baseline"),
         ),

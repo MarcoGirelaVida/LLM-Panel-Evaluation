@@ -15,9 +15,9 @@ from judgecommittee import blocks
 from judgecommittee.blocks import Block
 from judgecommittee.data import RAW, mtbench_table
 from judgecommittee.engine import Outcome
-from judgecommittee.estimators import Array, saving_factor
+from judgecommittee.estimators import Array
 from judgecommittee.experiments import Run, experiment, interval
-from judgecommittee.theory import AGREEMENT_FOR_TWICE, second_person
+from judgecommittee.theory import AGREEMENT_FOR_TWICE, saving_from_agreement
 
 BEST = "gpt-4-1106-preview"
 WORTH = "what 100 human votes are worth"
@@ -26,7 +26,7 @@ EVERYTHING = ("checklist", "layout", "opponent")
 
 
 def paired(a: Outcome, b: Outcome) -> dict[str, float | None]:
-    """How many times more votes `a` saves than `b`, with its interval.
+    """How many times more a human vote is worth with `a` than with `b`, with its interval.
 
     Both must grade the same chatbots on the same pairs. Then they also share the bootstrap samples,
     so the interval is about the difference and not about the luck of the questions.
@@ -83,9 +83,11 @@ def extra_information(run: Run, draws: int = 400) -> list[Block]:
     one, best = found["GPT-4: vote and checklist"], found["32 judges: all extra information"]
     return [
         blocks.text(
-            "One good judge with a checklist against 32 judges with one vote each: "
-            f"{in_words(paired(one, votes))}. All extra information on top of the 32 votes: "
-            f"{in_words(paired(best, votes))}."
+            "GPT-4's vote and checklist, compared with the votes of 32 judges: "
+            f"{in_words(paired(one, votes))}. That is one of seven comparisons in the table, so "
+            "read an interval that ends close to zero as “about as good”. All extra information on "
+            f"top of the 32 votes: {in_words(paired(best, votes))}. The checklist also costs more: "
+            "it takes several more questions to GPT-4 for every pair."
         ),
         blocks.bars("What 100 human votes are worth", rows, WORTH, 100, TWICE),
         blocks.table(
@@ -96,9 +98,19 @@ def extra_information(run: Run, draws: int = 400) -> list[Block]:
     ]
 
 
-# How often each of two experts agrees with the crowd, in two samples of about 160 Chatbot Arena
-# pairs each: table "agreement-rate" in Chiang et al. (2024), arXiv 2403.04132.
-EXPERTS = (0.728, 0.738, 0.778, 0.831)
+# A check in which experts voted again on Chatbot Arena pairs: Chiang et al. (2024), arXiv
+# 2403.04132, tables "agreement-rate" and "gpt-4-turbo-win-rate". 160 pairs per opponent.
+# opponent: (win rate of GPT-4-Turbo by the crowd, {judge: (its win rate by the judge, agreement)})
+ARENA_CHECK = {
+    "GPT-3.5": (
+        0.763,
+        {"expert 1": (0.825, 0.738), "expert 2": (0.894, 0.831), "GPT-4": (0.794, 0.756)},
+    ),
+    "Llama-2-13b": (
+        0.812,
+        {"expert 1": (0.894, 0.728), "expert 2": (0.869, 0.778), "GPT-4": (0.788, 0.756)},
+    ),
+}
 
 
 @experiment("Why not twice the data?", uses_setup=False, minutes=0.2)
@@ -127,21 +139,14 @@ def why_not_twice(run: Run) -> list[Block]:
         )
         for a in (0.70, 0.75, 0.80, 0.85)
     ]
-    people: list[dict[str, Any]] = [
+    check: list[dict[str, Any]] = [
         {
-            "label": f"an expert who agrees on {100 * a:.0f}%",
-            "role": "plain",
-            "value": 100 * (second_person(a) or 1),
+            "label": f"{judge}, pairs against {opponent}",
+            "role": "baseline" if judge == "GPT-4" else "plain",
+            "value": 100 * saving_from_agreement(agreement, win_rate, judge_win_rate),
         }
-        for a in EXPERTS
-    ]
-    machines = [
-        {"label": name, "role": role, "value": 100 / (1 - r2 / 100)}
-        for name, role, r2 in (
-            ("best single judge", "baseline", best),
-            ("32 judges", "committee", committee),
-            ("32 judges and extra information", "committee", extras),
-        )
+        for opponent, (win_rate, judges) in ARENA_CHECK.items()
+        for judge, (judge_win_rate, agreement) in judges.items()
     ]
     data = run.engine.data.votes
     agreement = max(float((v == data.human).mean()) for v in data.judges.T)
@@ -164,25 +169,24 @@ def why_not_twice(run: Run) -> list[Block]:
         ),
         blocks.text(
             "How much of the last part is noise? Our data has one vote per pair, so it can't tell. "
-            "In a published check of Chatbot Arena votes, experts agreed with the crowd on 73 to "
-            "83% of the pairs (Chiang et al. 2024). This is what different values would mean, if "
-            "half of the answers win."
+            "This is what different values would mean, if half of the answers win."
         ),
         blocks.numbers(noise),
         blocks.text(
             "Is doubling a fair demand? A yes/no judge must agree with people on at least "
-            f"{100 * AGREEMENT_FOR_TWICE:.0f}% of the pairs to double the data. Our best judge "
-            f"agrees on {100 * agreement:.0f}%. Even a second person as the judge would hardly do "
-            "it:"
+            f"{100 * AGREEMENT_FOR_TWICE:.0f}% of the pairs to double the data, and on more if one "
+            f"side wins most of the time. Our best judge agrees on {100 * agreement:.0f}%. In a "
+            "published check where experts voted again on Arena pairs, the experts would not have "
+            "doubled the data either:"
         ),
         blocks.bars(
-            "What 100 human votes are worth, by who judges",
-            people + machines,
+            "What 100 votes of the crowd are worth, with an expert or GPT-4 as the judge",
+            check,
             WORTH,
             100,
             TWICE,
-            "Experts: from their agreement with the crowd in Chiang et al. (2024), if half of the "
-            "answers win. Judges: measured on our data.",
+            "From two tables in Chiang et al. (2024). 160 pairs per opponent, so every value is "
+            "uncertain. All pairs grade GPT-4-Turbo, which wins about 80% of them.",
         ),
     ]
 
@@ -214,7 +218,8 @@ def strong_and_weak(run: Run, draws: int = 400) -> list[Block]:
             f"{correlation:+.2f}. Close to -1 would mean that strong chatbots save less, and 0 "
             "that there is no relation. The proof only covers chatbots that win at least as often "
             f"as the judge agrees with people. With the best judge for each chatbot, that is "
-            f"{covered} of {len(points)}. No proof keeps the others below twice the data."
+            f"{covered} of {len(points)}. For the others, a committee could pass twice the data "
+            "without contradicting the proof."
         ),
         blocks.bars("Weak against strong chatbots", rows, WORTH, 100, TWICE),
         blocks.dots(
@@ -239,78 +244,110 @@ MTBENCH_CHATBOTS = (
     "llama-13b",
 )
 
+ONE_EXPERT_DECIDED = "one expert, only GPT-4's undecided pairs kept"  # the closest to our own data
+
+
+def weighted_saving(human: Array, judge: Array, weight: Array) -> float:
+    """τ = 1 / (1 - ρ²), where every row counts `weight` times."""
+    w = weight / weight.sum()
+    h, j = human - w @ human, judge - w @ judge
+    spread = (w @ h**2) * (w @ j**2)
+    return float(1 / (1 - (w @ (h * j)) ** 2 / spread)) if spread > 0 else 1.0
+
 
 def mtbench_variants(
-    votes: Sequence[Sequence[float]], gpt4: Array, side: Array
+    votes: Sequence[Sequence[float]], gpt4: Array, side: Array, weight: Array | None = None
 ) -> dict[str, float]:
     """τ of GPT-4 for one chatbot, for different ways to treat undecided pairs and several votes.
 
     votes   for every pair the votes of all experts (+1, -1, or 0 for undecided)
     gpt4    GPT-4's vote
     side    +1 if the chatbot gave answer A, else -1
+    weight  how often the pair counts (for the bootstrap)
+
+    "One expert" is a random one of the pair's experts. Instead of drawing one many times, every
+    expert's vote counts as a row with weight 1 / (number of experts), which gives the average.
     """
-    majority = np.array([np.sign(sum(v)) for v in votes]) * side
-    judge = gpt4 * side
-    decided, both = majority != 0, (majority != 0) & (judge != 0)
-    rng = np.random.default_rng(0)
-    single: dict[str, list[float]] = {"both": [], "human": [], "all": []}
-    for _ in range(200):  # draw one of the experts for every pair, many times
-        one = np.array([v[int(rng.integers(len(v)))] for v in votes]) * side
-        single["both"].append(
-            saving_factor(one[(one != 0) & (judge != 0)], judge[(one != 0) & (judge != 0)])
-        )
-        single["human"].append(saving_factor(one[one != 0], judge[one != 0]))
-        single["all"].append(saving_factor(one, judge))
+    weight = np.ones(len(gpt4)) if weight is None else weight
+    experts = np.array([len(v) for v in votes])
+    pair = np.repeat(np.arange(len(votes)), experts)
+    judge, majority = gpt4 * side, np.array([np.sign(sum(v)) for v in votes]) * side
+    one, share = np.concatenate([np.asarray(v) for v in votes]) * side[pair], weight / experts
+
+    def by_majority(keep: Any) -> float:
+        return weighted_saving(majority[keep], judge[keep], weight[keep])
+
+    def by_one(keep: Any) -> float:
+        return weighted_saving(one[keep], judge[pair][keep], share[pair][keep])
+
     return {
-        "majority of experts, undecided pairs dropped": saving_factor(majority[both], judge[both]),
-        "one expert, undecided pairs dropped": float(np.mean(single["both"])),
-        "majority, only GPT-4's undecided pairs kept": saving_factor(
-            majority[decided], judge[decided]
-        ),
-        "one expert, only GPT-4's undecided pairs kept": float(np.mean(single["human"])),
-        "one expert, all pairs kept": float(np.mean(single["all"])),
+        "majority of experts, undecided pairs dropped": by_majority((majority != 0) & (judge != 0)),
+        "one expert, undecided pairs dropped": by_one((one != 0) & (judge[pair] != 0)),
+        "majority, only GPT-4's undecided pairs kept": by_majority(majority != 0),
+        ONE_EXPERT_DECIDED: by_one(one != 0),
+        "one expert, all pairs kept": by_one(slice(None)),
     }
 
 
 @experiment("Why does MT-Bench look better?", uses_setup=False, minutes=0.1)
-def mtbench(run: Run) -> list[Block]:
+def mtbench(run: Run, draws: int = 400) -> list[Block]:
     """Dorner et al. (2025) report that GPT-4 nearly doubles the votes for some chatbots on
     MT-Bench. They take the majority of several experts and drop every pair on which the experts or
     GPT-4 are undecided. What remains if one of these choices changes?"""
     if not (RAW / "mtbench_human.parquet").exists():
         return [blocks.text("This study needs the MT-Bench files. Run `pixi run data` first.")]
     pairs = mtbench_table()
-    rows: dict[str, dict[str, float]] = {}
+    questions, question = np.unique(pairs["question_id"], return_inverse=True)
+    rng = np.random.default_rng(0)
+    # Row 0: every question once. The others: whole questions drawn with replacement.
+    counts = np.vstack(
+        [
+            np.ones(len(questions)),
+            rng.multinomial(len(questions), [1 / len(questions)] * len(questions), draws),
+        ]
+    ).astype(np.float64)
+    results: list[Array] = []  # chatbots × draws × variants
     for i, name in enumerate(MTBENCH_CHATBOTS):
-        own = pairs[(pairs["model_a"] == name) | (pairs["model_b"] == name)]
+        chosen = ((pairs["model_a"] == name) | (pairs["model_b"] == name)).to_numpy()
+        own = pairs[chosen]
         side = np.where(own["model_a"] == name, 1.0, -1.0)
-        rows[name] = mtbench_variants(own["experts"].tolist(), own["gpt4"].to_numpy(), side)
+        experts, gpt4 = own["experts"].tolist(), own["gpt4"].to_numpy()
+        found = [mtbench_variants(experts, gpt4, side, c[question[chosen]]) for c in counts]
+        variants = list(found[0])
+        results.append(np.array([list(f.values()) for f in found]))
         run.progress(i + 1, len(MTBENCH_CHATBOTS), name)
-    variants = list(rows[MTBENCH_CHATBOTS[0]])
-    average = {v: float(np.exp(np.mean([np.log(r[v]) for r in rows.values()]))) for v in variants}
-    arena = run.engine.run(replace(run.setup, voting="average", members="best", k=1))
+    taus = np.array(results)
+    average = {v: Outcome.average(taus[:, 0, k], taus[:, 1:, k].T) for k, v in enumerate(variants)}
+    arena = run.engine.run(replace(run.setup, voting="average", members="best", k=1), draws)
     bars: list[dict[str, Any]] = [
-        {"label": v, "role": "committee", "value": 100 * average[v]} for v in variants
+        {"label": v, "role": "committee", **interval(average[v], 100)} for v in variants
     ]
     bars.append(
         {
             "label": "best judge on our data",
             "role": "baseline",
-            "value": 100 * (arena.baseline["value"] or 1),
+            **interval(arena.baseline, 100),
         }
     )
     dropped = float((pairs["experts"].map(sum) * pairs["gpt4"] == 0).mean())
+    first, last = average[variants[0]]["value"] or 1, average[variants[-1]]["value"] or 1
     return [
         blocks.text(
             f"{100 * dropped:.0f}% of the pairs are undecided and are dropped in the published "
             "numbers, which leaves the easier ones. With one expert per pair and no pair dropped, "
-            f"the average falls from {100 * average[variants[0]]:.0f} to "
-            f"{100 * average[variants[-1]]:.0f}."
+            f"the average falls from {100 * first:.0f} to {100 * last:.0f}."
         ),
-        blocks.bars("GPT-4 as a judge, average over six chatbots", bars, WORTH, 100, TWICE),
+        blocks.bars(
+            "GPT-4 as a judge, average over six chatbots",
+            bars,
+            WORTH,
+            100,
+            TWICE,
+            f"Our data has no undecided human votes, so compare it with “{ONE_EXPERT_DECIDED}”.",
+        ),
         blocks.table(
             "Every chatbot (saving factor τ)",
             ["chatbot", *variants],
-            [[name, *r.values()] for name, r in rows.items()],
+            [[n, *taus[i, 0].tolist()] for i, n in enumerate(MTBENCH_CHATBOTS)],
         ),
     ]

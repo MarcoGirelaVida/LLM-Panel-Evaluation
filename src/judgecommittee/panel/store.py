@@ -31,6 +31,10 @@ def code_version() -> str:
     return commit + ("+" if changed else "")
 
 
+# Read once at the start, because that is the code which computes the results.
+CODE = code_version()
+
+
 class Store:
     def __init__(self, folder: Path) -> None:
         self.folder = folder
@@ -53,7 +57,7 @@ class Store:
             "created": now.isoformat(timespec="seconds"),
             "note": "",
             "starred": False,
-            "code": code_version(),
+            "code": CODE,
             "setup": setup.shown(),
             "changes": setup.changes(),
             **content,

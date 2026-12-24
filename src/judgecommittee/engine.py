@@ -115,7 +115,7 @@ class Outcome:
 
     @property
     def gain(self) -> dict[str, float | None]:
-        """How many times more votes the committee saves than the baseline."""
+        """How many times more a human vote is worth with the committee than the baseline."""
         draws = None
         if self.draws_tau is not None and self.draws_baseline is not None:
             draws = self.draws_tau / self.draws_baseline

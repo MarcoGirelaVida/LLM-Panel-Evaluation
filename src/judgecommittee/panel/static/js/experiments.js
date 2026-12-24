@@ -52,7 +52,7 @@ export function page(main, [wanted]) {
     put(body, h('section', { class: 'card stack' }, h('div', {}, h('h2', {}, e.name), h('p', { class: 'muted', style: { 'max-width': '75ch', 'margin-top': '4px' } }, e.help)), form), result)
     const show = () => {
       const r = keep[e.name]
-      put(result, r ? h('div', { class: 'stack' }, drawBlocks(r.blocks), h('p', { class: 'small muted' }, 'Saved as ', h('a', { href: `#/runs/${r.id}` }, r.id), `, ${when(r.created)}, took ${seconds(r.seconds)}.`)) : h('div', { class: 'card empty' }, 'No result yet. Press Run.'))
+      put(result, r ? h('div', { class: 'stack' }, r.changes?.length > 0 && h('p', {}, h('span', { class: 'badge explore' }, 'Changed setup'), ' ', r.changes.map(c => `${c.label}: ${c.here}`).join(', '), '.'), drawBlocks(r.blocks), h('p', { class: 'small muted' }, 'Saved as ', h('a', { href: `#/runs/${r.id}` }, r.id), `, ${when(r.created)}, took ${seconds(r.seconds)}.`)) : h('div', { class: 'card empty' }, 'No result yet. Press Run.'))
     }
     if (keep[e.name]) return show()
     put(result, h('p', { class: 'muted' }, 'Looking for an earlier result…'))

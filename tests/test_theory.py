@@ -73,10 +73,10 @@ def test_agreement_needed_for_twice_the_data():
     assert theory.best_yes_no(a, 0.5) < 0.49  # most win rates need more than that
 
 
-def test_second_person():
-    """Two people drawn from the same crowd, in a world where half of the answers win."""
+def test_saving_from_three_printed_shares():
     rng = np.random.default_rng(1)
-    p = rng.choice([0.1, 0.3, 0.7, 0.9], 400_000)
-    one, two = np.where(rng.random((2, len(p))) < p, 1, -1)
-    tau = 1 / (1 - np.corrcoef(one, two)[0, 1] ** 2)
-    assert theory.second_person(float((one == two).mean())) == pytest.approx(tau, abs=0.01)
+    person = np.where(rng.random(200_000) < 0.7, 1, -1)
+    judge = np.where(rng.random(200_000) < 0.8, person, 1)
+    tau = 1 / (1 - np.corrcoef(person, judge)[0, 1] ** 2)
+    shares = ((person == judge).mean(), (person > 0).mean(), (judge > 0).mean())
+    assert theory.saving_from_agreement(*map(float, shares)) == pytest.approx(tau)

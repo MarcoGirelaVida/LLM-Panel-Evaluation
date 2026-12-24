@@ -11,10 +11,10 @@ export function page(main, [part]) {
       h('p', {}, 'The question of the project: can a committee of judges make them worth 200, twice the data? And does it beat the best single judge?')),
     card('words', 'Words', h('dl', {}, [
       ['Saving factor τ', 'What one human vote is worth. τ = 1.39 means that 100 votes are worth 139. τ = 1 / (1 − R²), where R² is the share of the human votes’ spread that the judges can predict.'],
-      ['Gain', 'τ of the committee divided by τ of the baseline. +9% means that the committee saves 9% more votes than the baseline.'],
+      ['Gain', 'τ of the committee divided by τ of the baseline. +9% means that each human vote is worth 9% more with the committee than with the baseline.'],
       ['95% interval', 'How far the result moves if we had drawn other questions. If the interval of the gain includes 0%, the difference may be luck.'],
-      ['Preregistered', 'Decided and published before looking at the results. Everything else is exploratory: good for ideas, weak as evidence.'],
-      ['Learn from other chatbots', 'Weights for grading GPT-4 come only from pairs without GPT-4. So no human vote is used twice.'],
+      ['Preregistered', 'Decided and published before the main analysis. (The agreement of single judges had been looked at before.) Everything else is exploratory: good for ideas, weak as evidence.'],
+      ['Learn from other chatbots', 'Weights for grading GPT-4 come only from pairs without GPT-4. So no human vote is used twice. But it needs about 4,600 votes on other chatbots. Choose “The same few votes” to see what remains without them.'],
       ['Ridge', 'A regression that finds the weights which predict the human vote best, pulled towards zero so that it doesn’t learn noise.'],
       ['Log-odds', 'Each judge’s weight comes from its own agreement with people, as if all judges made their mistakes independently.'],
       ['Extra information', 'What the ridge rule may use besides the votes: GPT-4’s checklist for both answers, their length and layout, and who the opponent is. Exploratory.'],

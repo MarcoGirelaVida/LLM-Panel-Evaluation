@@ -235,3 +235,25 @@ def test_the_examples_in_the_guide_work(panel):
             del RULES[name]
         for name in set(EXPERIMENTS) - before[1]:
             del EXPERIMENTS[name]
+
+
+def test_experiments_that_ignore_the_lab_really_do(panel):
+    """The page says so next to them. A setup with flipped votes must not leak into the result."""
+    ask = {"name": "Why not twice the data?", "arguments": {}}
+    strange = {"noise": 30, "baseline": "answer length"}
+    runs = [
+        finish(panel, panel.post("/api/experiment", json={"setup": s, **ask}).json())["result"]
+        for s in ({}, strange)
+    ]
+    plain, other = (panel.get(f"/api/runs/{r['id']}").json() for r in runs)
+    assert other["changes"] == []
+    assert other["blocks"] == plain["blocks"]
+
+
+def test_result_says_how_many_votes_the_weights_need(panel):
+    result = panel.post("/api/evaluate", json={"setup": QUICK}).json()
+    assert result["learned_from"] == pytest.approx(
+        5240 - np.mean([c["pairs"] for c in result["chatbots"]])
+    )
+    few = panel.post("/api/evaluate", json={"setup": {**QUICK, "learn_from": "cheating"}}).json()
+    assert few["learned_from"] is None

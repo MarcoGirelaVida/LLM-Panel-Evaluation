@@ -60,3 +60,17 @@ def test_mtbench_variants_on_made_up_experts():
     both = (majority != 0) & (judge != 0)
     by_hand = saving_factor((majority * side)[both], (judge * side)[both])
     assert found[names[0]] == pytest.approx(by_hand)
+
+
+def test_one_expert_is_the_average_over_the_experts():
+    """The weights give the same as drawing a random expert for every pair, many times."""
+    rng = np.random.default_rng(5)
+    judge = rng.choice([-1.0, 1.0], 3000)
+    votes = [np.where(rng.random(1 + i % 3) < 0.8, j, -j).tolist() for i, j in enumerate(judge)]
+    side = rng.choice([-1.0, 1.0], 3000)
+    drawn = [
+        saving_factor(np.array([v[rng.integers(len(v))] for v in votes]) * side, judge * side)
+        for _ in range(100)
+    ]
+    exact = mtbench_variants(votes, judge, side)["one expert, all pairs kept"]
+    assert exact == pytest.approx(np.mean(drawn), rel=0.01)

@@ -38,7 +38,7 @@ from judgecommittee.extras import extra_information
 from judgecommittee.judges import describe
 from judgecommittee.panel.jobs import Job, Jobs
 from judgecommittee.panel.pairs import SHOW, PairReader
-from judgecommittee.panel.store import ROOT, Store, code_version, log_entry
+from judgecommittee.panel.store import CODE, ROOT, Store, log_entry
 from judgecommittee.setup import GROUPS, PREREGISTERED, Setup, controls
 from judgecommittee.simulate import World, as_file_table, make_votes
 from judgecommittee.votes import Votes
@@ -149,6 +149,10 @@ def summary(engine: Engine, outcome: Outcome) -> Json:
         verdict = "worse"
     else:
         verdict = "unclear"
+    data, learned_from = engine.slice_of(outcome.setup), None
+    if outcome.setup.learn_from == "other chatbots":  # human votes behind the weights, on average
+        used = [data.pairs - len(data.own[data.names.index(c)]) for c in outcome.chatbots]
+        learned_from = float(np.mean(used))
     result: Json = clean(
         {
             "committee": outcome.committee,
@@ -159,7 +163,8 @@ def summary(engine: Engine, outcome: Outcome) -> Json:
             "voters": voters,
             "extras": extras,
             "ahead": int((outcome.tau > outcome.tau_baseline).sum()),
-            "pairs": engine.slice_of(outcome.setup).pairs,
+            "pairs": data.pairs,
+            "learned_from": learned_from,
             "changes": outcome.setup.changes(),
         }
     )
@@ -215,7 +220,7 @@ def create_app(table: pd.DataFrame, runs_folder: Path, demo: bool = False) -> Fa
             {
                 "demo": demo,
                 "started": STARTED,
-                "code": code_version(),
+                "code": CODE,
                 "pairs": len(votes),
                 "groups": GROUPS,
                 "controls": controls(),
@@ -293,7 +298,8 @@ def create_app(table: pd.DataFrame, runs_folder: Path, demo: bool = False) -> Fa
         setup: Json = Body(), name: str = Body(), arguments: Json = Body({})
     ) -> Json:
         chosen = EXPERIMENTS[name]
-        base = read(setup)
+        # Some experiments always start from the preregistered setup, whatever the Lab shows.
+        base = read(setup) if chosen.uses_setup else PREREGISTERED
         known = {a["name"]: a["default"] for a in chosen.arguments}
         given = {
             k: tuple(v) if isinstance(known[k], tuple) else type(known[k])(v)

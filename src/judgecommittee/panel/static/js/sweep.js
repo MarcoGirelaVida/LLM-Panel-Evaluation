@@ -51,7 +51,7 @@ export function sweepCard(sweep, rows, metric, base = setup()) {
   const reference = metric === 'gain' ? [1, 'same as the baseline'] : [2, 'twice the data']
   const card = chartCard({
     title: `${c.label}${split ? `, for each ${split.label.toLowerCase()}` : ''}`, name: `sweep-${sweep.name}-${metric}`,
-    note: `${metric === 'gain' ? 'How many more votes the committee saves than the baseline.' : ''}${good.some(r => r[part].low != null) ? ' Pale bands are 95% intervals.' : ''}`.trim(),
+    note: `${metric === 'gain' ? 'How much more a human vote is worth with the committee than with the baseline.' : ''}${good.some(r => r[part].low != null) ? ' Pale bands are 95% intervals.' : ''}`.trim(),
     legend: series.length > 1 ? series.map(a => [a.name, a.colour, isNumber ? 'line' : '']) : [],
     extra: metric === 'worth' && h('label', { class: 'switch small' }, h('input', { type: 'checkbox', onchange: e => { far = e.target.checked; card.update() } }), 'Show twice the data'),
     draw: w => {

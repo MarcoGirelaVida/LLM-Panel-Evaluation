@@ -24,7 +24,7 @@ export function verdictBox(result, waiting) {
   }
   const range = `95% interval ${plus(gain.low)} to ${plus(gain.high)}`
   const [name, sign, text] = {
-    better: ['Better than the baseline. ', 'yes', `It saves ${plus(gain.value).slice(1)} more votes (${range}).`],
+    better: ['Better than the baseline. ', 'yes', `Each human vote is worth ${plus(gain.value).slice(1)} more (${range}).`],
     worse: ['Worse than the baseline. ', 'no', `Difference ${plus(gain.value)} (${range}).`],
     unclear: ['No clear difference. ', 'unclear', `${plus(gain.value)}, but the ${range} includes zero.`],
   }[verdict]
@@ -171,7 +171,8 @@ export function page(main) {
     if (!result) return
     put(headline, h('b', { class: 'num' }, problem ? '–' : worth(result.committee.value)), h('span', {}, problem ? 'No result for this setup. Below you still see the one before it.' : [
       unit.votes ? '100 human votes are worth this many with your committee. ' : 'is the saving factor τ of your committee. ',
-      `With the baseline: ${worth(result.baseline.value)}.`]))
+      `With the baseline: ${worth(result.baseline.value)}.`,
+      result.learned_from && ` The weights come from ${Math.round(result.learned_from).toLocaleString('en')} other human votes.`]))
     put(verdict, problem ? '' : verdictBox(result, waiting))
     heroCard.update(); seatsCard.update(); chatbotsCard.update()
     drawTrail(); drawInside()
@@ -184,7 +185,7 @@ export function page(main) {
       h('span', {}, 'Differs from the preregistration in ', different.map((n, i) => [i ? ', ' : '', h('b', {}, info.control[n].label.toLowerCase())]), '.'),
       h('button', { class: 'quiet', onclick: reset, title: 'Shortcut: R' }, 'Back to the preregistration'),
       tried > 5 && h('span', { class: 'muted' }, `You have tried ${tried} setups. The best of many looks better than it is.`),
-    ] : [h('span', { class: 'badge prereg' }, icon('yes'), 'Preregistered setup'), h('span', { class: 'muted' }, 'Exactly the analysis that the group promised in the README.')]).flat())
+    ] : [h('span', { class: 'badge prereg' }, icon('yes'), 'Preregistered setup'), h('span', { class: 'muted' }, 'The README fixes the idea. The details, such as at least 400 pairs per chatbot, were fixed in the pilot log before the main analysis.')]).flat())
     notice.querySelectorAll('svg').forEach(n => { n.style.width = n.style.height = '16px' })
   }
 

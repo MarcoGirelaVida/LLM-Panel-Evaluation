@@ -52,8 +52,8 @@ def saving(r2: float) -> float | None:
     return None if r2 >= 1 else 1 / (1 - r2)
 
 
-# A yes/no judge that agrees with people on fewer pairs than this can't double the data, whatever
-# the chatbot's win rate. About 82.8%. Proof in docs/AI/pilot/theory.md.
+# A yes/no judge that agrees with people on fewer pairs than this (but at least half) can't double
+# the data, whatever the chatbot's win rate. About 82.8%. Proof in docs/AI/pilot/theory.md.
 AGREEMENT_FOR_TWICE = 2 * (2**0.5 - 1)
 
 
@@ -69,12 +69,16 @@ def best_yes_no(agreement: float, win_rate: float) -> float:
     return max(options)
 
 
-def second_person(agreement: float) -> float | None:
-    """τ if the judge is another person, who agrees with the first on this share of the pairs.
+def saving_from_agreement(agreement: float, win_rate: float, judge_win_rate: float) -> float:
+    """τ of a yes/no judge, from three shares that papers often print.
 
-    The correlation of two people is 2A - 1 if half of the answers win, so ρ² is its square.
+    agreement       how often the judge and the people agree
+    win_rate        how often the chatbot wins according to people
+    judge_win_rate  how often it wins according to the judge
     """
-    return saving((2 * agreement - 1) ** 2)
+    a, b = 2 * win_rate - 1, 2 * judge_win_rate - 1
+    rho = (2 * agreement - 1 - a * b) / ((1 - a**2) * (1 - b**2)) ** 0.5
+    return float(1 / (1 - rho**2))
 
 
 def what_if(
