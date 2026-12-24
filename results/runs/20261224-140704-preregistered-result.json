@@ -1,0 +1,489 @@
+{
+ "id": "20261224-140704-preregistered-result",
+ "kind": "lab",
+ "name": "Preregistered result",
+ "created": "2026-12-24T14:07:04+00:00",
+ "note": "The main test of the README.",
+ "starred": true,
+ "code": "64f445e",
+ "setup": {
+  "members": "best",
+  "k": 32,
+  "voting": "ridge",
+  "penalty": 100.0,
+  "length": false,
+  "baseline": "best single",
+  "learn_from": "other chatbots",
+  "min_pairs": 400,
+  "question_types": [],
+  "leave_out": [],
+  "share": 100,
+  "noise": 0
+ },
+ "changes": [],
+ "result": {
+  "committee": {
+   "value": 1.3867521495589779,
+   "low": 1.3397123524873675,
+   "high": 1.4354436015581775
+  },
+  "baseline": {
+   "value": 1.273773087898049,
+   "low": 1.2298084533445028,
+   "high": 1.3193094217566133
+  },
+  "gain": {
+   "value": 1.0886963798610036,
+   "low": 1.0586349065062155,
+   "high": 1.1196114923454923
+  },
+  "verdict": "better",
+  "chatbots": [
+   {
+    "name": "RWKV-4-Raven-14B",
+    "pairs": 560,
+    "win_rate": 0.35892857142857143,
+    "committee": 1.3422248013070337,
+    "committee_range": [
+     1.2188546885747633,
+     1.4780821980923116
+    ],
+    "baseline": 1.252607084906399,
+    "baseline_range": [
+     1.1470601170717563,
+     1.3678659782567908
+    ]
+   },
+   {
+    "name": "alpaca-13b",
+    "pairs": 695,
+    "win_rate": 0.3496402877697842,
+    "committee": 1.5242367415948335,
+    "committee_range": [
+     1.3749213895980206,
+     1.689767620174188
+    ],
+    "baseline": 1.3536525474052814,
+    "baseline_range": [
+     1.2324304505444645,
+     1.486798073097998
+    ]
+   },
+   {
+    "name": "chatglm-6b",
+    "pairs": 544,
+    "win_rate": 0.32536764705882354,
+    "committee": 1.386297619897881,
+    "committee_range": [
+     1.2409205490600104,
+     1.5487059928133975
+    ],
+    "baseline": 1.2981866932923776,
+    "baseline_range": [
+     1.1708774313112698,
+     1.43933826511118
+    ]
+   },
+   {
+    "name": "claude-instant-v1",
+    "pairs": 420,
+    "win_rate": 0.7428571428571429,
+    "committee": 1.26045112203801,
+    "committee_range": [
+     1.1272597386691683,
+     1.4093797343658572
+    ],
+    "baseline": 1.2149362117572207,
+    "baseline_range": [
+     1.0896568900688604,
+     1.3546190659572726
+    ]
+   },
+   {
+    "name": "claude-v1",
+    "pairs": 656,
+    "win_rate": 0.774390243902439,
+    "committee": 1.3559790980118207,
+    "committee_range": [
+     1.2247815831816677,
+     1.5012303740463948
+    ],
+    "baseline": 1.262288929642848,
+    "baseline_range": [
+     1.1462297321731676,
+     1.3900994688717137
+    ]
+   },
+   {
+    "name": "dolly-v2-12b",
+    "pairs": 429,
+    "win_rate": 0.2261072261072261,
+    "committee": 1.3356843835621433,
+    "committee_range": [
+     1.1777160590403182,
+     1.5148411697345352
+    ],
+    "baseline": 1.2610828323417975,
+    "baseline_range": [
+     1.1171784459463523,
+     1.4235236239990787
+    ]
+   },
+   {
+    "name": "fastchat-t5-3b",
+    "pairs": 475,
+    "win_rate": 0.33894736842105266,
+    "committee": 1.3816451328947794,
+    "committee_range": [
+     1.2383183724763378,
+     1.5415609714603575
+    ],
+    "baseline": 1.1894071109346285,
+    "baseline_range": [
+     1.0921584486235767,
+     1.2953150500504405
+    ]
+   },
+   {
+    "name": "gpt-3.5-turbo",
+    "pairs": 775,
+    "win_rate": 0.7225806451612904,
+    "committee": 1.402663962467313,
+    "committee_range": [
+     1.2752040919352396,
+     1.542863769060443
+    ],
+    "baseline": 1.3465607559082673,
+    "baseline_range": [
+     1.1839294118413495,
+     1.53153207549102
+    ]
+   },
+   {
+    "name": "gpt-4",
+    "pairs": 772,
+    "win_rate": 0.866580310880829,
+    "committee": 1.1201826628116809,
+    "committee_range": [
+     1.0461900437375526,
+     1.1994084684471051
+    ],
+    "baseline": 1.0565033862172688,
+    "baseline_range": [
+     1.0044827271973995,
+     1.1112181174113924
+    ]
+   },
+   {
+    "name": "koala-13b",
+    "pairs": 881,
+    "win_rate": 0.4790011350737798,
+    "committee": 1.4813286051210106,
+    "committee_range": [
+     1.3574317251224968,
+     1.6165339263392706
+    ],
+    "baseline": 1.3573500698947447,
+    "baseline_range": [
+     1.2479593929456914,
+     1.476329456437246
+    ]
+   },
+   {
+    "name": "mpt-7b-chat",
+    "pairs": 441,
+    "win_rate": 0.3356009070294784,
+    "committee": 1.4062937323173754,
+    "committee_range": [
+     1.2419179871679742,
+     1.5924256528926877
+    ],
+    "baseline": 1.303642692906319,
+    "baseline_range": [
+     1.1606877335586443,
+     1.4642045587553993
+    ]
+   },
+   {
+    "name": "oasst-pythia-12b",
+    "pairs": 775,
+    "win_rate": 0.34451612903225803,
+    "committee": 1.4931266416116002,
+    "committee_range": [
+     1.351631048507772,
+     1.6494347110120535
+    ],
+    "baseline": 1.3436880088320458,
+    "baseline_range": [
+     1.229525395698455,
+     1.4684507301724994
+    ]
+   },
+   {
+    "name": "palm-2",
+    "pairs": 468,
+    "win_rate": 0.5683760683760684,
+    "committee": 1.543698284910445,
+    "committee_range": [
+     1.3649793426519612,
+     1.7458171859257663
+    ],
+    "baseline": 1.4181532191921202,
+    "baseline_range": [
+     1.2568986327235387,
+     1.6000960624382654
+    ]
+   },
+   {
+    "name": "stablelm-tuned-alpha-7b",
+    "pairs": 434,
+    "win_rate": 0.2788018433179723,
+    "committee": 1.3682127302418619,
+    "committee_range": [
+     1.2111937520306155,
+     1.5455876254789092
+    ],
+    "baseline": 1.1839253602921762,
+    "baseline_range": [
+     1.0777313746927795,
+     1.3005831431255541
+    ]
+   },
+   {
+    "name": "vicuna-13b",
+    "pairs": 928,
+    "win_rate": 0.6497844827586207,
+    "committee": 1.4526203233849064,
+    "committee_range": [
+     1.3351939062136244,
+     1.5803740521066036
+    ],
+    "baseline": 1.3245104280248836,
+    "baseline_range": [
+     1.2259371125400509,
+     1.4310096790461158
+    ]
+   },
+   {
+    "name": "vicuna-7b",
+    "pairs": 429,
+    "win_rate": 0.4358974358974359,
+    "committee": 1.3945474347002271,
+    "committee_range": [
+     1.2449236268963153,
+     1.5621540997478038
+    ],
+    "baseline": 1.2608949167563834,
+    "baseline_range": [
+     1.143056376777514,
+     1.3908815202835256
+    ]
+   }
+  ],
+  "voters": [
+   {
+    "judge": "gpt-3.5-turbo-1106",
+    "weight": 0.046363808126052966,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "gpt-4-1106-preview",
+    "weight": 0.2940247098885107,
+    "seat": 1.0,
+    "baseline": 1.0
+   },
+   {
+    "judge": "llama-2-13b",
+    "weight": 0.026568047494731344,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "llama-2-13b-chat",
+    "weight": -0.05637285708076435,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "llama-2-70b",
+    "weight": -0.0014193452837269896,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "llama-2-70b-chat",
+    "weight": -0.07811078763966485,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "llama-2-7b",
+    "weight": -0.004871338149512396,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "llama-2-7b-chat",
+    "weight": -0.074941998684048,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "mistral-7b",
+    "weight": 0.0424251027331885,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "mistral-7b-instruct-v0.1",
+    "weight": 0.017075385115329134,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "mistral-7b-instruct-v0.2",
+    "weight": -0.012266373265817242,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "mistral-8x7b",
+    "weight": 0.05375320281689763,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "mistral-8x7b-instruct-v0.1",
+    "weight": -0.004426089488547348,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "qwen-14b",
+    "weight": 0.017312288518015764,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "qwen-14b-chat",
+    "weight": 0.007041048420889151,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "qwen-72b",
+    "weight": 0.10474758510201322,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "qwen-72b-chat",
+    "weight": 0.08282985898983794,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "qwen-7b",
+    "weight": 0.0605432906065434,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "qwen-7b-chat",
+    "weight": -0.037587462500313265,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "tulu-2-dpo-13b",
+    "weight": -0.018192986855223817,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "tulu-2-dpo-70b",
+    "weight": -0.023979368153233482,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "tulu-2-dpo-7b",
+    "weight": 0.029216524253079246,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "vicuna-13b-v1.5",
+    "weight": 0.014407548199958233,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "vicuna-7b-v1.5",
+    "weight": 0.016673291409252007,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "wizardLM-13b-v1.2",
+    "weight": 0.05573127994116753,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "wizardLM-70b-v1.0",
+    "weight": 0.13986433201181014,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "yi-34b",
+    "weight": 0.014497133434979258,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "yi-34b-chat",
+    "weight": 0.0024409511358720586,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "yi-6b",
+    "weight": 0.031181494956874563,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "yi-6b-chat",
+    "weight": 0.009184029375238238,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "zephyr-7b-alpha",
+    "weight": -0.05367733117407819,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "zephyr-7b-beta",
+    "weight": 0.013361301160765386,
+    "seat": 1.0,
+    "baseline": 0.0
+   },
+   {
+    "judge": "answer length",
+    "weight": 0.0,
+    "seat": 0.0,
+    "baseline": 0.0
+   }
+  ],
+  "ahead": 16,
+  "pairs": 5240,
+  "changes": []
+ },
+ "draws": 2000,
+ "headline": "100 human votes with the committee are worth 139, with the baseline 127. Gain 1.089 (95% interval 1.059 to 1.120)."
+}
