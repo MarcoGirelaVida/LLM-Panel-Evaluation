@@ -1,0 +1,205 @@
+{
+  "pairs": 599,
+  "pairs of the people": 7542,
+  "main": {
+    "checklist gain": {
+      "value": 1.0418,
+      "low": 1.0168,
+      "high": 1.0673
+    },
+    "best judge with checklist against all judges": {
+      "value": 1.0147,
+      "low": 0.9719,
+      "high": 1.0595
+    }
+  },
+  "description": {
+    "checklist gain, haiku": {
+      "value": 1.0229,
+      "low": 0.993,
+      "high": 1.0536
+    },
+    "checklist gain, sonnet": {
+      "value": 1.0571,
+      "low": 1.0275,
+      "high": 1.0875
+    },
+    "checklist gain, opus": {
+      "value": 1.0456,
+      "low": 1.0178,
+      "high": 1.0742
+    },
+    "haiku, checklist against asking twice": {
+      "value": 1.0064,
+      "low": 0.9793,
+      "high": 1.0343
+    },
+    "haiku, asking twice against once": {
+      "value": 1.0164,
+      "low": 1.0022,
+      "high": 1.0307
+    },
+    "all judges, checklist against one question": {
+      "value": 1.0153,
+      "low": 0.9887,
+      "high": 1.0426
+    },
+    "all judges against best judge, one question": {
+      "value": 1.0305,
+      "low": 1.0019,
+      "high": 1.0599
+    },
+    "τ haiku, one question": {
+      "value": 1.1359,
+      "low": 1.0962,
+      "high": 1.1769
+    },
+    "τ sonnet, one question": {
+      "value": 1.115,
+      "low": 1.078,
+      "high": 1.1531
+    },
+    "τ opus, one question": {
+      "value": 1.1519,
+      "low": 1.1104,
+      "high": 1.1949
+    },
+    "τ gpt-4-turbo, one question": {
+      "value": 1.0839,
+      "low": 1.053,
+      "high": 1.1157
+    },
+    "τ haiku, checklist": {
+      "value": 1.1619,
+      "low": 1.1175,
+      "high": 1.2079
+    },
+    "τ sonnet, checklist": {
+      "value": 1.1786,
+      "low": 1.1301,
+      "high": 1.2291
+    },
+    "τ opus, checklist": {
+      "value": 1.2044,
+      "low": 1.1546,
+      "high": 1.2564
+    },
+    "τ best judge, one question": {
+      "value": 1.1519,
+      "low": 1.1043,
+      "high": 1.2015
+    },
+    "τ best judge, checklist": {
+      "value": 1.2044,
+      "low": 1.1461,
+      "high": 1.2657
+    },
+    "τ all judges, one question": {
+      "value": 1.1869,
+      "low": 1.1407,
+      "high": 1.2351
+    },
+    "τ all judges, checklist": {
+      "value": 1.2051,
+      "low": 1.1516,
+      "high": 1.261
+    },
+    "τ haiku, one question twice": {
+      "value": 1.1545,
+      "low": 1.1122,
+      "high": 1.1983
+    },
+    "τ everything": {
+      "value": 1.2067,
+      "low": 1.1524,
+      "high": 1.2635
+    },
+    "τ haiku, last vote of the checklist": {
+      "value": 1.1175,
+      "low": 1.0807,
+      "high": 1.1555
+    },
+    "τ haiku, one question and checklist": {
+      "value": 1.1776,
+      "low": 1.1311,
+      "high": 1.2261
+    },
+    "τ sonnet, last vote of the checklist": {
+      "value": 1.1102,
+      "low": 1.0753,
+      "high": 1.1462
+    },
+    "τ sonnet, one question and checklist": {
+      "value": 1.1818,
+      "low": 1.1327,
+      "high": 1.2331
+    },
+    "τ opus, last vote of the checklist": {
+      "value": 1.1464,
+      "low": 1.107,
+      "high": 1.1871
+    },
+    "τ opus, one question and checklist": {
+      "value": 1.2048,
+      "low": 1.1547,
+      "high": 1.2571
+    },
+    "τ limit": {
+      "value": 1.3622,
+      "low": 1.2851,
+      "high": 1.4439
+    },
+    "people, checklist gain": {
+      "value": 1.0024,
+      "low": 1.0014,
+      "high": 1.0035
+    },
+    "τ a person's vote": {
+      "value": 1.0662,
+      "low": 1.0596,
+      "high": 1.0729
+    },
+    "τ a person's checklist": {
+      "value": 1.0688,
+      "low": 1.0621,
+      "high": 1.0756
+    }
+  },
+  "weights of the points": {
+    "haiku": {
+      "asked": -0.025,
+      "true": 0.006,
+      "full": 0.289,
+      "clear": 0.052,
+      "length": -0.008,
+      "manner": -0.009,
+      "vote": 0.124
+    },
+    "sonnet": {
+      "asked": -0.028,
+      "true": 0.005,
+      "full": 0.335,
+      "clear": -0.029,
+      "length": -0.04,
+      "manner": 0.012,
+      "vote": 0.146
+    },
+    "opus": {
+      "asked": 0.001,
+      "true": -0.012,
+      "full": 0.319,
+      "clear": 0.014,
+      "length": -0.004,
+      "manner": 0.029,
+      "vote": 0.126
+    }
+  },
+  "τ per chatbot, opus with checklist": {
+    "allenai/tulu-2-70b": 1.262,
+    "allenai/tulu-2-7b": 1.203,
+    "gpt-3.5-turbo-0125": 1.269,
+    "gpt-4-turbo-2024-04-09": 1.109,
+    "meta-llama/Llama-2-70b-chat-hf": 1.28,
+    "meta-llama/Meta-Llama-3-70B-Instruct": 1.116
+  }
+}

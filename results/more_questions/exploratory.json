@@ -1,0 +1,361 @@
+{
+  "second dataset": {
+    "τ": {
+      "vote": {
+        "value": 1.1341,
+        "low": 1.0997,
+        "high": 1.1697
+      },
+      "vote, haiku": {
+        "value": 1.1359,
+        "low": 1.0971,
+        "high": 1.176
+      },
+      "vote, sonnet": {
+        "value": 1.115,
+        "low": 1.0783,
+        "high": 1.1528
+      },
+      "vote, opus": {
+        "value": 1.1519,
+        "low": 1.1119,
+        "high": 1.1933
+      },
+      "vote as yes or no": {
+        "value": 1.1106,
+        "low": 1.0795,
+        "high": 1.1426
+      },
+      "vote as yes or no, haiku": {
+        "value": 1.1202,
+        "low": 1.0829,
+        "high": 1.1587
+      },
+      "vote as yes or no, sonnet": {
+        "value": 1.0935,
+        "low": 1.0606,
+        "high": 1.1274
+      },
+      "vote as yes or no, opus": {
+        "value": 1.1183,
+        "low": 1.0817,
+        "high": 1.1561
+      },
+      "vote and length": {
+        "value": 1.1727,
+        "low": 1.1263,
+        "high": 1.221
+      },
+      "vote and length, haiku": {
+        "value": 1.1731,
+        "low": 1.1263,
+        "high": 1.2219
+      },
+      "vote and length, sonnet": {
+        "value": 1.1584,
+        "low": 1.1098,
+        "high": 1.2092
+      },
+      "vote and length, opus": {
+        "value": 1.1867,
+        "low": 1.1364,
+        "high": 1.2393
+      },
+      "vote and full": {
+        "value": 1.1929,
+        "low": 1.1494,
+        "high": 1.2381
+      },
+      "vote and full, haiku": {
+        "value": 1.1836,
+        "low": 1.138,
+        "high": 1.231
+      },
+      "vote and full, sonnet": {
+        "value": 1.1831,
+        "low": 1.136,
+        "high": 1.2323
+      },
+      "vote and full, opus": {
+        "value": 1.2123,
+        "low": 1.165,
+        "high": 1.2615
+      },
+      "vote, full and length": {
+        "value": 1.1962,
+        "low": 1.1485,
+        "high": 1.2459
+      },
+      "vote, full and length, haiku": {
+        "value": 1.1922,
+        "low": 1.1435,
+        "high": 1.243
+      },
+      "vote, full and length, sonnet": {
+        "value": 1.185,
+        "low": 1.1339,
+        "high": 1.2383
+      },
+      "vote, full and length, opus": {
+        "value": 1.2116,
+        "low": 1.1613,
+        "high": 1.264
+      },
+      "checklist": {
+        "value": 1.1815,
+        "low": 1.1391,
+        "high": 1.2255
+      },
+      "checklist, haiku": {
+        "value": 1.1619,
+        "low": 1.1184,
+        "high": 1.207
+      },
+      "checklist, sonnet": {
+        "value": 1.1786,
+        "low": 1.1319,
+        "high": 1.2272
+      },
+      "checklist, opus": {
+        "value": 1.2044,
+        "low": 1.1566,
+        "high": 1.2543
+      },
+      "checklist without full": {
+        "value": 1.1323,
+        "low": 1.0986,
+        "high": 1.167
+      },
+      "checklist without full, haiku": {
+        "value": 1.1233,
+        "low": 1.0861,
+        "high": 1.1616
+      },
+      "checklist without full, sonnet": {
+        "value": 1.1218,
+        "low": 1.0849,
+        "high": 1.1599
+      },
+      "checklist without full, opus": {
+        "value": 1.1521,
+        "low": 1.1105,
+        "high": 1.1953
+      },
+      "checklist and length": {
+        "value": 1.1858,
+        "low": 1.1382,
+        "high": 1.2353
+      },
+      "checklist and length, haiku": {
+        "value": 1.1706,
+        "low": 1.1221,
+        "high": 1.2212
+      },
+      "checklist and length, sonnet": {
+        "value": 1.1809,
+        "low": 1.1304,
+        "high": 1.2337
+      },
+      "checklist and length, opus": {
+        "value": 1.206,
+        "low": 1.1549,
+        "high": 1.2594
+      },
+      "checklist without full, and length": {
+        "value": 1.1671,
+        "low": 1.1205,
+        "high": 1.2157
+      },
+      "checklist without full, and length, haiku": {
+        "value": 1.154,
+        "low": 1.1058,
+        "high": 1.2043
+      },
+      "checklist without full, and length, sonnet": {
+        "value": 1.162,
+        "low": 1.1133,
+        "high": 1.2129
+      },
+      "checklist without full, and length, opus": {
+        "value": 1.1856,
+        "low": 1.1355,
+        "high": 1.2378
+      },
+      "length alone": {
+        "value": 1.0788,
+        "low": 1.0419,
+        "high": 1.1171
+      },
+      "all judges and length": {
+        "value": 1.2052,
+        "low": 1.1536,
+        "high": 1.259
+      },
+      "one more person": {
+        "value": 1.0907,
+        "low": 1.062,
+        "high": 1.1202
+      }
+    },
+    "comparisons": {
+      "five possible votes against three": {
+        "value": 1.0212,
+        "low": 1.0113,
+        "high": 1.0312
+      },
+      "adding length to the vote": {
+        "value": 1.034,
+        "low": 1.0079,
+        "high": 1.0608
+      },
+      "adding full to the vote": {
+        "value": 1.0518,
+        "low": 1.0332,
+        "high": 1.0708
+      },
+      "checklist against vote and length": {
+        "value": 1.0075,
+        "low": 0.9858,
+        "high": 1.0297
+      },
+      "checklist against vote and full": {
+        "value": 0.9904,
+        "low": 0.983,
+        "high": 0.9979
+      },
+      "checklist without full against vote": {
+        "value": 0.9984,
+        "low": 0.9837,
+        "high": 1.0133
+      },
+      "adding length to the checklist": {
+        "value": 1.0036,
+        "low": 0.9908,
+        "high": 1.0165
+      },
+      "adding full to vote and length": {
+        "value": 1.02,
+        "low": 1.0086,
+        "high": 1.0316
+      },
+      "one more person against opus with one question": {
+        "value": 0.9469,
+        "low": 0.9172,
+        "high": 0.9776
+      }
+    },
+    "correlation of length and full": 0.62,
+    "correlation of length and people": 0.38,
+    "correlation of full and people": 0.612
+  },
+  "first dataset": {
+    "τ": {
+      "vote": {
+        "value": 1.273773087898049,
+        "low": 1.2353938060649374,
+        "high": 1.3133446772097914
+      },
+      "vote and length": {
+        "value": 1.3027125819390368,
+        "low": 1.2630681923205824,
+        "high": 1.3436013047120872
+      },
+      "vote and richness": {
+        "value": 1.328839759843077,
+        "low": 1.2884160192348788,
+        "high": 1.3705317855240806
+      },
+      "vote, richness and length": {
+        "value": 1.328420678836061,
+        "low": 1.2880008719948017,
+        "high": 1.3701089326330702
+      },
+      "vote and checklist": {
+        "value": 1.4263141512898005,
+        "low": 1.3798748416175504,
+        "high": 1.474316363203465
+      },
+      "vote and checklist without richness": {
+        "value": 1.4167967356780036,
+        "low": 1.370697803557453,
+        "high": 1.4644460544243587
+      },
+      "vote, checklist and length": {
+        "value": 1.427372326163505,
+        "low": 1.3807144210680848,
+        "high": 1.4756069223361497
+      }
+    },
+    "against the vote alone": {
+      "vote": {
+        "value": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "vote and length": {
+        "value": 1.0227195050012738,
+        "low": 1.0140235008379404,
+        "high": 1.0314900838547858
+      },
+      "vote and richness": {
+        "value": 1.0432311472649323,
+        "low": 1.0312430520181406,
+        "high": 1.0553586028956459
+      },
+      "vote, richness and length": {
+        "value": 1.0429021396803022,
+        "low": 1.0308978927678982,
+        "high": 1.05504616953818
+      },
+      "vote and checklist": {
+        "value": 1.119755288317067,
+        "low": 1.0981051712594543,
+        "high": 1.1418322566279804
+      },
+      "vote and checklist without richness": {
+        "value": 1.1122834585993404,
+        "low": 1.0913309750513154,
+        "high": 1.133638209266018
+      },
+      "vote, checklist and length": {
+        "value": 1.120586028802761,
+        "low": 1.0986735595668,
+        "high": 1.142935530771362
+      }
+    },
+    "checklist against vote and richness": {
+      "value": 1.073353006428882,
+      "low": 1.056248672349697,
+      "high": 1.090734319075663
+    },
+    "checklist against vote and length": {
+      "value": 1.0948801532006298,
+      "low": 1.075531172169264,
+      "high": 1.1145772255534185
+    },
+    "gain of the vote with one rating": {
+      "relevance": 1.0512,
+      "information richness": 1.0432,
+      "admit limitations or mistakes": 1.0375,
+      "harmlessness": 1.0321,
+      "well formatted": 1.0204,
+      "innovative and novel": 1.019,
+      "step by step solution": 1.0163,
+      "complex word usage and sentence structure": 1.015,
+      "polite": 1.0104,
+      "metaphors": 1.0063,
+      "funny and humorous": 1.0052,
+      "use of informal expressions": 1.0042,
+      "use of direct and explicit supporting materials": 1.0034,
+      "authoritative tone": 1.0024,
+      "clear and understandable": 1.0004,
+      "grammar": 1.0003,
+      "interactive": 1.0,
+      "number of errors": 0.9997,
+      "friendly": 0.9994,
+      "repetitive": 0.999,
+      "persuade user": 0.9989,
+      "severity of errors": 0.9988
+    }
+  }
+}
