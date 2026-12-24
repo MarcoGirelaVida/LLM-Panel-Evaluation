@@ -1,0 +1,62 @@
+"""The exploratory studies, on made-up votes."""
+
+from dataclasses import replace
+
+import numpy as np
+import pytest
+
+from judgecommittee.engine import Engine
+from judgecommittee.estimators import saving_factor
+from judgecommittee.panel.server import dataset_from, demo_table
+from judgecommittee.setup import PREREGISTERED
+from judgecommittee.simulate import JUDGE_NAMES
+from judgecommittee.studies import in_words, mtbench_variants, paired
+
+
+@pytest.fixture(scope="module")
+def engine() -> Engine:
+    return Engine(dataset_from(demo_table(JUDGE_NAMES)))
+
+
+def test_paired_comparison(engine):
+    a = engine.run(PREREGISTERED, 60)
+    b = engine.run(replace(PREREGISTERED, k=3), 60)
+    same = paired(a, a)
+    assert same == {"value": 1, "low": 1, "high": 1}
+    gain, back = paired(a, b), paired(b, a)
+    assert gain["value"] == pytest.approx(1 / back["value"])
+    assert gain["low"] == pytest.approx(1 / back["high"])
+    # Compared pair by pair, the luck of the questions cancels out.
+    separate = (a.committee["high"] / a.committee["low"]) * (
+        b.committee["high"] / b.committee["low"]
+    )
+    assert gain["high"] / gain["low"] < separate
+    assert in_words(same) == "+0.0%, 95% interval +0.0% to +0.0%"
+
+
+def test_paired_comparison_needs_the_same_chatbots(engine):
+    other = engine.run(replace(PREREGISTERED, min_pairs=700))
+    with pytest.raises(ValueError, match="same chatbots"):
+        paired(engine.run(PREREGISTERED), other)
+
+
+def test_mtbench_variants_on_made_up_experts():
+    """Dropping hard pairs, and taking a majority of experts, both make a judge look better."""
+    rng = np.random.default_rng(2)
+    clear = rng.normal(size=4000)  # how much better answer A is
+    side = rng.choice([-1.0, 1.0], 4000)
+
+    def vote(noise: float) -> np.ndarray:
+        seen = clear + rng.normal(0, noise, 4000)
+        return np.where(np.abs(seen) < 0.4, 0.0, np.sign(seen))
+
+    experts = np.column_stack([vote(1.0) for _ in range(3)])
+    judge = vote(0.5)
+    found = mtbench_variants(experts.tolist(), judge, side)
+    names = list(found)
+    assert found[names[0]] > found[names[1]] > found[names[3]]
+    assert found[names[0]] > found[names[2]] > found[names[3]]
+    majority = np.sign(experts.sum(axis=1))
+    both = (majority != 0) & (judge != 0)
+    by_hand = saving_factor((majority * side)[both], (judge * side)[both])
+    assert found[names[0]] == pytest.approx(by_hand)

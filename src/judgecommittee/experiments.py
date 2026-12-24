@@ -142,7 +142,7 @@ def growth(engine: Engine, setup: Setup, draws: int = 8) -> dict[str, list[dict[
 
 def typical_members(engine: Engine, outcome: Outcome) -> tuple[str, ...]:
     """The judges that sit in the committee for at least half of the chatbots."""
-    present = (outcome.weights != 0).mean(axis=0) >= 0.5
+    present = (outcome.weights != 0).mean(axis=0)[: len(engine.voters)] >= 0.5
     return tuple(v for v, here in zip(engine.voters, present, strict=True) if here)
 
 

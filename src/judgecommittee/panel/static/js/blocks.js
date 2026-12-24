@@ -5,6 +5,7 @@ import { chartCard } from './card.js'
 import { h, percent, table } from './ui.js'
 
 const number = v => v == null ? '–' : Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(Math.abs(v) >= 10 ? 1 : 2)
+const plain = v => Math.abs(v) >= 10 && Number.isInteger(v) ? String(v) : number(v) // for axes
 const fine = v => v == null ? '–' : Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(3)
 
 const DRAW = {
@@ -32,7 +33,7 @@ const DRAW = {
     const groups = [...new Set(b.points.map(p => p.group).filter(Boolean))]
     const colour = p => p.role ? colourOf(p.role) : GROUP_COLOURS[Math.max(0, groups.indexOf(p.group))]
     return chartCard({ title: b.title, note: b.note, legend: groups.length > 1 ? groups.map((g, i) => [g, GROUP_COLOURS[i]]) : [],
-      draw: w => cloud(w, { points: b.points.map(p => ({ ...p, colour: colour(p) })), x: b.x, y: b.y, formatX: number, formatY: number }),
+      draw: w => cloud(w, { points: b.points.map(p => ({ ...p, colour: colour(p) })), x: b.x, y: b.y, formatX: plain, formatY: plain }),
       data: () => ({ columns: ['', b.x, b.y, 'group'], rows: b.points.map(p => [p.label, p.x, p.y, p.group ?? null]) }) }).node
   },
   split: b => {

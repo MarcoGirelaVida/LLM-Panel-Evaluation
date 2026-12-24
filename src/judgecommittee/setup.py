@@ -111,6 +111,28 @@ class Setup:
         "Adds a member that is no LLM: it always votes for the longer answer.",
         "toggle",
     )
+    extras: tuple[str, ...] = setting(
+        (),
+        "committee",
+        "Extra information",
+        "Things the ridge rule may use besides the votes. Each gets its own weights.",
+        "several",
+        options={
+            "checklist": [
+                "GPT-4 checklist",
+                "GPT-4 Turbo also rated both answers on 20 points and listed their errors.",
+            ],
+            "layout": [
+                "Length and layout",
+                "Words, lists, code and refusals, counted by a script.",
+            ],
+            "opponent": [
+                "Opponent",
+                "Which chatbot gave the other answer. Weak opponents are beaten more often.",
+            ],
+        },
+        shown_if={"voting": [n for n, r in RULES.items() if r.uses_penalty]},
+    )
     baseline: str = setting(
         "best single",
         "baseline",
@@ -251,7 +273,8 @@ class Setup:
                 value = tuple(sorted(str(v) for v in value))
             else:
                 value = type(default)(value)
-            if "options" in info and value not in info["options"]:
+            chosen = value if isinstance(value, tuple) else (value,)
+            if "options" in info and not set(chosen) <= set(info["options"]):
                 raise ValueError(f"{name} can't be {value!r}")
             if "min" in info and not info["min"] <= value <= info["max"]:
                 raise ValueError(f"{name} must be between {info['min']} and {info['max']}")
@@ -272,6 +295,8 @@ class Setup:
         """The value of one setting as the panel shows it."""
         info = {f.name: f.metadata for f in fields(self)}[name]
         value = getattr(self, name)
+        if "options" in info and isinstance(value, tuple):
+            return ", ".join(info["options"][v][0] for v in value) or "none"
         if "options" in info:
             return str(info["options"][value][0])
         if isinstance(value, bool):

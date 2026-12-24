@@ -213,7 +213,7 @@ export function page(main) {
       role: 'tab', 'aria-selected': String(key === tab), onclick: () => { tab = key; localStorage.setItem('lab-tab', key); drawInside() },
     }, name))), body)
     if (problem) return
-    if (tab === 'weights') return body.append(weightsCard(result).node)
+    if (tab === 'weights') return put(body, h('div', { class: 'stack' }, weightsCard(result).node, result.extras.length > 0 && extrasCard(result).node))
     if (values.learn_from === 'same votes') return body.append(h('p', { class: 'muted' }, 'This view needs hundreds of runs, which is too slow while the weights are learned from the same few votes. Switch “Learn from” back to use it.'))
     body.append(h('p', { class: 'muted checking' }, 'Computing…'))
     try {
@@ -264,6 +264,14 @@ export function weightsCard(result) {
   return chartCard({ title: 'Who decides?', name: 'weights', plain: true, note: 'Mean weight of each member over the chatbots. Negative weights count against the judge’s own vote: they correct for what similar judges have in common.',
     draw: w => bars(w, { rows, format: (v, axis) => v.toFixed(axis ? 2 : 3), rowHeight: 22, barHeight: 11, min: Math.min(0, ...rows.map(r => r.value)) * 1.35, label: 'Weights of the members' }),
     data: () => ({ columns: ['judge', 'mean weight'], rows: rows.map(r => [r.label, r.value]) }) })
+}
+/** The weights of the extra information, the largest ones first. */
+function extrasCard(result) {
+  const rows = [...result.extras].sort((a, b) => Math.abs(b.weight) - Math.abs(a.weight)).slice(0, 16).map(e => ({ label: e.name, value: e.weight, role: 'pinned' }))
+  const low = Math.min(0, ...rows.map(r => r.value)), high = Math.max(0, ...rows.map(r => r.value))
+  return chartCard({ title: 'What does the extra information add?', name: 'extra-weights', plain: true, note: `The ${rows.length} largest weights of ${result.extras.length}. Right: an answer with more of this gets a higher score, if the judges’ votes are the same.`,
+    draw: w => bars(w, { rows, format: (v, axis) => v.toFixed(axis ? 2 : 3), rowHeight: 22, barHeight: 11, min: low * 1.35, max: high * 1.1, label: 'Weights of the extra information' }),
+    data: () => ({ columns: ['information', 'mean weight'], rows: result.extras.map(e => [e.name, e.weight]) }) })
 }
 function growthCard(curves, values, result) {
   let far = false

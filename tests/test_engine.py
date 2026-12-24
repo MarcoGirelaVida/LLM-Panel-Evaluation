@@ -9,6 +9,8 @@ from judgecommittee import analysis
 from judgecommittee.engine import Dataset, Engine
 from judgecommittee.estimators import saving_factor
 from judgecommittee.evaluate import MainComparison, bootstrap_weights
+from judgecommittee.extras import Extra, extra_information
+from judgecommittee.panel.server import demo_table
 from judgecommittee.rules import RULES, Training, on, rule
 from judgecommittee.setup import PREREGISTERED, Setup, controls
 from judgecommittee.simulate import JUDGE_NAMES, World, make_votes
@@ -119,6 +121,35 @@ def test_question_types_can_limit_only_the_grading(engine):
     # Weights come from the pairs of all types, so they are the same as without a limit.
     np.testing.assert_allclose(grading.weights, all_pairs.weights[shared], atol=1e-9)
     assert not np.allclose(both.weights, all_pairs.weights[shared])
+
+
+def test_extra_information_is_used_by_ridge_only(engine):
+    data = engine.data
+    helpful = data.votes.human + np.random.default_rng(3).normal(0, 1, len(data.votes))
+    useless = np.random.default_rng(4).normal(0, 1, len(data.votes))
+    extra = Extra(("helpful", "useless"), np.column_stack([helpful, useless]))
+    richer = Engine(replace(data, extras={"checklist": extra}))
+    setup = replace(SMALL, extras=("checklist",))
+    more, before = richer.run(setup), engine.run(SMALL)
+    assert more.committee["value"] > 1.3 * before.committee["value"]
+    assert richer.column_names(setup)[-2:] == ["helpful", "useless"]
+    assert more.weights[:, -2].min() > 5 * np.abs(more.weights[:, -1]).max()
+    # The baseline and rules that learn no weights stay as they were.
+    np.testing.assert_allclose(more.tau_baseline, before.tau_baseline)
+    average = replace(SMALL, voting="average", k=5)
+    np.testing.assert_array_equal(
+        richer.run(replace(average, extras=("checklist",))).tau, engine.run(average).tau
+    )
+
+
+def test_turning_a_pair_around_turns_its_extra_information_around():
+    table = demo_table(JUDGE_NAMES).head(60)
+    turned = table.rename(columns=lambda c: c.translate(str.maketrans("12", "21")))
+    before, after = extra_information(table), extra_information(turned)
+    assert set(before) == {"checklist", "layout", "opponent"}
+    for name, extra in before.items():
+        np.testing.assert_allclose(extra.values, -after[name].values)
+        np.testing.assert_allclose((extra.values**2).mean(axis=0), 1)
 
 
 def test_an_empty_committee_saves_nothing(engine):

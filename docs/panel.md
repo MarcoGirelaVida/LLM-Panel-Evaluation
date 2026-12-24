@@ -24,12 +24,19 @@ sent or committed.
 |---|---|
 | **Lab** | Change one thing and see the result: members, voting rule, baseline, where the weights are learned, which data. A trail shows the effect of every change. Pin a result to compare against it. |
 | **Sweep** | One setting over many values as a curve, for example the number of judges from 1 to 32. Optionally one curve per value of a second setting. |
-| **Experiments** | Studies that need more than one setup, for example all 20 committees side by side. You can add your own. |
+| **Experiments** | Studies that need more than one setup, for example all 20 committees side by side, or "What else could a judge tell us?". You can add your own. |
 | **Runs** | Everything you saved. Compare runs, add notes, repeat a run to check it, copy an entry for the analysis log. |
 | **Judges** | How good each judge is, how alike they vote, who copies whom. |
 | **Pairs** | The questions and answers themselves, for example the ones where all 32 judges disagree with the person. |
 | **What if** | A small model: how good and how different would judges have to be for twice the data? |
 | **Guide** | What the words mean, keyboard shortcuts, and code to copy for your own ideas. |
+
+## Extra information
+
+A vote only says which answer is better. In the Lab, under "Extra information", the ridge rule may also
+use GPT-4's checklist (20 ratings of both answers and the errors it found), the length and layout of
+the answers, and which chatbot is the opponent. The tab "Weights" then shows what each of them adds.
+This is exploratory: the preregistered committee only uses votes.
 
 ## Preregistered or exploratory
 
@@ -49,7 +56,7 @@ shows it and keeps running with the old code.
 | You want to add | Where | What you write |
 |---|---|---|
 | a voting rule | `src/judgecommittee/rules.py` | a function that returns one weight per judge, with `@rule(...)` above it |
-| an experiment | `src/judgecommittee/experiments.py` | a function that returns charts and tables, with `@experiment(...)` above it |
+| an experiment | `src/judgecommittee/studies.py` | a function that returns charts and tables, with `@experiment(...)` above it |
 | a setting | `src/judgecommittee/setup.py` and `engine.py` | a field with its label, help text and control, and the line of the engine that uses it |
 
 The Guide page has an example for each that you can copy. New settings appear in the Lab, in sweeps, in
@@ -62,7 +69,9 @@ setup.py         one experiment = one Setup. Its defaults are the preregistratio
 rules.py         voting rules
 engine.py        runs a Setup: learn on other chatbots, grade this one, bootstrap interval
 same_votes.py    the hard case: learn from the same few votes that grade the chatbot
-experiments.py   sweeps and larger studies
+extras.py        information besides the votes: GPT-4's checklist, layout, opponent
+experiments.py   sweeps, and what an experiment is
+studies.py       exploratory studies: why does the committee stop where it stops?
 theory.py        the formulas behind "What if"
 panel/server.py  answers the page's questions
 panel/static/    the page: plain JavaScript, no build step

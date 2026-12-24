@@ -154,7 +154,7 @@ export function choice(options, current, onpick, kind = 'inline') {
       type: 'button', role: 'radio', 'aria-checked': String(value === String(current)), onclick: () => onpick(value),
     }, label)))
 }
-export const table = (columns, rows) => h('div', { class: 'scroll' }, h('table', {},
+export const table = (columns, rows) => h('div', { class: 'scroll' }, h('table', { class: 'data' },
   h('thead', {}, h('tr', {}, columns.map((c, i) => h('th', { class: numeric(rows, i) && 'num' }, c)))),
   h('tbody', {}, rows.map(r => h('tr', {}, r.map((v, i) => h('td', { class: numeric(rows, i) && 'num' }, show(v))))))))
 const numeric = (rows, i) => rows.some(r => typeof r[i] === 'number')

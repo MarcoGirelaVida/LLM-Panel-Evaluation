@@ -16,7 +16,7 @@ pair counts in the sums, so hundreds of samples take about a second.
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from functools import cached_property, lru_cache
 from typing import Any
 
@@ -25,6 +25,7 @@ from numpy.typing import NDArray
 
 from judgecommittee.estimators import Array
 from judgecommittee.evaluate import bootstrap_weights
+from judgecommittee.extras import Extra
 from judgecommittee.judges import LENGTH, describe
 from judgecommittee.rules import RULES, Index, Training
 from judgecommittee.setup import Setup
@@ -41,6 +42,7 @@ class Dataset:
     votes: Votes
     question_type: NDArray[np.str_]
     longer: Array  # +1 if response 1 has more words, -1 if response 2 has, 0 if equal
+    extras: dict[str, Extra] = field(default_factory=dict)  # see extras.py
 
     @property
     def voters(self) -> tuple[str, ...]:
@@ -57,7 +59,7 @@ class Slice:
     names: list[str]  # all chatbots in these pairs
     own: list[NDArray[np.int64]]  # for every chatbot, its pairs
     side: list[Array]  # for each of them, +1 if the chatbot gave response 1, else -1
-    table: list[Floats32]  # their votes: one column per voter, the human last
+    table: list[Floats32]  # their votes: one column per voter (then the extras), the human last
     counted: list[NDArray[np.bool_]]  # which of them are graded (all, unless a type is chosen)
 
     def graded_votes(self, c: int) -> Floats32:
@@ -81,13 +83,13 @@ class Outcome:
     win_rate: Array
     tau: Array  # of the committee
     tau_baseline: Array
-    weights: Array  # chatbots × voters
-    baseline_votes: Array  # chatbots × voters
+    weights: Array  # chatbots × (voters, then the columns of extra information)
+    baseline_votes: Array  # the same shape
     draws_tau: Array | None = None  # bootstrap draws × chatbots
     draws_baseline: Array | None = None
 
     @staticmethod
-    def _average(values: Array, draws: Array | None) -> dict[str, float | None]:
+    def average(values: Array, draws: Array | None) -> dict[str, float | None]:
         """Geometric mean over chatbots with its 95% interval.
 
         interval = estimate ± 1.96 · (spread of the bootstrap results), on the log scale. See
@@ -105,11 +107,11 @@ class Outcome:
 
     @property
     def committee(self) -> dict[str, float | None]:
-        return self._average(self.tau, self.draws_tau)
+        return self.average(self.tau, self.draws_tau)
 
     @property
     def baseline(self) -> dict[str, float | None]:
-        return self._average(self.tau_baseline, self.draws_baseline)
+        return self.average(self.tau_baseline, self.draws_baseline)
 
     @property
     def gain(self) -> dict[str, float | None]:
@@ -117,7 +119,17 @@ class Outcome:
         draws = None
         if self.draws_tau is not None and self.draws_baseline is not None:
             draws = self.draws_tau / self.draws_baseline
-        return self._average(self.tau / self.tau_baseline, draws)
+        return self.average(self.tau / self.tau_baseline, draws)
+
+
+@lru_cache(maxsize=16)
+def _unpack(length: int) -> NDArray[np.int64]:
+    """Where every cell of the square table of products stands in the packed list."""
+    size = int((np.sqrt(8 * length + 1) - 1) / 2)
+    places = np.empty((size, size), dtype=np.int64)
+    i, j = np.triu_indices(size)
+    places[i, j] = places[j, i] = np.arange(length)
+    return places
 
 
 class Engine:
@@ -126,22 +138,32 @@ class Engine:
     def __init__(self, data: Dataset) -> None:
         self.data = data
         self.voters = data.voters
-        votes = data.votes
-        self._table = np.column_stack([votes.judges, data.longer, votes.human]).astype(np.float32)
-        self._judges = np.arange(len(votes.judge_names))
-        self._families = np.array([describe(j).family for j in votes.judge_names])
-        size = self._table.shape[1]
-        i, j = np.triu_indices(size)
-        self._unpack = np.empty((size, size), dtype=np.int64)  # packed products -> square table
-        self._unpack[i, j] = self._unpack[j, i] = np.arange(len(i))
-        self.slice = lru_cache(maxsize=16)(self._slice)
+        self._judges = np.arange(len(data.votes.judge_names))
+        self._families = np.array([describe(j).family for j in data.votes.judge_names])
+        self.slice = lru_cache(maxsize=12)(self._slice)
+
+    def used_extras(self, setup: Setup) -> tuple[str, ...]:
+        """The extra information of a setup. Only rules that learn weights can use it."""
+        return setup.extras if RULES[setup.voting].uses_penalty else ()
+
+    def column_names(self, setup: Setup) -> list[str]:
+        """What every weight belongs to: the voters, then the columns of extra information."""
+        extras = [self.data.extras[e] for e in self.used_extras(setup)]
+        return [*self.voters, *(name for extra in extras for name in extra.names)]
+
+    def columns(self, extras: tuple[str, ...]) -> Array:
+        """One row per pair: the votes of all voters, then the extra information."""
+        more = [self.data.extras[e].values for e in extras]
+        return np.column_stack([self.data.votes.judges, self.data.longer, *more])
 
     # --- Which pairs ------------------------------------------------------------------------
 
     def slice_of(self, setup: Setup) -> Slice:
         s = setup
         learn_everywhere = s.types_limit == "grading"
-        return self.slice(s.question_types, learn_everywhere, s.leave_out, s.share, s.noise)
+        return self.slice(
+            s.question_types, learn_everywhere, s.leave_out, s.share, s.noise, self.used_extras(s)
+        )
 
     def _slice(
         self,
@@ -150,6 +172,7 @@ class Engine:
         leave_out: tuple[str, ...],
         share: int,
         noise: int,
+        extras: tuple[str, ...],
     ) -> Slice:
         votes = self.data.votes
         keep = ~(np.isin(votes.model_1, leave_out) | np.isin(votes.model_2, leave_out))
@@ -162,7 +185,7 @@ class Engine:
         if share < 100:  # the same order of pairs for every share, so samples are nested
             order = rng.permutation(len(votes))
             keep &= np.argsort(order) < len(votes) * share / 100
-        table = self._table[keep].copy()
+        table = np.column_stack([self.columns(extras), votes.human])[keep].astype(np.float32)
         if noise:
             flipped = rng.random(len(votes))[keep] < noise / 100
             table[flipped, -1] *= -1
@@ -201,17 +224,18 @@ class Engine:
             chosen = order[: setup.k]
         if setup.length and len(self._judges) not in chosen:
             chosen = np.append(chosen, len(self._judges))
-        return np.sort(chosen).astype(np.int64)
+        extras = np.arange(len(self.voters), len(train.human))
+        return np.concatenate([np.sort(chosen), extras]).astype(np.int64)
 
     def committee(self, setup: Setup, train: Training) -> Array:
         members = self.members(setup, train)
         if not len(members):
-            return np.zeros(len(self.voters))
+            return np.zeros(len(train.human))
         return RULES[setup.voting].weights(train, members, setup.penalty)
 
     def baseline(self, setup: Setup, train: Training, graded: Training) -> Array:
         """All weight on one judge (or on nobody)."""
-        weights = np.zeros(len(self.voters))
+        weights = np.zeros(len(train.human))
         if setup.baseline == "best single":
             weights[np.argmax(train.human[self._judges])] = 1
         elif setup.baseline == "hindsight":
@@ -219,7 +243,7 @@ class Engine:
         elif setup.baseline == "one judge":
             weights[self.voters.index(setup.baseline_judge)] = 1
         elif setup.baseline == "length":
-            weights[-1] = 1
+            weights[len(self._judges)] = 1
         return weights
 
     # --- The experiment --------------------------------------------------------------------------
@@ -275,7 +299,7 @@ class Engine:
         total = np.sum(sums, axis=0) / 2  # every pair belongs to two chatbots
         pairs = counts.sum(axis=1)
 
-        shape = (len(counts), len(graded), len(self.voters))
+        shape = (len(counts), len(graded), data.table[0].shape[1] - 1)
         committee, baseline = np.empty(shape), np.empty(shape)
         tau, tau_baseline = np.empty(shape[:2]), np.empty(shape[:2])
         for m, c in enumerate(graded):
@@ -297,7 +321,7 @@ class Engine:
         return tau, tau_baseline, committee, baseline
 
     def _training(self, pairs: float, packed: Floats32) -> Training:
-        square = packed[self._unpack].astype(np.float64)
+        square = packed[_unpack(len(packed))].astype(np.float64)
         return Training(pairs, square[:-1, :-1], square[:-1, -1])
 
     @staticmethod

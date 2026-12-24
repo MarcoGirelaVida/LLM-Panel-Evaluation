@@ -37,6 +37,12 @@ export function control(c, value, onchange) {
       onclick: () => onchange(value.includes(name) ? value.filter(v => v !== name) : [...value, name].sort()),
     }, name)))
   }
+  if (c.control === 'several') {
+    return h('div', { class: 'chips' }, Object.entries(c.options).map(([key, [name, help]]) => h('button', {
+      type: 'button', 'aria-pressed': String(value.includes(key)), title: help,
+      onclick: () => onchange(value.includes(key) ? value.filter(v => v !== key) : [...value, key].sort()),
+    }, name)))
+  }
   return null
 }
 
@@ -75,7 +81,7 @@ export function setupPanel() {
       control(c, value, v => {
         if (slider) top.querySelector('output').textContent = inWords(c.name, v)
         change({ [c.name]: v })
-      }), c.control !== 'options' && h('p', { class: 'hint' }, c.help))
+      }), c.control !== 'options' && h('p', { class: 'hint' }, c.help, c.control === 'several' && value.map(v => ` ${c.options[v][1]}`)))
   }
 
   function draw() {

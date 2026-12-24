@@ -17,6 +17,7 @@ export function page(main, [part]) {
       ['Learn from other chatbots', 'Weights for grading GPT-4 come only from pairs without GPT-4. So no human vote is used twice.'],
       ['Ridge', 'A regression that finds the weights which predict the human vote best, pulled towards zero so that it doesn’t learn noise.'],
       ['Log-odds', 'Each judge’s weight comes from its own agreement with people, as if all judges made their mistakes independently.'],
+      ['Extra information', 'What the ridge rule may use besides the votes: GPT-4’s checklist for both answers, their length and layout, and who the opponent is. Exploratory.'],
       ['Likeness', 'Correlation between the votes of two judges on the pairs of one chatbot. High likeness means that the second judge adds little.'],
     ].map(([a, b]) => [h('dt', {}, a), h('dd', {}, b)]))),
     card('pages', 'Pages', h('dl', {}, [
@@ -30,14 +31,14 @@ export function page(main, [part]) {
       code(`@rule("squared", "Weights that grow with the square of a judge's skill.")
 def squared(train: Training, members: Index, penalty: float) -> Array:
     return on(members, train, (2 * train.agreement[members] - 1) ** 2)`)),
-    card('experiment', 'Add an experiment', h('p', {}, 'Write a function in ', h('code', {}, 'src/judgecommittee/experiments.py'), '. Its arguments become input fields and its docstring becomes the explanation. It returns blocks: text, numbers, bars, lines, dots, split or table. Then press “Reload code”.'),
+    card('experiment', 'Add an experiment', h('p', {}, 'Write a function in ', h('code', {}, 'src/judgecommittee/studies.py'), '. Its arguments become input fields and its docstring becomes the explanation. It returns blocks: text, numbers, bars, lines, dots, split or table. Then press “Reload code”.'),
       code(`@experiment("GPT-4 against the rest", minutes=0.1)
 def gpt4_or_rest(run: Run, draws: int = 400) -> list[Block]:
     """Is a committee without GPT-4 as good as GPT-4 alone?"""
     others = tuple(j for j in run.engine.voters if not j.startswith(("gpt-4", "answer")))
     outcome = run.engine.run(replace(run.setup, members="chosen", chosen=others), draws)
     row = {"label": "without GPT-4", "role": "committee", **outcome.gain}
-    return [bars("Gain over the best judge", [row], start=0.9, reference=(1.0, "same"))]`)),
+    return [blocks.bars("Gain over the best judge", [row], start=0.9, reference=(1.0, "same"))]`)),
     card('setting', 'Add a setting', h('p', {}, 'Add a field to ', h('code', {}, 'Setup'), ' in ', h('code', {}, 'src/judgecommittee/setup.py'), ' with its label, help text and control, and use it in ', h('code', {}, 'engine.py'), '. The Lab, the sweeps, the links and the saved runs then know it. Its default must be the preregistered value.')),
     card('files', 'Where things are', h('p', {}, 'Saved runs are JSON files in ', h('code', {}, 'results/runs'), '. Commit the ones that matter. The dataset stays in ', h('code', {}, 'data/raw'), ', which git ignores because its licence doesn’t allow sharing it. The panel only answers on this computer.'))))
   if (part) document.getElementById(`guide-${part}`)?.scrollIntoView()

@@ -216,6 +216,9 @@ input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 
 /* --- Tables --------------------------------------------------------------------------------------- */
 .scroll { overflow-x: auto; scrollbar-width: thin }
 table { border-collapse: collapse; width: 100%; font-size: 14px }
+table.data th { white-space: normal; vertical-align: bottom; text-wrap: balance }
+table.data th.num { min-width: 80px; max-width: 170px }
+table.data :is(th, td):first-child { white-space: nowrap }
 th { text-align: left; font-weight: 600; color: var(--ink-2); font-size: 13px; white-space: nowrap; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--axis) }
 th button { border: 0; background: none; padding: 0; min-height: 0; font-size: 13px; font-weight: 600; color: inherit }
 td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: middle }

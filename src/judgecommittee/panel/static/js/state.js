@@ -38,6 +38,7 @@ export const visible = (control, values) =>
 
 export function inWords(name, value) {
   const c = info.control[name]
+  if (c.options && Array.isArray(value)) return value.map(v => c.options[v]?.[0] ?? v).join(', ') || 'none'
   if (c.options) return c.options[value]?.[0] ?? String(value)
   if (c.control === 'judges') return value.length === 1 ? value[0] : `${value.length} judges`
   if (Array.isArray(value)) {

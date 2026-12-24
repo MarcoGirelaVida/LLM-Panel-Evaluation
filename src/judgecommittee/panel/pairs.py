@@ -52,7 +52,7 @@ class PairReader:
                 leave_out=(),
             )
             outcome = self.engine.run(open_setup)
-            table = np.column_stack([votes.judges, self.engine.data.longer])
+            table = self.engine.columns(self.engine.used_extras(open_setup))
             committee, baseline, seen = np.zeros((3, len(votes)))
             for name, w, b in zip(
                 outcome.chatbots, outcome.weights, outcome.baseline_votes, strict=True

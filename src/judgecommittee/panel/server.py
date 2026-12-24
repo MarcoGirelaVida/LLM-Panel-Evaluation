@@ -30,10 +30,11 @@ from fastapi.responses import JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from judgecommittee import theory
+from judgecommittee import studies, theory
 from judgecommittee.data import RAW, load_preference_dissection, to_votes
 from judgecommittee.engine import Dataset, Engine, Outcome
 from judgecommittee.experiments import EXPERIMENTS, Run, growth, sweep, without_one
+from judgecommittee.extras import extra_information
 from judgecommittee.judges import describe
 from judgecommittee.panel.jobs import Job, Jobs
 from judgecommittee.panel.pairs import SHOW, PairReader
@@ -43,6 +44,7 @@ from judgecommittee.simulate import World, as_file_table, make_votes
 from judgecommittee.votes import Votes
 
 STATIC = Path(__file__).parent / "static"
+STUDIES = studies.__name__  # importing the module adds its studies to EXPERIMENTS
 THIS_COMPUTER = ["localhost", "127.0.0.1", "testserver"]
 PORT = 8032
 STARTED = time.time()  # tells the page whether a restart has happened
@@ -55,7 +57,7 @@ def dataset_from(table: pd.DataFrame) -> Dataset:
         for a, b in zip(table["response_1"], table["response_2"], strict=True)
     ]
     types = table["scenario_group"].to_numpy(dtype=np.str_)
-    return Dataset(to_votes(table), types, np.sign(np.array(words)))
+    return Dataset(to_votes(table), types, np.sign(np.array(words)), extra_information(table))
 
 
 def demo_table(judge_names: tuple[str, ...]) -> pd.DataFrame:
@@ -73,11 +75,19 @@ def demo_table(judge_names: tuple[str, ...]) -> pd.DataFrame:
                 {
                     "model": r["model"],
                     "num_words": int(w),
-                    "content": f"A made-up answer of {w} words.",
+                    "content": f"A made-up answer of {w} words." + "\n- point" * (w % 4),
                 }
                 for r, w in zip(table[column], words, strict=True)
             ]
         )
+    # The checklist: people like relevant answers in this made-up world, and don't care for jokes.
+    liked = rng.integers(0, 3, len(table)) + (votes.human > 0)
+    for i, relevance in ((1, liked), (2, 3 - liked)):
+        funny = rng.integers(0, 4, len(table))
+        table[f"basic_response_{i}"] = pd.Series(
+            [{"relevance": int(r), "funny": int(f)} for r, f in zip(relevance, funny, strict=True)]
+        )
+        table[f"errors_response_{i}"] = pd.Series([{"errors": []} for _ in range(len(table))])
     return table
 
 
@@ -126,6 +136,10 @@ def summary(engine: Engine, outcome: Outcome) -> Json:
         }
         for j, judge in enumerate(engine.voters)
     ]
+    extras = [
+        {"name": name, "weight": outcome.weights[:, len(engine.voters) + i].mean()}
+        for i, name in enumerate(engine.column_names(outcome.setup)[len(engine.voters) :])
+    ]
     gain = outcome.gain
     if gain["low"] is None or gain["high"] is None:
         verdict = "no interval"
@@ -143,6 +157,7 @@ def summary(engine: Engine, outcome: Outcome) -> Json:
             "verdict": verdict,
             "chatbots": chatbots,
             "voters": voters,
+            "extras": extras,
             "ahead": int((outcome.tau > outcome.tau_baseline).sum()),
             "pairs": engine.slice_of(outcome.setup).pairs,
             "changes": outcome.setup.changes(),

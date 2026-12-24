@@ -14,6 +14,7 @@ votes). See docs/AI/pilot/theory.md for the short proofs.
 from __future__ import annotations
 
 from collections.abc import Sequence
+from dataclasses import replace
 from typing import Any
 
 import numpy as np
@@ -118,6 +119,7 @@ def inside_correlations(engine: Engine, setup: Setup) -> tuple[Array, Array]:
     Returns (voter with voter, voter with human). Inside one chatbot matters because the win rate
     itself is what we estimate: knowing that GPT-4 usually wins does not help to grade GPT-4.
     """
+    setup = replace(setup, extras=())
     data, graded = engine.slice_of(setup), engine.graded(setup)
     size = len(engine.voters) + 1
     total = np.zeros((size, size))
