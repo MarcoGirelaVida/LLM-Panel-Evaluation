@@ -21,7 +21,7 @@
 - **No number is typed by hand.** The report reads each one from a results file.
 - **Every reference is opened**, and the sentence that supports the claim is noted.
 - **Changes made after seeing results are logged**, with the numbers before and after.
-- No new LLM judges, no paid services, no raw data in git, nothing pushed to the public repository.
+- No new LLM judges, no paid services, no raw data in git. Everything goes to the branch `ai-pilot`, never to `main`.
 
 ## Steps
 

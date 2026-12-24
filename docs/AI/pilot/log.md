@@ -105,7 +105,8 @@ The highest value for one chatbot is 154 (PaLM 2). Nothing is near 200. **The hy
 is not reached.**
 
 - **What the 139 costs.** The weights come from about 4,600 human votes on other chatbots. If only the same 100
-  votes are available, the committee is worth about 127 and the best judge 121.
+  votes are available, the committee is worth about 128 and the best judge 121. Always taking GPT-4 gives 125 in
+  the same kind of experiment, so then a committee is hardly worth the effort.
 - **Simple voting doesn't work.** The majority of all 32 judges is worth 118, less than GPT-4 alone.
 - **Few judges are enough.** The average of the best 3 judges is worth 134, ridge on the best 5 is worth 137.
 - **Correlated errors.** Two judges' errors have a mean correlation of 0.54. By this measure, 32 judges are worth
@@ -168,3 +169,22 @@ Without those pairs the gain is 1.0879 instead of 1.0887.
 measures what a committee is worth against its best judge on human preference votes, or compares it with twice the
 data. "Not found" is not proof.
 
+
+## 24 Dec 2026, evening: the draft report
+
+In `report/pilot/`. Every number in it is a LaTeX command that `scripts/write_report_numbers.py` writes from
+`results/`. A few numbers are typed by hand because they belong to a proof or to a paper, such as 82.8%.
+
+**One choice changed at a time** (`scripts/run_robustness.py`, `results/robustness.csv`). The committee stays ahead in
+all ten versions, by 4.0% to 8.9% per vote. The two that hurt it most: only 50 votes to learn from (4.0%), and a
+committee without GPT-4 (4.8%, interval 1.0 to 8.7). The usual bootstrap interval for the main result is 6.1% to 12.0%,
+so our choice of interval doesn't decide the answer.
+
+**Saved runs repeated.** `scripts/repeat_saved_runs.py` computes all eight runs saved in the panel again from the raw data.
+All numbers are the same.
+
+**The proof about 82.8% now stands alone.** Its last case used a theorem of Dorner et al. A short direct argument
+replaces it.
+
+**Not done.** The PDF was built with pdflatex. Nobody has tried `tectonic`, the LaTeX program in this repository's
+environment, on it.

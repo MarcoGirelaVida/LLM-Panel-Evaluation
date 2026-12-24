@@ -1,0 +1,273 @@
+\documentclass{article}
+
+% Draft of the AI-only pilot. It is not the group's submission.
+% Every number comes from numbers.tex, which scripts/write_report_numbers.py writes from results/.
+\PassOptionsToPackage{numbers, compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true]{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+\input{numbers}
+
+\title{Can a Committee of Weak LLM Judges\\ Beat Twice the Data?}
+
+\author{%
+  Draft from an AI-only pilot\\
+  \normalfont Written by Claude Opus 5.6 for group 32, 24 December 2026.\\
+  \normalfont This is not the group's submission.
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Human votes on chatbot answers are slow and expensive. A language model can act as a judge and vote on
+thousands of answer pairs, and a few human votes then correct its mistakes. We measure what such a judge is
+worth in human votes. On \Pairs{} Chatbot Arena pairs with one human vote and the votes of 32 judges each, 100 human
+votes together with the best single judge are worth \Best{} votes. With a committee of all 32 judges, whose
+weights are learned on other chatbots, they are worth \Committee. Each vote is worth \Gain\% more
+(95\% interval \GainLow{} to \GainHigh), and the committee is ahead for \Ahead{} of \Chatbots{} chatbots. Our
+preregistered hypothesis holds, but no committee comes close to doubling the data. Simple majority voting is
+worse than the best judge alone, because the judges make the same mistakes. Exploratory results suggest that
+asking one strong judge for more than a vote helps about as much as asking 31 more judges.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose we want to know how often people prefer the answers of a new chatbot. We show 100 people two answers each,
+one from our chatbot and one from another, and count how often ours wins. With 100 votes, the result is uncertain by
+about ten percentage points. A judge, a language model that also picks the better answer, costs almost nothing, so it can
+vote on thousands of pairs. But it is wrong in its own way, for example because it likes long answers \cite{zheng2023judging}.
+
+\emph{Prediction-powered inference} (PPI) combines the two \cite{angelopoulos2023ppi, angelopoulos2026ppipp}. If the
+judge sees our chatbot win 60\% of the 100 pairs that people voted on, but only 55\% of all pairs, then these 100 pairs
+were a bit lucky, and we lower the human result accordingly. The better the judge predicts human votes, the more
+of the luck it removes. The \textbf{saving factor}~$\tau$ measures this: with $\tau = 1.5$, 100 human votes are worth 150.
+
+Dorner, Nastl and Hardt \cite{dorner2025limits} proved that $\tau \le 2$ for a judge that agrees with people less often than the
+graded chatbot wins. Their title says it plainly: an LLM as judge won't beat twice the data. Panels of
+judges are popular \cite{verga2024juries}, and combining judges is named as an open direction \cite{chen2026efficient}. This
+leads to our question: \textbf{can a committee of LLM judges save more human votes than the best single judge, and
+even beat twice the data?}
+
+\textbf{What is new here.} The method is not. Learned weights for several predictors in PPI are known
+\cite{miao2023pspa, cowenbreen2026multippi}, and BACON \cite{shi2026bacon} combines several judges with ridge regression as we
+do, for essays, translations and web design. It is also known that judges share their mistakes: nine judges can be worth two independent
+ones \cite{kohli2026nine}. We did not find a paper that measures what a committee is worth against its own
+best judge on human preference votes, or that compares a committee with twice the data. We do that on one public dataset.
+
+\section{Methods}
+
+\textbf{Data.} \emph{Preference Dissection} \cite{li2024dissecting} has \Pairs{} pairs of answers from Chatbot Arena
+\cite{chiang2024arena}. Each pair has one human vote and the votes of 32 judges, from Llama-2-7b to GPT-4~Turbo. Its authors removed pairs that people
+found equally good, so all our results are about decided votes. A chatbot's true win rate is the share of its pairs that people prefer.
+We grade the \Chatbots{} chatbots with at least 400 pairs. To test our code we also use the expert votes of MT-Bench
+\cite{zheng2023judging}.
+
+\textbf{What a judge is worth.} For one chatbot, let $y$ be the human vote on a pair and $f$ the judge's score, for example
+$+1$ or $-1$. With $n$ human votes, PPI++ \cite{angelopoulos2026ppipp} estimates the win rate as
+\begin{equation}
+  \bar y_n - \lambda\,(\bar f_n - \bar f_{\text{all}}), \qquad
+  \tau = \frac{\text{variance of } \bar y_n}{\text{variance of the PPI++ estimate}} = \frac{1}{1 - \rho^2},
+\end{equation}
+where $\bar f_n$ is the mean score on the pairs with a human vote, $\bar f_{\text{all}}$ the mean on all pairs, $\lambda$ is tuned on
+the data, and $\rho$ is the correlation between $y$ and $f$. The last step needs many pairs without a human vote. \textbf{Twice the data therefore means
+that the score explains half of the variance of the human votes}, $\rho^2 = \frac12$.
+
+\textbf{Committees.} A committee turns the votes of its members into one score $f$: by majority, by averaging, or with weights learned by
+ridge regression \cite{hoerl1970ridge}. The members are the best 3, 5, 16 or 32 judges, or the best judge of each model family. Our primary
+committee, fixed in the preregistration, is ridge with all 32.
+
+\textbf{No cheating.} To grade one chatbot, we choose the members, the weights and also the best single judge only on
+pairs in which this chatbot does not appear (about \OtherVotes{} pairs).
+
+\textbf{Main number.} For every chatbot we divide $\tau$ of the committee by $\tau$ of the best single judge and take the geometric mean over
+chatbots. The preregistration says that we are wrong if the 95\% bootstrap interval of this ratio includes 1 or lies below it.
+We draw whole questions 2{,}000 times, because one question can appear in several pairs.
+
+\textbf{Checks before the main analysis.} (1)~On simulated votes, where the right answer is known, the estimates are right up to a small bias and our intervals contain the
+truth in \CoverageLow{} to \CoverageHigh\% of the datasets. (2)~On MT-Bench, we reproduced GPT-4's saving factor for all six chatbots of Dorner et al.\ (\MtLowest{} to
+\MtHighest{} per 100 votes) with differences below 0.001 in $\tau$.
+
+\textbf{Differences from the preregistration.} (1)~It did not say which chatbots count or how strong the ridge penalty is. We fixed 400 pairs
+and a penalty of 100 before the analysis. (2)~It did not say which kind of bootstrap interval. In our simulations, the usual one
+(the middle 95\% of the bootstrap results) contained the truth in only \UsualCoverageLow\% of the datasets in the worst case, so we use the estimate $\pm\, 1.96$ bootstrap standard deviations on the log
+scale. The usual one gives \UsualLow{} to \UsualHigh\% and the same conclusion. (3)~The preregistration should have mentioned that we had already looked at this dataset
+informally. We knew that no single judge gets above about 135 and that the plain average of all judges is no better than the best one. We had not looked at learned weights.
+
+\section{Results}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/chatbots.png}
+  \caption{\textbf{The committee beats the best single judge for every chatbot, and never doubles the data.} What 100 human votes are worth
+  with the ridge committee of all 32 judges and with the best single judge, which is always GPT-4~Turbo. Lines are 95\% intervals
+  from 2{,}000 bootstrap draws of questions. The top row is the geometric mean over the \Chatbots{} chatbots, which have 420 to 928 pairs each.}
+  \label{fig:chatbots}
+\end{figure}
+
+\subsection{The committee wins, but not by much}
+
+Alone, the 32 judges make 100 human votes worth between \LowestJudge{} and \Best. With the best single judge, they are worth \Best{} (95\% interval \BestLow{} to \BestHigh). With the committee they are worth \Committee{}
+(\CommitteeLow{} to \CommitteeHigh).
+\textbf{Each human vote is worth \Gain\% more with the committee (\GainLow{} to \GainHigh)}, so our
+hypothesis holds. In other words, to replace 100 plain votes one needs \BestVotes{} votes with the best judge and \CommitteeVotes{} with the committee. The
+committee is ahead for all \Chatbots{} chatbots (Figure~\ref{fig:chatbots}), though they share pairs and are not \Chatbots{} separate confirmations.
+
+Hiding all human votes but $n$ and estimating the win rate 1{,}000 times gives the same picture without the formula: the gain is \HiddenFifty\%
+for $n=50$, \HiddenHundred\% for $n=100$ and \HiddenTwoHundred\% for $n=200$. Other penalties, other limits for the number of
+pairs, and even a best judge chosen in hindsight do not change the conclusion (Appendix~\ref{app:tables}).
+
+\textbf{Twice the data is far away.} The largest value for one chatbot is \HighestChatbot, and the highest upper end of any interval is \HighestLimit.
+
+\textbf{The gain has a price.} The weights were learned from about \OtherVotes{} human votes on other chatbots. If there are only the same
+100 votes to learn from and to grade with, the committee is worth \SameCommittee. That is more than a single judge chosen with these 100 votes (\SameBest),
+but hardly more than always taking GPT-4 (\HiddenHundredBest{} in the same kind of experiment). The committee is also not only weak judges. Without
+GPT-4 it is worth \NoGptCommittee, which is still \NoGptGain\% more per vote than GPT-4 alone (\NoGptGainLow{} to \NoGptGainHigh).
+
+\subsection{Voting is not enough, and few judges do most of the work}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/reasons.png}
+  \caption{\textbf{More judges stop helping early.} (a)~What 100 votes are worth with the best $k$ judges and three ways of voting. The band is the 95\%
+  interval for learned weights. (b)~Exploratory: other information from GPT-4 helps about as much as 31 more judges. Diamonds use GPT-4 only,
+  circles use all 32 judges. ``All extra information'' is the checklist, the layout of the answers and the name of the opponent. Lines are 95\% intervals.
+  Both panels: geometric mean over \Chatbots{} chatbots.}
+  \label{fig:reasons}
+\end{figure}
+
+A simple majority of all 32 judges is worth \MajorityAll, clearly less than GPT-4 alone (Figure~\ref{fig:reasons}a). Weak judges
+outvote the good ones. Averaging only the best three is worth \AverageThree, and learned weights on the best five \RidgeFive, so most of the gain needs
+only a few judges.
+
+The reason is that the judges make the same mistakes. The errors of two judges have a mean correlation of \ErrorCorrelation. If all
+pairs of judges were equally alike, 32 of them would be worth only \EffectiveJudges{} independent ones. This agrees with
+what others found for other tasks \cite{kohli2026nine}.
+
+\subsection{Why not twice the data? (exploratory)}
+
+We did the rest after seeing the main result.
+
+\textbf{Single judges agree too rarely.} The best judge agrees with people on \BestAgreement\% of the pairs. We show in
+Appendix~\ref{app:proof} that a judge that says yes or no needs at least 82.8\% to double the data, and more if the chatbot wins or loses most
+of its pairs. For every one of our chatbots, even the judge that turns out best is below what is needed. The bound of Dorner et al.\ is not the reason: its condition holds only for
+one chatbot, GPT-4. For a committee, whose score is more than yes or no, staying below 2 is an observation and not a theorem.
+
+\textbf{A large part of the vote stays unexplained.} GPT-4 explains \ShareBest\% of the variance of a human vote and the other 31 judges add \ShareOthers. Twice the data
+needs 50. The remaining part is what the judges miss, plus the taste and the carelessness of one
+person. With one vote per pair we cannot separate these two. If two people agreed on only 75\% of the pairs of a chatbot that wins half of the time,
+no judge at all could do better than twice the data. Noise matters a lot: when we flip 10\% of the human votes at random, the
+committee falls from \Committee{} to \Careless.
+
+\textbf{Asking for more than a vote helps.} The dataset also contains a checklist that GPT-4 filled in for both answers: 20 ratings and a list of errors. GPT-4's vote
+together with this checklist is worth \GptChecklist, about as much as the votes of 32 judges (Figure~\ref{fig:reasons}b; \GptChecklistGain\% more per vote, \GptChecklistLow{} to
+\GptChecklistHigh, not significant after correcting for seven comparisons). With all judges and everything we know about a pair we reach \Everything. This
+suggests asking a good judge more questions before adding more judges.
+
+\textbf{MT-Bench looks better than it is.} Why is GPT-4 worth up to \MtHighest{} there? Many pairs have several experts, whose majority counts, and pairs without a winner are dropped, so the
+easy ones remain. With one expert per pair and nothing dropped, GPT-4's average falls from \MtMajority{} to \MtOneAll, close to our \Best.
+
+\section{Discussion and limitations}
+
+A committee of judges makes human votes go further than the best single judge, and it stays ahead in every check we tried, by 4 to 9\%. But this is much
+smaller than what the step from no judge to one good judge brings, it needs learned weights, and it needs many human votes on other chatbots. Someone with 100 votes and
+nothing else can simply use GPT-4. Twice the data looks out of reach for votes of judges like these.
+
+\textbf{Limitations.} (1)~This is one dataset. The judges are from 2023, and newer ones may be better or more alike. (2)~People were asked once per pair, so we do not
+know how much of a vote is noise. (3)~Pairs that people found equally good were removed. With them, all values would probably be lower, as on MT-Bench.
+(4)~We assume that the judges see very many pairs without human votes. (5)~We grade with old weights: if a new chatbot is very different from the old ones, the
+weights may fit worse. The estimate stays honest, but it saves less. (6)~PPI++ is slightly biased with few votes, because it tunes $\lambda$ on the same votes. In our simulations the bias was about a
+tenth of the standard error. (7)~The exploratory results come from the same pairs as the main result and need new data for a clean test.
+
+\textbf{Code and data.} \url{https://github.com/MarcoGirelaVida/LLM-Panel-Evaluation}, branch \texttt{ai-pilot}. The votes themselves are not in the repository because of
+their licence.
+
+\section{Use of AI tools}
+
+Claude Opus 5.6 (Claude Code, paid subscription, in the cloud) did everything in this pilot after the preregistration: plan, code, experiments, checks, figures and text. One group
+member started it, chose to use all pairs and the open copy of the dataset, and asked for the control panel. Nobody in the group has checked the result yet.
+
+How the output was checked: the method had to find known answers in simulated data and to reproduce a published result. Then three separate AI agents checked it. The first recomputed
+the main numbers with its own code, without seeing ours, and also got \Committee{} and \Best. The second looked for mistakes and found seven, among them a wrong comparison with human
+experts and a wrong wording of the savings. The third opened every reference except one behind a paywall \cite{hoerl1970ridge}, for which it checked the publisher's record. All
+mistakes and how they were found are listed in \texttt{docs/AI/pilot/log.md}.
+
+\section{Statement of contributions}
+
+The group chose the question, the datasets and the planned analysis, and wrote them down in the preregistration with the help of an AI. The rest of this pilot was done by the AI.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\appendix
+
+\section{A yes/no judge needs 82.8\% agreement to double the data}
+\label{app:proof}
+
+\textbf{Claim.} Let a judge that says yes or no agree with people on a share $a$ of the pairs. If $\frac12 \le a < 2(\sqrt2 - 1) \approx 0.828$,
+then $\tau < 2$, whatever the win rate is.
+
+\textbf{Proof.} Let $b$ be the win rate and $e = 1 - a$ the share of mistakes. Let $x$ be the share of pairs that the chatbot wins and the judge calls a loss. Then
+$e - x$ is the share that it loses and the judge calls a win. The judge says ``win'' on a share $p = b + e - 2x$, and for votes coded as 0 and 1 the
+covariance of judge and human is $c = b - x - bp$. Both are linear in $x$. In
+\begin{equation*}
+  \rho^2 = \frac{c^2}{b(1-b)\,p(1-p)}
+\end{equation*}
+the top is the square of a linear function and the bottom is positive and concave, so $\rho^2$ is convex in $x$ and largest at an end: all mistakes are missed wins, or all are
+false wins. If all are missed wins, then $x = e$ and $\rho^2 = (1-b)(b-e) \,/\, \bigl(b(1-b+e)\bigr)$. This is $\frac12$ exactly when
+\begin{equation*}
+  a = 1 - b + \frac{b}{2-b},
+\end{equation*}
+which is smallest at $b = 2 - \sqrt2$, with $a = 2(\sqrt2 - 1)$. The other end is the same case with wins and losses swapped. Both ends exist if $e \le \min(b, 1-b)$.
+
+If not, swap wins and losses if necessary so that $b \ge \frac12$. Then $1 - b < e \le \frac12 \le b$. One end is still $x = e$, where now $\rho^2 < (2b-1)/(2b) < \frac12$. At the other end every loss is called a win, so
+$x = e - (1-b)$ and $\rho^2 = (1-b)(b+e-1) \,/\, \bigl(b(2-b-e)\bigr)$. This grows with $e$, and at $e = \frac12$ it is below $\frac12$ for every $b$. \hfill$\square$
+
+The best case is thus a win rate of 41\% or 59\%. With a win rate of 50\% the judge needs at least 83.3\%, with 75\% at least 85\%.
+
+\section{All committees and robustness}
+\label{app:tables}
+
+\begin{table}[h]
+  \caption{\textbf{Every preregistered committee.} ``Worth'' is what 100 human votes are worth. ``Gain'' is how much more a vote is worth than with the best single judge (\Best), in per cent, with its 95\%
+  interval from 400 bootstrap draws. Committees of random judges, the preregistered reference, are in \texttt{results/preregistered/random\_committees.csv}. On average they are worse than the best judges, for every size and rule.}
+  \label{tab:committees}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrlrrlrrl}
+    \toprule
+    & \multicolumn{3}{c}{majority} & \multicolumn{3}{c}{average} & \multicolumn{3}{c}{ridge} \\
+    \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+    members & worth & gain & interval & worth & gain & interval & worth & gain & interval \\
+    \midrule
+    \input{table_committees}
+  \end{tabular}
+\end{table}
+
+\begin{table}[h]
+  \caption{\textbf{The main comparison with one choice changed at a time.} Only the first row was preregistered. ``Only the same $n$ votes'': the $n$ votes that grade the chatbot also have to
+  choose the best judge and the weights (five parts, learned on four and used on the fifth); measured in 1{,}000 repetitions.}
+  \label{tab:robustness}
+  \centering
+  \small
+  \begin{tabular}{lrrrlr}
+    \toprule
+    & committee & judge & gain in \% & 95\% interval & chatbots ahead \\
+    \midrule
+    \input{table_robustness}
+  \end{tabular}
+\end{table}
+
+\end{document}

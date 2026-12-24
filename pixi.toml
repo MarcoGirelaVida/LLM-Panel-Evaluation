@@ -43,6 +43,10 @@ check-method = "python -u scripts/check_method.py"
 known-answer = "python scripts/run_known_answer.py"
 preregistered = "python scripts/run_preregistered.py"
 rehearsal = "python scripts/run_preregistered.py --rehearsal"
+robustness = "python scripts/run_robustness.py"
+repeat-runs = "python scripts/repeat_saved_runs.py"
+# Everything the draft report reads: its numbers, its two tables and its two figures.
+report-files = "python scripts/write_report_numbers.py && python scripts/draw_report_figures.py"
 
 [activation.env]
 OMP_NUM_THREADS = "1"  # the scripts start their own four processes

@@ -21,7 +21,7 @@ Course rule: record what was tried, what failed, and what AI tools got wrong and
 - **Who:** started by one team member; Claude Code (cloud), model Claude Opus 5.6, did all the work, with three separate agents as checkers
 - **Type:** the preregistered analysis (confirmatory) and extras (exploratory), as a rehearsal. The group has not reviewed it.
 - **Goal:** see how far an AI gets alone, and find the problems early
-- **What was done:** `docs/AI/pilot/` (plan, log, maths), `src/judgecommittee/`, and a control panel (`docs/panel.md`)
+- **What was done:** `docs/AI/pilot/` (plan, log, maths, references), `src/judgecommittee/`, a control panel (`docs/panel.md`), and a draft report with a one-page summary (`report/pilot/`)
 - **Result:** the ridge committee makes 100 human votes worth 139 (134 to 144), the best single judge 127. Gain +8.9% (5.9% to 12.0%). Twice the data is not reached. Files in `results/preregistered/` and `results/runs/`.
 - **Dead ends / what failed:** majority of all 32 judges (worse than the best judge), answer length as a judge, a fitted curve for endless judges. All in the pilot log.
 - **AI mistakes caught:** used the votes of MT-Bench's authors (caught by comparing with the published figure); wrong comparison with human experts, wrong setup in three panel experiments, "saves 9% more votes" (caught by a separate checker). Full list in the pilot log.

@@ -38,8 +38,11 @@ missed wins, or all are false wins.
 
 If all are missed wins, ρ² = (1 − b)(b − e) / (b(1 − b + e)). Setting this to 1/2 gives
 a = 1 − b + b / (2 − b). This is smallest at b = 2 − √2, where a = 2(√2 − 1). The other end is the same
-case with b and 1 − b swapped. The ends exist if e ≤ min(b, 1 − b). If not, a ≤ max(b, 1 − b), and
-then τ ≤ 2 by Dorner et al. (2025), Theorem 6. □
+case with b and 1 − b swapped. The ends exist if e ≤ min(b, 1 − b).
+
+If not, swap wins and losses if necessary so that b ≥ ½. Then 1 − b < e ≤ ½ ≤ b. One end is still x = e, and
+there ρ² < (2b − 1) / (2b) < ½. At the other end every loss is called a win, so x = e − (1 − b) and
+ρ² = (1 − b)(b + e − 1) / (b(2 − b − e)). This grows with e, and at e = ½ it is below ½ for every b. □
 
 82.8% is the best case, for a chatbot that wins 41% or 59% of its pairs. All others need more. On our data
 the best judge agrees on 78.8% of all pairs. For each of the 16 chatbots, we compared the best judge for this

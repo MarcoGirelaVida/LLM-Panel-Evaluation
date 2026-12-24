@@ -1,0 +1,35 @@
+# References of the draft report
+
+Checked on 24 Dec 2026 by a separate agent that opened each paper. BibTeX: `report/pilot/refs.bib`.
+None of them is marked as retracted.
+
+| Paper | What we use it for | What it says |
+|---|---|---|
+| Dorner, Nastl & Hardt, ICLR 2025 | The bound of 2 | Theorem 6: ρ² ≤ 0.5 if 0.5 ≤ agreement ≤ win rate. Theorem 10 extends it to scores under a condition |
+| Angelopoulos et al., Science 2023 | PPI | Read as arXiv version |
+| Angelopoulos, Duchi & Zrnic, Annals of Applied Statistics 2026 | PPI++ | Never worse than people alone, if there are enough votes |
+| Zheng et al., NeurIPS 2023 | MT-Bench | Expert votes and GPT-4 verdicts |
+| Chiang et al., ICML 2024 | Chatbot Arena | Where the pairs come from |
+| Li et al., ACL 2024 | Preference Dissection | 32 LLMs. Ties were removed. The total of 5,240 is not printed in the paper, it is the size of the released file |
+| Verga et al., arXiv 2404.18796 | Panels are popular | A panel of small models beats one large judge, but not always its own best member |
+| Chen et al., ICML 2026 | Open direction | Names multi-judge ensembles as future work |
+| Miao et al., arXiv 2311.14220 | Known method | One learned weight per predictor |
+| Cowen-Breen et al., ICLR 2026 | Known method | Learned weights for several predictors. On human votes with two raters only |
+| Shi et al. (BACON), arXiv 2607.16239 | Known method | Several AI judges, ridge regression, cross-fitting, PPI. No preference votes, no comparison with the best judge |
+| Kohli, arXiv 2605.29800 | Judges are alike | Nine judges are worth about two independent votes |
+| Hoerl & Kennard, Technometrics 1970 | Ridge regression | Only the publisher's record was checked, the paper is behind a paywall |
+
+**Close, but not the same.** DIAL (arXiv 2609.31215), ANCHOR (2609.19599) and APTE (2612.10590) combine several judges with human
+votes for rankings. None reports what a committee is worth against its best judge, or compares it with twice the data. The
+supplements of ANCHOR and APTE are not public, so they were not read.
+
+**Good to know for the group's own version**
+
+- Zhou, Song & Zanette (ICML 2025): GPT-4 saves 12.2% of the votes on Chatbot Arena, which is a τ of about 1.14. They grade pairs of
+  chatbots, we grade one chatbot against all others.
+- De Bartolomeis et al. (NeurIPS 2025): seven LLMs instead of one improve the variance from about 6% to 16% with 50 samples in surveys.
+- Bang et al. (arXiv 2611.38214): 16 simulated survey takers together are worth 24.8 people, the best single one 23.2.
+- LACE (arXiv 2608.16210) and TC-PPI (2609.34156) use more than a vote as information, but no checklist against human votes. We found
+  no paper that does.
+
+"We found none" means: searched on arXiv and OpenAlex on 24 Dec 2026, most hits judged by title.
