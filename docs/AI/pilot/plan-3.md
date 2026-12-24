@@ -1,0 +1,71 @@
+# Plan of the third study: one judge of 2026 against the committee of 2023
+
+24 Dec 2026, evening. Written after the second study and before the new judge has read any pair of this dataset.
+
+## Why
+
+The first study says: 100 human votes are worth 139 with a committee of 32 judges and 127 with the best single judge. All these judges are
+from 2023 and gave one bare vote. The second study, on other data, says that one more question helps a judge: *which answer gives more
+of what the person needs?* Two things are open.
+
+1. Would one judge of today, with two questions, replace the whole committee?
+2. Is the second question worth asking, or is it enough to count the words, which is free? In the second study this looked like +2.0%
+   on top of the words, but we found it by looking at the result, so it needs a test on other data.
+
+## Data
+
+Preference Dissection, the dataset of the first study: 5,240 pairs from Chatbot Arena, one human vote each, 32 judges. We draw 1,500 pairs by
+chance, never the same question twice. Left out: pairs above 4,000 characters and pairs with sexual words (the filter of the second study).
+If a reader reports a pair that nobody should have to read, we leave it out before the comparison and say so.
+
+**What is not fresh.** The human votes and the 32 old judges have been analysed in every detail in the first study. New are only the answers of
+the new judge. No one has compared them with anything.
+
+## The judge
+
+Claude Opus 5.6, the best judge of the second study. For each pair it says, on the five steps of the second study, first which answer is
+better overall (`vote`), and then which gives more of what the person needs (`full`). Same reader for both. The order of the two answers is
+random. A skipped or unusable answer counts as "equal".
+
+## What we compute
+
+The rules of the first study: τ for each of the 16 chatbots with at least 400 pairs, all weights learned only on pairs in which this chatbot does not
+appear, geometric mean over the chatbots. Everything is graded on the drawn pairs only.
+
+- The committee learns its 32 weights from **all** pairs without the graded chatbot (about 4,600), exactly as in the first study.
+- The new judge learns its two or three weights only from the drawn pairs (about 1,300). So the committee has a head start.
+- Intervals: estimate ± z · spread of 2,000 bootstrap samples of whole questions, on the log scale. Two main comparisons, so each gets
+  a 97.5% interval.
+
+## The two main comparisons
+
+**1. One new judge against 32 old ones:** τ of Opus with two questions, divided by τ of the ridge committee.
+*Above 1:* today one good judge replaces the committee. *Below 1:* the committee is still better. *Contains 1:* no clear difference, and the interval says
+how large it could be.
+
+**2. Is the second question more than counting words?** τ of `vote`, `full` and the word count, divided by τ of `vote` and the word count.
+We expect it to be above 1. *What would prove us wrong:* the interval contains 1 or lies below it.
+
+The word count is the logarithm of the ratio of the two lengths in words.
+
+## Also reported, but only as a description
+
+Opus with one vote; with the word count; GPT-4 Turbo of 2023 on the same pairs; the committee and Opus together; everything against twice the data.
+
+## Can we see anything with 1,500 pairs?
+
+A rehearsal with GPT-4's old answers (its rating "information richness" in the place of `full`) gives a spread of 2.1% for comparison 1 and 0.7% for
+comparison 2. So comparison 1 shows a difference of about 6% or more in most cases, and comparison 2 one of about 2%. Smaller differences will look
+like "not clear".
+
+## Limits that we know already
+
+- Chatbot Arena has been public since 2023. Opus may have seen some of these pairs, with the human vote, in its training. We can't check this. It would make
+  Opus look better than it is.
+- One reader gets many pairs in one go, and it knows a little about this project from its memory. It is told to judge only by the text.
+- People who voted "tie" are not in this dataset.
+
+## Rules
+
+Nothing above changes after the first comparison with human votes. Everything is reported. The judge's answers are uploaded before the
+comparison.
