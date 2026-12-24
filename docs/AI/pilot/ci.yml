@@ -1,0 +1,19 @@
+# Checks for every push. To switch them on, a person has to move this file to .github/workflows/ci.yml:
+# GitHub does not let the AI push workflow files.
+name: checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: prefix-dev/setup-pixi@v0.9.6
+        with:
+          environments: default
+      - run: pixi run lint
+      - run: pixi run typecheck
+      - run: pixi run test

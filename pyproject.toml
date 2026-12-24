@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "judgecommittee"
+version = "0.1.0"
+description = "Saving factors of single LLM judges and of judge committees under prediction-powered inference"
+requires-python = ">=3.12"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/judgecommittee"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "NPY", "PT", "SIM", "RUF"]
+ignore = ["RUF002", "RUF003"]  # Greek letters such as τ and ρ are fine in comments and docstrings
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

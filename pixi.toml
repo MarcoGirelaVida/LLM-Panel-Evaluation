@@ -5,6 +5,39 @@ name = "LLM-Panel-Evaluation"
 platforms = ['linux-64']
 version = "0.1.0"
 
-[tasks]
-
 [dependencies]
+python = "3.12.*"
+numpy = "*"
+pandas = "*"
+pyarrow = "*"
+scipy = "*"
+matplotlib-base = "*"
+pytest = "*"
+pytest-cov = "*"
+ruff = "*"
+mypy = "*"
+pandas-stubs = "*"
+scipy-stubs = "*"
+
+[pypi-dependencies]
+judgecommittee = { path = ".", editable = true }
+
+# LaTeX is only needed to build the report, so it lives in its own environment.
+[feature.report.dependencies]
+tectonic = "*"
+
+[environments]
+report = { features = ["report"] }
+
+[tasks]
+lint = "ruff check . && ruff format --check ."
+typecheck = "mypy src"
+test = "pytest -q"
+data = "python scripts/download_data.py"
+check-method = "python -u scripts/check_method.py"
+known-answer = "python scripts/run_known_answer.py"
+preregistered = "python scripts/run_preregistered.py"
+rehearsal = "python scripts/run_preregistered.py --rehearsal"
+
+[activation.env]
+OMP_NUM_THREADS = "1"  # the scripts start their own four processes
