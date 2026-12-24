@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Judge committee lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || ''</script>
+</head>
+<body>
+<nav id="rail" aria-label="Pages">
+  <a class="brand" href="#/lab"><img src="icon.svg" alt="" width="30" height="30"><span>Judge committee<br>lab</span></a>
+  <div id="pages"></div>
+  <div id="rail-foot"></div>
+</nav>
+<main id="page" tabindex="-1"><p class="loading">Loading the votes…</p></main>
+<div id="tooltip" role="tooltip" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<noscript>This page needs JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

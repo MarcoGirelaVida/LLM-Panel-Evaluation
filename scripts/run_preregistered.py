@@ -23,20 +23,12 @@ import numpy as np
 
 from judgecommittee import analysis
 from judgecommittee.data import RAW, load_preference_dissection, to_votes
-from judgecommittee.simulate import World, as_file_table, make_votes
+from judgecommittee.simulate import JUDGE_NAMES, World, as_file_table, make_votes
 from judgecommittee.votes import Votes
 
 RESULTS = Path(__file__).parents[1] / "results"
 MIN_PAIRS = 400
 SEED = 20261224
-NAMES = (
-    "gpt-3.5-turbo-1106 gpt-4-1106-preview llama-2-13b llama-2-13b-chat llama-2-70b "
-    "llama-2-70b-chat llama-2-7b llama-2-7b-chat mistral-7b mistral-7b-instruct-v0.1 "
-    "mistral-7b-instruct-v0.2 mistral-8x7b mistral-8x7b-instruct-v0.1 qwen-14b qwen-14b-chat "
-    "qwen-72b qwen-72b-chat qwen-7b qwen-7b-chat tulu-2-dpo-13b tulu-2-dpo-70b tulu-2-dpo-7b "
-    "vicuna-13b-v1.5 vicuna-7b-v1.5 wizardLM-13b-v1.2 wizardLM-70b-v1.0 yi-34b yi-34b-chat yi-6b "
-    "yi-6b-chat zephyr-7b-alpha zephyr-7b-beta"
-)
 
 
 def write_rehearsal_file(path: Path) -> None:
@@ -47,7 +39,7 @@ def write_rehearsal_file(path: Path) -> None:
         votes.model_2,
         votes.human,
         votes.judges,
-        tuple(NAMES.split()),
+        JUDGE_NAMES,
         votes.query,
     )
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -19,6 +19,9 @@ src = ["src", "scripts", "tests"]
 select = ["E", "F", "W", "I", "UP", "B", "NPY", "PT", "SIM", "RUF"]
 ignore = ["RUF002", "RUF003"]  # Greek letters such as τ and ρ are fine in comments and docstrings
 
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Body"]  # the way FastAPI declares inputs
+
 [tool.mypy]
 python_version = "3.12"
 strict = true
