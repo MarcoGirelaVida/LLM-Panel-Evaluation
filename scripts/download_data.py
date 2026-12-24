@@ -20,6 +20,7 @@ PD_FILE = "resolve/main/data/train-00000-of-00001-ef26d1478acef50b.parquet"
 OFFICIAL = f"{HUB}/GAIR/preference-dissection/{PD_FILE}"
 OPEN_COPY = f"{HUB}/Preference-Dissection/preference-dissection/{PD_FILE}"
 MTBENCH = f"{HUB}/lmsys/mt_bench_human_judgments/resolve/main/data"
+MULTIPREF = f"{HUB}/allenai/multipref/resolve/main"  # licence ODC-BY, for the second study
 
 # File name, address and SHA-256 checksum as published by Hugging Face.
 FILES = {
@@ -34,6 +35,14 @@ FILES = {
     "mtbench_gpt4_pair.parquet": (
         f"{MTBENCH}/gpt4_pair-00000-of-00001-c0b431264a82ddc0.parquet",
         "57068327ffb5f8fddb15fedbbfe40b26fe862da2326331e5cf64a42320a00e71",
+    ),
+    "multipref.parquet": (
+        f"{MULTIPREF}/data/train-00000-of-00001.parquet",
+        "14dfd204e4e25e426a49904e738e1edd5269bc5fcd5fc3b2b9344864c3569d87",
+    ),
+    "multipref_gpt4.parquet": (
+        f"{MULTIPREF}/gpt4_overall_binarized/train-00000-of-00001.parquet",
+        "ac88d93bff37b9a59b89c1c45702375f762f2d8b7a03f60bb8aea1ad7322e221",
     ),
 }
 

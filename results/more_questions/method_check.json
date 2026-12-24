@@ -1,0 +1,56 @@
+{
+  "useful checklist": {
+    "people share": 0.213,
+    "mean gain": [
+      1.0202,
+      0.9943
+    ],
+    "spread over datasets": [
+      0.0057,
+      0.0083
+    ],
+    "spread by bootstrap": [
+      0.0059,
+      0.0103
+    ],
+    "interval holds the mean gain": [
+      0.99,
+      1.0
+    ],
+    "called better": [
+      0.89,
+      0.0
+    ],
+    "called worse": [
+      0.0,
+      0.01
+    ]
+  },
+  "useless checklist": {
+    "people share": 0.213,
+    "mean gain": [
+      1.0016,
+      0.9839
+    ],
+    "spread over datasets": [
+      0.0024,
+      0.0084
+    ],
+    "spread by bootstrap": [
+      0.003,
+      0.0107
+    ],
+    "interval holds the mean gain": [
+      1.0,
+      1.0
+    ],
+    "called better": [
+      0.02,
+      0.0
+    ],
+    "called worse": [
+      0.0,
+      0.17
+    ]
+  }
+}
