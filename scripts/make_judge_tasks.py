@@ -33,6 +33,9 @@ SEXUAL = re.compile(
     r"|virgin(?:ity)?)\b",
     re.IGNORECASE,
 )
+# A reader reported this pair: a sexual text that the word list had missed. It stays in the list of
+# pairs, marked as left out, so that the draw is still the same.
+LEFT_OUT = {"17ef76af20ee477184bcf39adea4c4b7"}
 
 SHARED = """Each item shows what a person wrote to a chatbot, and two answers, A and B, from two \
 chatbots. {what} Judge only by the text in front of you. The order of the two answers is random. \
@@ -93,6 +96,7 @@ def main() -> None:
     rng = np.random.default_rng(SEED)
     listed = drawn[["comparison_id", "model_a", "model_b", "source"]].copy()
     listed.insert(0, "pair", range(len(drawn)))
+    listed["left_out"] = listed["comparison_id"].isin(LEFT_OUT)
     private = ROOT / "data/processed/more_questions"
     private.mkdir(parents=True, exist_ok=True)
     order: dict[str, np.ndarray] = {}
@@ -104,6 +108,8 @@ def main() -> None:
         items = []
         for row in rng.permutation(len(drawn)):
             pair = drawn.iloc[row]
+            if pair["comparison_id"] in LEFT_OUT:
+                continue
             answers = [pair["completion_a"], pair["completion_b"]]
             if turned[row]:
                 answers.reverse()

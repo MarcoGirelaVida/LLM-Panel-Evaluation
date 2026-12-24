@@ -25,7 +25,8 @@ pairs with the same question. That leaves 3,903 pairs to draw from.
 
 **One change before the start.** In a first trial with 43 readings, one reader reported a sexual text about minors in the chat logs.
 We threw the trial and the draw away, added the word filter (in `scripts/make_judge_tasks.py`), and drew again. No answer of a
-judge had been compared with a human vote.
+judge had been compared with a human vote. During the real run, a reader reported one more such pair that the filter had missed. It
+is left out too, again before any comparison, so 599 pairs remain.
 
 **What we already looked at,** to choose the number of pairs: how much people agree with each other, how often they vote for
 the second answer, and how long the texts are. We have not compared any judge with the people, and that includes the votes of
