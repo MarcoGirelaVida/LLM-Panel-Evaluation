@@ -114,3 +114,18 @@ difference between more questions and more judges only if it is about 3% or larg
 - Everything is reported, whatever comes out.
 - The judges' answers are saved in `results/more_questions/`, so that everybody can compute the result again. The judges
   themselves can't be repeated exactly.
+
+## Corrections, written after the result
+
+24 Dec 2026, late evening. A separate checker read this plan and the code after the comparison. The plan above is unchanged, and none of
+these points changes a number or a decision. They change how to say it.
+
+- **"One person's vote explains only about 23% of another person's vote" is wrong.** 0.23 is the correlation between the votes of two people.
+  So one person's vote explains about 5% of another's (0.23²). What is right: 23% is what a *perfect* judge could explain, one that
+  knows the average opinion of all people.
+- **"About 130 votes per 100" is for all 7,542 pairs between different chatbots.** For the 599 drawn pairs the limit is 136 (129 to 144).
+- **"At the same reading cost" is loose.** The second comparison is one reading by one judge against four readings by four judges. A
+  checklist needs a longer answer but reads the texts only once.
+- **"True gain" in the table of made-up worlds** is the average of our own estimate over many made-up datasets.
+- **The interval of comparison 2 is a little lopsided.** The bootstrap samples average +0.7%, the estimate is +1.5%, because the "best judge" can change from sample
+  to sample. So don't lean on the +1.5%, only on "no clear difference".

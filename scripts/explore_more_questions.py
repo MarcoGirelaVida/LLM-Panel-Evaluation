@@ -10,6 +10,10 @@ needs) is almost the only point that counts. So we ask:
 3. Is it the same in the first dataset, with GPT-4's ratings?
 4. How good is one more person as the judge, on the same pairs?
 
+Careful: one question and the checklist were read by two different readers of the same model. So
+"vote and full" joins two readings, and part of its gain is only the second reading. "one reader"
+takes both answers from the checklist, where the vote came last.
+
 Writes results/more_questions/exploratory.json
 """
 
@@ -33,7 +37,7 @@ from judgecommittee.setup import Setup
 from judgecommittee.studies import BEST, paired
 
 DRAWS, WORKERS = 2000, 4
-FULL = POINTS.index("full")
+FULL, LAST = POINTS.index("full"), POINTS.index("vote")
 REST = [i for i in range(len(POINTS)) if i != FULL]
 
 
@@ -47,9 +51,16 @@ def setups(j: Judges, weights: Array) -> dict[str, float]:
 
     ways: dict[str, Callable[[Array, Array], tuple[Array, ...]]] = {
         "vote": lambda vote, points: (vote,),
-        "vote as yes or no": lambda vote, points: (np.sign(vote),),
+        "vote without its strength": lambda vote, points: (np.sign(vote),),
         "vote and length": lambda vote, points: (vote, j.longer),
         "vote and full": lambda vote, points: (vote, points[:, [FULL]]),
+        "vote, one reader": lambda vote, points: (points[:, [LAST]],),
+        "vote and full, one reader": lambda vote, points: (points[:, [LAST, FULL]],),
+        "vote and length, one reader": lambda vote, points: (points[:, [LAST]], j.longer),
+        "vote, full and length, one reader": lambda vote, points: (
+            points[:, [LAST, FULL]],
+            j.longer,
+        ),
         "vote, full and length": lambda vote, points: (vote, points[:, [FULL]], j.longer),
         "checklist": lambda vote, points: (points,),
         "checklist without full": lambda vote, points: (points[:, REST],),
@@ -81,9 +92,15 @@ def some_draws(judges: Judges, task: tuple[int, int]) -> list[dict[str, float]]:
 
 
 COMPARISONS = {
-    "five possible votes against three": ("vote", "vote as yes or no"),
+    "five possible votes against three": ("vote", "vote without its strength"),
     "adding length to the vote": ("vote and length", "vote"),
     "adding full to the vote": ("vote and full", "vote"),
+    "adding full to the vote, one reader": ("vote and full, one reader", "vote, one reader"),
+    "adding full to vote and length, one reader": (
+        "vote, full and length, one reader",
+        "vote and length, one reader",
+    ),
+    "checklist against vote and full, one reader": ("checklist", "vote and full, one reader"),
     "checklist against vote and length": ("checklist", "vote and length"),
     "checklist against vote and full": ("checklist", "vote and full"),
     "checklist without full against vote": ("checklist without full", "vote"),

@@ -1,0 +1,178 @@
+{
+  "pairs": 1500,
+  "chatbots": 16,
+  "main": {
+    "1. Opus with two questions against 32 old judges": {
+      "value": 1.1848,
+      "low": 1.0981,
+      "high": 1.2783,
+      "better for": 16
+    },
+    "2. the second question on top of vote and words": {
+      "value": 1.0476,
+      "low": 1.0149,
+      "high": 1.0815,
+      "better for": 15
+    }
+  },
+  "description": {
+    "second question on top of the vote": {
+      "value": 1.0694,
+      "low": 1.0338,
+      "high": 1.1064,
+      "better for": 16
+    },
+    "words on top of the vote": {
+      "value": 1.0265,
+      "low": 1.0099,
+      "high": 1.0433,
+      "better for": 14
+    },
+    "words on top of two questions": {
+      "value": 1.0055,
+      "low": 0.9974,
+      "high": 1.0137,
+      "better for": 12
+    },
+    "Opus with one vote against GPT-4 Turbo": {
+      "value": 1.2017,
+      "low": 1.1324,
+      "high": 1.2753,
+      "better for": 16
+    },
+    "Opus with one vote against 32 old judges": {
+      "value": 1.1078,
+      "low": 1.0387,
+      "high": 1.1816,
+      "better for": 14
+    },
+    "Opus with everything against 32 old judges": {
+      "value": 1.1913,
+      "low": 1.1168,
+      "high": 1.2708,
+      "better for": 16
+    },
+    "Opus with everything against 32 old judges and words": {
+      "value": 1.1902,
+      "low": 1.1158,
+      "high": 1.2694,
+      "better for": 16
+    },
+    "Opus on top of 32 old judges": {
+      "value": 1.1941,
+      "low": 1.1274,
+      "high": 1.2649,
+      "better for": 16
+    },
+    "32 old judges on top of Opus": {
+      "value": 1.0079,
+      "low": 0.9936,
+      "high": 1.0224,
+      "better for": 11
+    }
+  },
+  "τ": {
+    "32 old judges": {
+      "value": 1.3486,
+      "low": 1.2668,
+      "high": 1.4356
+    },
+    "Opus, one vote": {
+      "value": 1.494,
+      "low": 1.3906,
+      "high": 1.6051
+    },
+    "Opus, vote and words": {
+      "value": 1.5336,
+      "low": 1.4274,
+      "high": 1.6476
+    },
+    "Opus, two questions": {
+      "value": 1.5978,
+      "low": 1.4772,
+      "high": 1.7281
+    },
+    "Opus, two questions and words": {
+      "value": 1.6066,
+      "low": 1.4859,
+      "high": 1.7371
+    },
+    "GPT-4 Turbo": {
+      "value": 1.2432,
+      "low": 1.1772,
+      "high": 1.313
+    },
+    "GPT-4 Turbo and words": {
+      "value": 1.278,
+      "low": 1.209,
+      "high": 1.3511
+    },
+    "words alone": {
+      "value": 1.0676,
+      "low": 1.0411,
+      "high": 1.0947
+    },
+    "32 old judges and words": {
+      "value": 1.3499,
+      "low": 1.2682,
+      "high": 1.4369
+    },
+    "32 old judges and Opus with two questions": {
+      "value": 1.6104,
+      "low": 1.4882,
+      "high": 1.7426
+    }
+  },
+  "τ against twice the data": {
+    "32 old judges": {
+      "value": 0.6743,
+      "low": 0.6334,
+      "high": 0.7178
+    },
+    "Opus, one vote": {
+      "value": 0.747,
+      "low": 0.6953,
+      "high": 0.8026
+    },
+    "Opus, vote and words": {
+      "value": 0.7668,
+      "low": 0.7137,
+      "high": 0.8238
+    },
+    "Opus, two questions": {
+      "value": 0.7989,
+      "low": 0.7386,
+      "high": 0.8641
+    },
+    "Opus, two questions and words": {
+      "value": 0.8033,
+      "low": 0.743,
+      "high": 0.8685
+    },
+    "GPT-4 Turbo": {
+      "value": 0.6216,
+      "low": 0.5886,
+      "high": 0.6565
+    },
+    "GPT-4 Turbo and words": {
+      "value": 0.639,
+      "low": 0.6045,
+      "high": 0.6755
+    },
+    "words alone": {
+      "value": 0.5338,
+      "low": 0.5206,
+      "high": 0.5473
+    },
+    "32 old judges and words": {
+      "value": 0.675,
+      "low": 0.6341,
+      "high": 0.7184
+    },
+    "32 old judges and Opus with two questions": {
+      "value": 0.8052,
+      "low": 0.7441,
+      "high": 0.8713
+    }
+  }
+}

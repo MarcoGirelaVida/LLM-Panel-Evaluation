@@ -47,11 +47,12 @@ def folds_of(n: int, seed: int) -> Integers:
 
 
 def shared_part(votes: Array, weights: Array | None = None) -> float:
-    """The share of one person's vote that another person's vote can explain (0 to 1).
+    """The share of one person's vote that a perfect judge could explain (0 to 1).
 
-    It is the average covariance of two people's votes divided by the variance of one vote. No judge
-    can reach a ρ² above it, because a judge doesn't know which person will vote. So the highest
-    possible τ is 1 / (1 - shared part).
+    It is the correlation of two people's votes: their average covariance divided by the variance of
+    one vote. No judge can reach a ρ² above it, because a judge doesn't know which person will vote.
+    So the highest possible τ is 1 / (1 - shared part). One person's vote explains much less of
+    another person's vote, only the square of this number.
     """
     covariance = np.atleast_2d(np.cov(votes.T, aweights=weights))
     people = len(covariance)

@@ -21,22 +21,22 @@
         "low": 1.1119,
         "high": 1.1933
       },
-      "vote as yes or no": {
+      "vote without its strength": {
         "value": 1.1106,
         "low": 1.0795,
         "high": 1.1426
       },
-      "vote as yes or no, haiku": {
+      "vote without its strength, haiku": {
         "value": 1.1202,
         "low": 1.0829,
         "high": 1.1587
       },
-      "vote as yes or no, sonnet": {
+      "vote without its strength, sonnet": {
         "value": 1.0935,
         "low": 1.0606,
         "high": 1.1274
       },
-      "vote as yes or no, opus": {
+      "vote without its strength, opus": {
         "value": 1.1183,
         "low": 1.0817,
         "high": 1.1561
@@ -80,6 +80,86 @@
         "value": 1.2123,
         "low": 1.165,
         "high": 1.2615
+      },
+      "vote, one reader": {
+        "value": 1.1246,
+        "low": 1.0922,
+        "high": 1.1578
+      },
+      "vote, one reader, haiku": {
+        "value": 1.1175,
+        "low": 1.0818,
+        "high": 1.1543
+      },
+      "vote, one reader, sonnet": {
+        "value": 1.1102,
+        "low": 1.0757,
+        "high": 1.1457
+      },
+      "vote, one reader, opus": {
+        "value": 1.1464,
+        "low": 1.1073,
+        "high": 1.1868
+      },
+      "vote and full, one reader": {
+        "value": 1.1848,
+        "low": 1.1428,
+        "high": 1.2284
+      },
+      "vote and full, one reader, haiku": {
+        "value": 1.1662,
+        "low": 1.123,
+        "high": 1.2111
+      },
+      "vote and full, one reader, sonnet": {
+        "value": 1.1784,
+        "low": 1.1322,
+        "high": 1.2265
+      },
+      "vote and full, one reader, opus": {
+        "value": 1.2103,
+        "low": 1.1632,
+        "high": 1.2594
+      },
+      "vote and length, one reader": {
+        "value": 1.1704,
+        "low": 1.1241,
+        "high": 1.2187
+      },
+      "vote and length, one reader, haiku": {
+        "value": 1.1555,
+        "low": 1.1077,
+        "high": 1.2055
+      },
+      "vote and length, one reader, sonnet": {
+        "value": 1.1651,
+        "low": 1.116,
+        "high": 1.2164
+      },
+      "vote and length, one reader, opus": {
+        "value": 1.1909,
+        "low": 1.1422,
+        "high": 1.2416
+      },
+      "vote, full and length, one reader": {
+        "value": 1.1898,
+        "low": 1.1429,
+        "high": 1.2386
+      },
+      "vote, full and length, one reader, haiku": {
+        "value": 1.1753,
+        "low": 1.1274,
+        "high": 1.2252
+      },
+      "vote, full and length, one reader, sonnet": {
+        "value": 1.1829,
+        "low": 1.1324,
+        "high": 1.2357
+      },
+      "vote, full and length, one reader, opus": {
+        "value": 1.2115,
+        "low": 1.1617,
+        "high": 1.2634
       },
       "vote, full and length": {
         "value": 1.1962,
@@ -212,6 +292,21 @@
         "value": 1.0518,
         "low": 1.0332,
         "high": 1.0708
+      },
+      "adding full to the vote, one reader": {
+        "value": 1.0536,
+        "low": 1.0337,
+        "high": 1.0739
+      },
+      "adding full to vote and length, one reader": {
+        "value": 1.0165,
+        "low": 1.0059,
+        "high": 1.0273
+      },
+      "checklist against vote and full, one reader": {
+        "value": 0.9972,
+        "low": 0.9927,
+        "high": 1.0017
       },
       "checklist against vote and length": {
         "value": 1.0075,

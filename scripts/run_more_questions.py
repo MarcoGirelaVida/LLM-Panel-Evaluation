@@ -6,8 +6,9 @@ Reads   data/raw/multipref.parquet, data/raw/multipref_gpt4.parquet   (pixi run 
         results/more_questions/pairs.csv, votes.csv                   the pairs and the judges
 Writes  results/more_questions/result.json, draws.csv
 
-The two main comparisons are in docs/AI/pilot/plan-2.md. Everything else is only a description, and
-what the plan doesn't name is marked with "not in the plan".
+The two main comparisons are in docs/AI/pilot/plan-2.md. Everything else is only a description. The
+plan doesn't name these rows: "all judges, checklist", the comparisons that use it, "one question
+and checklist", "last vote of the checklist" and "asking twice against once".
 """
 
 from __future__ import annotations
@@ -56,6 +57,15 @@ def point_weights(judges: Judges) -> dict[str, dict[str, float]]:
     return found
 
 
+def reachable(rows: dict[str, dict[str, float]]) -> dict[str, float]:
+    """Which part of the explainable differences between human votes each setup explains (ρ²)."""
+    share = {n: 1 - 1 / row["value"] for n, row in rows.items() if n.startswith("τ ")}
+    highest = share.pop("τ limit")
+    return {
+        n.removeprefix("τ "): round(v / highest, 3) for n, v in share.items() if "person" not in n
+    }
+
+
 def main() -> None:
     judges, people = Judges(), People()
     with ProcessPoolExecutor(WORKERS) as pool:
@@ -82,6 +92,7 @@ def main() -> None:
         "pairs of the people": len(people.folds),
         "main": {name: rows[name] for name in MAIN},
         "description": {name: row for name, row in rows.items() if name not in MAIN},
+        "part of what a perfect judge could explain": reachable(rows),
         "weights of the points": point_weights(judges),
         "τ per chatbot, opus with checklist": dict(
             zip(

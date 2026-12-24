@@ -165,6 +165,27 @@
       "high": 1.0756
     }
   },
+  "part of what a perfect judge could explain": {
+    "haiku, one question": 0.45,
+    "sonnet, one question": 0.388,
+    "opus, one question": 0.496,
+    "gpt-4-turbo, one question": 0.291,
+    "haiku, checklist": 0.524,
+    "sonnet, checklist": 0.57,
+    "opus, checklist": 0.638,
+    "best judge, one question": 0.496,
+    "best judge, checklist": 0.638,
+    "all judges, one question": 0.592,
+    "all judges, checklist": 0.64,
+    "haiku, one question twice": 0.503,
+    "everything": 0.644,
+    "haiku, last vote of the checklist": 0.395,
+    "haiku, one question and checklist": 0.567,
+    "sonnet, last vote of the checklist": 0.373,
+    "sonnet, one question and checklist": 0.579,
+    "opus, last vote of the checklist": 0.48,
+    "opus, one question and checklist": 0.639
+  },
   "weights of the points": {
     "haiku": {
       "asked": -0.025,
