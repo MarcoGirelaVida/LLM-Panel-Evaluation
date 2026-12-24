@@ -1,4 +1,4 @@
-# References of the draft report
+# References of the two draft reports
 
 Checked on 24 Dec 2026 by a separate agent that opened each paper. BibTeX: `report/pilot/refs.bib`.
 None of them is marked as retracted.
@@ -18,6 +18,16 @@ None of them is marked as retracted.
 | Shi et al. (BACON), arXiv 2607.16239 | Known method | Several AI judges, ridge regression, cross-fitting, PPI. No preference votes, no comparison with the best judge |
 | Kohli, arXiv 2605.29800 | Judges are alike | Nine judges are worth about two independent votes |
 | Hoerl & Kennard, Technometrics 1970 | Ridge regression | Only the publisher's record was checked, the paper is behind a paywall |
+
+**Added for the follow-up** (`followup.tex`), checked by the main agent, not by a separate one:
+
+| Paper | What we use it for | How it was read |
+|---|---|---|
+| Miranda et al., arXiv 2410.19133 | MultiPref, the data of study 2 | Abstract and the dataset's page |
+| Hashemi et al. (LLM-Rubric), ACL 2024 | A learned checklist is a known idea | Abstract |
+| Sahoo et al., arXiv 2506.02945 | Learned corrections of a judge's scores are a known idea | Full text |
+| Cao et al. (JudgeProfile), arXiv 2609.36705 | Reweighting single points brings judges closer to a reference | Full text |
+| Kumar, Insights workshop 2026 | Much of the agreement between judges and people is explained by length and layout | Full text. The DOI was not registered on 24 Dec, so we give the link |
 
 **Close, but not the same.** DIAL (arXiv 2609.31215), ANCHOR (2609.19599) and APTE (2612.10590) combine several judges with human
 votes for rankings. None reports what a committee is worth against its best judge, or compares it with twice the data. The

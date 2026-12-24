@@ -38,6 +38,11 @@ use GPT-4's checklist (20 ratings of both answers and the errors it found), the 
 the answers, and which chatbot is the opponent. The tab "Weights" then shows what each of them adds.
 This is exploratory: the preregistered committee only uses votes.
 
+**One judge of today.** You can also switch on the two answers of Claude Opus 5.6 from the third study: which answer is better, and which
+gives more of what the person needs. Opus read only 1,500 of the 5,240 pairs, so the panel then grades on these pairs. For a fair comparison,
+the committee without Opus has to be graded on them too: switch on "Grade on the pairs that Claude Opus 5.6 read". The
+committee is then worth 135, not 139. The page "Experiments" shows the saved results of the second and the third study.
+
 ## Preregistered or exploratory
 
 The panel starts with the preregistered setup. As soon as you change anything, it says "Exploratory" and

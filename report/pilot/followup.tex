@@ -1,0 +1,147 @@
+\documentclass{article}
+
+% Follow-up of the AI-only pilot. It is not the group's submission.
+% Every number comes from followup-numbers.tex, which scripts/write_report_numbers.py writes from results/.
+\PassOptionsToPackage{numbers, compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true]{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+\input{followup-numbers}
+
+\title{More Judges, or a Better Question?\\ Follow-up to the Committee Pilot}
+
+\author{%
+  Draft from an AI-only pilot\\
+  \normalfont Written by Claude Opus 5.6 for group 32, 24 December 2026.\\
+  \normalfont This is not the group's submission.
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In our first study, 100 human votes were worth 139 with the help of a committee of 32 language models from 2023, and 127 with the best of them alone. A
+side result suggested that asking one judge more questions helps as much as asking more judges. We test this in two new studies, each with a plan
+written before the comparison. On \PairsTwo{} new pairs with four human votes each, a six-point checklist makes each human vote worth \Checklist\% more
+(97.5\% interval \ChecklistLow{} to \ChecklistHigh). One of the six points does all the work: \emph{which answer gives more of what the person needs}. We then
+ask one judge of today, Claude Opus 5.6, for its vote and for this one point on \PairsThree{} pairs of the first dataset. With it, 100 human votes are worth \NewTwo. With the 32 old
+judges they are worth \Old{} on the same pairs. Twice the data stays out of reach. One doubt remains that we cannot remove: the human votes
+have been public since 2023, and Opus may have seen some of them in its training.
+\end{abstract}
+
+\section{Why a follow-up}
+
+Suppose two answers explain how to boil an egg. We can ask 32 judges ``which one is better?''. Or we can ask one good judge
+several things: which one is correct, which one is clear, which one gives more of what the person needs. Which of the two tells us more about what a
+person will say?
+
+We measure this as in the first study. The saving factor $\tau = 1/(1-\rho^2)$ says what one human vote is worth with the judge's
+help \cite{angelopoulos2026ppipp, dorner2025limits}. Here $\rho$ is the correlation between one human vote and the prediction that we learn from the judge's
+answers. With $\tau = 1.5$, 100 votes are worth 150.
+
+Asking a judge many questions and learning how much each one counts is not a new idea \cite{hashemi2024rubric, sahoo2025quantitative, cao2026judgeprofile}. We found no paper that measures it in
+human votes or compares it with more judges. But we searched only briefly, so this is not a claim that there is none.
+
+\section{Study 2: a checklist helps, and one point is enough}
+
+\textbf{Data and judges.} MultiPref \cite{miranda2024multipref} has pairs of answers from six chatbots, with four human votes each. We drew \PairsTwo{} pairs. Claude Haiku~5.5, Sonnet~5.6 and
+Opus~5.6 read each pair twice, with different readers: once with one question (which answer is better?) and once with a checklist of six points and the same question at the
+end. The votes of GPT-4 Turbo come with the dataset. The weights for a pair are always learned on other pairs.
+
+\textbf{Planned comparison 1: does the checklist help? Yes.} Averaged over the three Claude judges, each human vote is worth \textbf{\Checklist\% more}
+(97.5\% interval \ChecklistLow{} to \ChecklistHigh; Figure~\ref{fig:followup}a).
+
+\textbf{Planned comparison 2: more questions or more judges? No clear winner.} Opus with the checklist is worth \OpusList, four judges with one
+question \FourOne. The difference is \Against\% (97.5\% interval \AgainstLow{} to \AgainstHigh). But Opus reads each pair once, and the committee reads it four times.
+
+All these numbers look small because people disagree so much. Even a perfect judge, one that knows the average opinion of all people, would only reach \Limit{} here. Opus gets \PartOpusOne\% of what a perfect
+judge could explain with one question and \PartOpusList\% with the checklist.
+
+\textbf{Which point does the work? (exploratory)} Only one: \emph{which answer gives more of what the person needs}. The vote and this point, both from the same reader, are as good as the whole checklist
+(difference \ListOverFull\%, 95\% interval \ListOverFullLow{} to \ListOverFullHigh). One might think that this point only measures length, because people like
+long answers, and so do judges \cite{kumar2026decomposing}. A large part of it is length: just counting the words adds \Words\% to the vote, for free. On top of the vote and the words, the point still adds
+\FullOverWords\% (\FullOverWordsLow{} to \FullOverWordsHigh). We found this by looking at the result, so it needed a test on other data.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/followup.png}
+  \caption{\textbf{One good judge with a better question beats 32 old judges.} (a)~Study 2, \PairsTwo{} pairs of MultiPref. ``More questions'' is the checklist of six points and a vote. GPT-4 Turbo has only its vote.
+  (b)~Study 3, \PairsThree{} pairs of the first dataset. ``2 questions'' are the vote and the point about what the person needs. Lines are 95\% intervals from
+  2{,}000 bootstrap draws. All values are geometric means over chatbots.}
+  \label{fig:followup}
+\end{figure}
+
+\section{Study 3: one judge of today against the committee}
+
+\textbf{Data and judge.} We drew \PairsThree{} pairs from the dataset of the first study \cite{li2024dissecting}, at most 4{,}000 characters long. Claude Opus 5.6 answered two questions for each pair, on
+a scale of five steps: its vote and the point about what the person needs. As before, we grade \Chatbots{} chatbots, and all weights are learned on pairs in which the graded
+chatbot does not appear. The committee learns its weights from more than three times as many pairs as Opus, so it has a head start.
+
+\textbf{Planned comparison 1: one new judge or 32 old ones? The new one.} With Opus, 100 human votes are worth \textbf{\NewTwo} (95\% interval \NewTwoLow{} to \NewTwoHigh). With the committee, they are
+worth \textbf{\Old} (\OldLow{} to \OldHigh) on the same pairs. Each vote is worth \New\% more (97.5\% interval \NewLow{} to \NewHigh), and Opus is ahead for all \NewAhead{} chatbots (Figure~\ref{fig:followup}b).
+The 32 old judges add nothing clear on top of Opus (\OldOnTop\%, 95\% interval \OldOnTopLow{} to \OldOnTopHigh).
+
+\textbf{Planned comparison 2: is the second question more than counting words? Yes.} On top of the vote and the word count, it makes each vote worth \Second\% more
+(97.5\% interval \SecondLow{} to \SecondHigh), for \SecondAhead{} of \Chatbots{} chatbots. So the finding of study~2 holds on other data.
+
+\textbf{Twice the data} is still far away. That would be 200, and the upper end of the interval for Opus is \NewTwoHigh.
+
+\subsection{What the win depends on (exploratory)}
+
+\begin{itemize}
+  \item \textbf{The question.} The second question alone is as good as both (difference \Alone\%, \AloneLow{} to \AloneHigh).
+  \item \textbf{The scale.} Opus could say ``clearly'' or ``slightly'', the old judges only yes or no. If we keep only the side, Opus with both questions is still \NoSteps\%
+  ahead (\NoStepsLow{} to \NoStepsHigh). Its vote alone is not clearly ahead any more (\NoStepsVote\%, \NoStepsVoteLow{} to \NoStepsVoteHigh).
+  \item \textbf{The length.} Opus wins by \Short\% on the shorter half of the pairs and by \Long\% on the longer half. When the two answers have a similar length, the lead is only
+  \Similar\% and not clear (\SimilarLow{} to \SimilarHigh). We left out very long pairs.
+\end{itemize}
+
+\subsection{Does Opus already know the votes?}
+
+It could. Chatbot Arena has published these votes since 2023, and we cannot look into the training data of Opus. If it remembers some votes, our \NewTwo{} is too high. Three hints:
+
+\begin{itemize}
+  \item \textbf{Against it.} When Opus votes against a united panel of old judges (\United{} pairs), the person is on its side in only \UnitedRight\% of the cases. Remembered votes would be right nearly always.
+  \item \textbf{It fits both.} In the \Few{} pairs where nearly all old judges vote against the person, Opus agrees with the person in \OpusAgreesFew\% and GPT-4 Turbo in \GptAgreesFew\%. That can be memory or better reading.
+  \item \textbf{How much would it take?} If Opus knew 10\% of the votes by heart, its real lead would be about \KnownTen\% instead of \New\%. With 20\% it would be \KnownTwenty\%, and with 30\% it would be gone.
+\end{itemize}
+
+Only votes that are newer than the judge can settle this. Study~2 has the same problem, since MultiPref is from 2024, but there all judges could have seen the votes, and we mostly compare questions within the same judge.
+
+\section{What we learn, and what we do not}
+
+For votes like these, one good judge of today and one good question replace the committee of 2023. This does not say that committees are useless. A committee of \emph{today's} judges was not tested on the first dataset,
+and in study~2 the four judges together were a little better than Opus alone when each had one question.
+
+\textbf{Limitations.} (1)~The possible memory of Opus, above. (2)~Our readers saw many pairs in one go, not one pair per call as usual, and as agents inside this project they
+may know a little about it. In study~3, both questions were answered by the same reader, one after the other.
+(3)~Study~2 has only six chatbots and study~3 only one human vote per pair. (4)~The human votes of study~3 are those of the first study, so only the judge is new, not the people. (5)~We predicted that study~3 could see
+differences of about 6\%, but the true number is about 10\%. (6)~Claude Opus planned the studies, was the judge, and wrote this text. A person should check it with that in mind.
+
+\textbf{Next step.} A clean test needs human votes that are newer than the judge. It should compare one judge that gets the second question with several of today's judges that get one question each. Study~2 shows the
+size this takes: \PairsTwo{} pairs with four votes each could only show differences above about 4\%.
+
+\textbf{Code and data.} \url{https://github.com/MarcoGirelaVida/LLM-Panel-Evaluation}, branch \texttt{ai-pilot}. The plans, with dated corrections, are \texttt{docs/AI/pilot/plan-2.md} and
+\texttt{plan-3.md}. The judges' answers are in \texttt{results/}, without the texts of the datasets.
+
+\section*{Use of AI tools}
+
+Claude Opus 5.6 (Claude Code, paid subscription, in the cloud) did everything here: plans, code, readings, figure and text. The judges were Claude Haiku~5.5, Sonnet~5.6 and Opus~5.6, run as separate reader agents that saw only the two answers
+and the question. Each study was computed again by another AI agent with its own code. For study~3 it did not know our numbers. It got the same results, and its remarks on the wording are in the plans. The group chose neither
+the questions nor the methods of this follow-up, and nobody in the group has checked it yet.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

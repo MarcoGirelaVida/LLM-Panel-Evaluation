@@ -188,3 +188,30 @@ replaces it.
 
 **Not done.** The PDF was built with pdflatex. Nobody has tried `tectonic`, the LaTeX program in this repository's
 environment, on it.
+
+
+## 24 Dec 2026, evening and night: studies 2 and 3
+
+Marco wrote at 18:46: "Continue, I haven't used all the usage, use it however you like". The side result with GPT-4's checklist was the most
+interesting loose end, so two studies follow it. Plans, results and corrections: `plan-2.md` and `plan-3.md`. Report: `report/pilot/followup.pdf`.
+
+| | Study 2 | Study 3 |
+|---|---|---|
+| Data | 599 pairs of MultiPref, 4 human votes each | 1,500 pairs of Preference Dissection, 1 human vote each |
+| Judges | Claude Haiku, Sonnet, Opus and GPT-4 Turbo | Claude Opus against the 32 old judges |
+| Main result | checklist +4.2% per vote (1.7 to 6.7) | Opus +18.5% per vote (9.8 to 27.8): 160 against 135 |
+| Second result | more questions or more judges: not clear (+1.5%, −2.8 to 6.0) | second question on top of vote and word count: +4.8% (1.5 to 8.1) |
+
+**What failed or had to be repeated**
+
+- The first draw for study 2 was thrown away. One of the chat logs was a sexual text about minors. A word filter keeps such texts out, and a second one that it missed was
+  removed. Both happened before any comparison.
+- Two of the 1,500 answers in study 3 had an unusable quote. One more reader read these two pairs again.
+- The usage limit stopped the work in the evening. The checker of study 3 had to start again. It had not reported anything before.
+
+**What the checkers found.** Both got the same numbers with their own code. Their remarks concern the wording and are listed with their dates at the end of each plan. The
+most important one: "two questions" is more than needed, the second question alone is as good.
+
+**The largest doubt** is that Opus may know some of the votes from its training. `scripts/explore_modern_judge.py` looks for signs. It finds none that is clear, but it can't rule it out.
+
+**In the panel.** Opus can be switched on in the Lab. A test checks that the Lab gives exactly the numbers of study 3. All eight saved runs still give the same numbers.

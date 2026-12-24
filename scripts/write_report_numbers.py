@@ -3,12 +3,13 @@
     python scripts/write_report_numbers.py
 
 Reads results/ and writes report/pilot/numbers.tex (one LaTeX command per number, for example
-\\Committee for 139) and the two tables of the appendix.
+\\Committee for 139) and the two tables of its appendix, and followup-numbers.tex for the follow-up.
 """
 
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +24,7 @@ CARELESS = "20261224-140736-what-if-people-voted-more-carelessly"
 MORE_INFORMATION = "20261224-144513-what-else-could-a-judge-tell-us"
 NOT_TWICE = "20261224-144513-why-not-twice-the-data"
 MTBENCH = "20261224-144516-why-does-mt-bench-look-better"
+KNOWN = {5: "Five", 10: "Ten", 20: "Twenty", 30: "Thirty"}
 
 
 def load(name: str) -> dict[str, Any]:
@@ -153,6 +155,92 @@ def numbers() -> dict[str, str]:
     return values
 
 
+def with_interval(
+    name: str, entry: dict[str, float], how: Callable[[float], str]
+) -> dict[str, str]:
+    """A number and the two ends of its interval: \\Gain, \\GainLow and \\GainHigh."""
+    return {name + end: how(entry[end.lower() or "value"]) for end in ("", "Low", "High")}
+
+
+def followup_numbers() -> dict[str, str]:
+    """The numbers of the follow-up report, on more questions and on one judge of today."""
+    questions, modern = load("more_questions/result"), load("modern_judge/result")
+    looked, stressed = load("more_questions/exploratory"), load("modern_judge/exploratory")
+    explained = questions["part of what a perfect judge could explain"]
+    inside = looked["second dataset"]["comparisons"]
+    leak = stressed["could Opus know the votes?"]
+    values = {
+        "PairsTwo": str(questions["pairs"]),
+        "PairsThree": f"{modern['pairs']:,}".replace(",", "{,}"),
+        "Chatbots": str(modern["chatbots"]),
+    }
+
+    for name, key, how in (
+        ("Checklist", "checklist gain", more),
+        ("Against", "best judge with checklist against all judges", more),
+    ):
+        values |= with_interval(name, questions["main"][key], how)
+    for name, key in (
+        ("HaikuOne", "haiku, one question"),
+        ("HaikuList", "haiku, checklist"),
+        ("SonnetOne", "sonnet, one question"),
+        ("SonnetList", "sonnet, checklist"),
+        ("OpusOne", "opus, one question"),
+        ("OpusList", "opus, checklist"),
+        ("FourOne", "all judges, one question"),
+        ("Limit", "limit"),
+    ):
+        values |= with_interval(name, questions["description"][f"τ {key}"], worth)
+    for name, key in (
+        ("PartOpusOne", "opus, one question"),
+        ("PartFourOne", "all judges, one question"),
+        ("PartOpusList", "opus, checklist"),
+    ):
+        values[name] = f"{100 * explained[key]:.0f}"
+    for name, key in (
+        ("Full", "adding full to the vote, one reader"),
+        ("ListOverFull", "checklist against vote and full, one reader"),
+        ("Words", "adding length to the vote"),
+        ("ListOverWords", "checklist against vote and length"),
+        ("FullOverWords", "adding full to vote and length, one reader"),
+    ):
+        values |= with_interval(name, inside[key], more)
+
+    old, second = modern["main"].values()
+    values |= with_interval("New", old, more) | with_interval("Second", second, more)
+    values |= {"NewAhead": str(old["better for"]), "SecondAhead": str(second["better for"])}
+    for name, key in (
+        ("Old", "32 old judges"),
+        ("Gpt", "GPT-4 Turbo"),
+        ("NewOne", "Opus, one vote"),
+        ("NewTwo", "Opus, two questions"),
+        ("NewOld", "32 old judges and Opus with two questions"),
+    ):
+        values |= with_interval(name, modern["τ"][key], worth)
+    values |= with_interval("OldOnTop", modern["description"]["32 old judges on top of Opus"], more)
+    for name, key in (
+        ("Alone", "second question alone against both"),
+        ("NoSteps", "both without the steps against 32 old judges"),
+        ("NoStepsVote", "vote without the steps against 32 old judges"),
+        ("Short", "short texts: both against 32 old judges"),
+        ("Long", "long texts: both against 32 old judges"),
+        ("Similar", "answers of similar length: both against 32 old judges"),
+    ):
+        values |= with_interval(name, stressed["comparisons"][key], more)
+
+    known = leak["gain over the 32 old judges if part of the pairs were known by heart"]
+    values |= {f"Known{word}": more(known[f"{part}%"]) for part, word in KNOWN.items()}
+    values["United"] = str(leak["Opus votes against a united panel"])
+    values["UnitedRight"] = f"{100 * leak['and the person agrees with Opus']:.0f}"
+    values["Few"] = str(
+        leak["pairs where at least 27 of the 31 other old judges vote against the person"]
+    )
+    for name, judge in (("Opus", "Opus"), ("Gpt", "GPT-4 Turbo")):
+        values[f"{name}Agrees"] = f"{100 * leak['agrees with the person, all pairs'][judge]:.0f}"
+        values[f"{name}AgreesFew"] = f"{100 * leak['agrees with the person there'][judge]:.0f}"
+    return values
+
+
 def committees_table() -> str:
     rules = pd.read_csv(RESULTS / "preregistered" / "committees.csv", index_col="rule")
     lines = []
@@ -179,9 +267,11 @@ def robustness_table() -> str:
 
 
 def main() -> None:
-    lines = [f"\\newcommand{{\\{name}}}{{{value}}}" for name, value in numbers().items()]
     note = "% Written by scripts/write_report_numbers.py from results/. Do not edit by hand.\n"
-    (OUT / "numbers.tex").write_text(note + "\n".join(lines).replace("{-", "{$-$") + "\n")
+    for file, values in (("numbers", numbers()), ("followup-numbers", followup_numbers())):
+        lines = [f"\\newcommand{{\\{name}}}{{{value}}}" for name, value in values.items()]
+        text = "\n".join(lines).replace("{-", "{$-$")
+        (OUT / f"{file}.tex").write_text(note + text + "\n")
     end = "\\bottomrule\n"  # LaTeX wants it in the same file as the last row
     (OUT / "table_committees.tex").write_text(note + committees_table() + end)
     (OUT / "table_robustness.tex").write_text(note + robustness_table() + end)

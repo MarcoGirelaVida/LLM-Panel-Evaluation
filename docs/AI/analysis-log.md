@@ -28,6 +28,17 @@ Course rule: record what was tried, what failed, and what AI tools got wrong and
 - **Deviation from the preregistration:** none in the main test. Details that the README leaves open (at least 400 pairs, penalty 100, geometric mean, type of interval) were fixed in the pilot log before the main analysis. The README doesn't mention the informal look of 10 December.
 - **Next:** the group decides what to redo. All 5,240 pairs have now been seen, so a new idea has no untouched votes left.
 
+### 2026-12-24, evening: two follow-up studies of the pilot (branch `ai-pilot`)
+- **Who:** Claude Code (cloud), model Claude Opus 5.6. Reader agents (Claude Haiku 5.5, Sonnet 5.6, Opus 5.6) were the judges, two separate agents the checkers
+- **Type:** two new questions, each with a plan and its two main comparisons fixed before the judges were compared with people; the rest is exploratory
+- **Goal:** is it better to ask one judge more questions, or to ask more judges? And does one judge of today replace the 32 of 2023?
+- **What was done:** `docs/AI/pilot/plan-2.md` and `plan-3.md`, `report/pilot/followup.pdf`
+- **Result:** study 2 (599 pairs of MultiPref): a checklist makes each vote worth 4.2% more (97.5% interval 1.7 to 6.7); more questions against more judges is not clear (+1.5%, -2.8 to 6.0). Study 3 (1,500 pairs of Preference Dissection): Opus with two questions makes 100 votes worth 160, the committee 135 on the same pairs (+18.5% per vote, 9.8 to 27.8).
+- **Dead ends / what failed:** five of the six checklist points add nothing. A first draw of pairs was thrown away because the texts included a sexual one about minors
+- **AI mistakes caught:** by the checkers: a correlation called "explained variance", a rehearsal that was too optimistic, an unwritten filter, "two questions" where one is enough. Dated corrections are in both plans
+- **Deviation from the preregistration:** not part of it. The new judge may have seen the public votes of Chatbot Arena in its training
+- **Next:** a clean test needs human votes that are newer than the judge
+
 ### 2026-12-10: Repository set up; context from before the repository
 - **Who:** <team member>; Claude (Anthropic) via claude.ai, model Claude Opus 5.5, for the literature review and this project brief
 - **Type:** exploratory (before the preregistration)

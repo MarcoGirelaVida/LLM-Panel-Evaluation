@@ -29,16 +29,36 @@ hypothesis holds. The committee is ahead for all 16 chatbots.
 **What the 139 costs.** The weights come from about 4,600 human votes on *other* chatbots. If you only have 100 votes and nothing else, the
 committee gives 128, and simply trusting GPT-4 gives 125.
 
-**The most interesting side result (not preregistered).** GPT-4 also filled in a checklist about each answer. Its vote plus the checklist is worth 143,
-about as much as the votes of 32 judges. So asking one good judge *more questions* may be a better idea than asking *more judges*. We
-found no paper that tests this against human votes. This could be your new direction, but it needs new data for a clean test.
+**The side result that became a follow-up.** GPT-4 also filled in a checklist about each answer. Its vote plus the checklist is worth 143, about as much as the votes of
+32 judges. Is it better to ask one good judge *more questions* than to ask *more judges*? Two more studies tested this, each with a plan written first.
+
+## The follow-up in short
+
+**Study 2: new data, 599 pairs with four human votes each.** A checklist of six points makes each vote worth 4.2% more (interval 1.7 to 6.7). Only one
+point does the work: *which answer gives more of what the person needs*. One judge with the checklist and four judges with one question come out about the same.
+
+**Study 3: your dataset, 1,500 pairs.** One judge of today, Claude Opus 5.6, against the committee of 32 from 2023:
+
+| Who helps the 100 human votes | They are worth | 95% interval |
+|---|---|---|
+| GPT-4 Turbo (2023) | 124 | 118 to 131 |
+| Committee of 32 (2023) | 135 | 127 to 144 |
+| Claude Opus, one vote | 149 | 139 to 161 |
+| **Claude Opus, vote and the question above** | **160** | 148 to 173 |
+| Opus and the 32 together | 161 | 149 to 174 |
+
+So one good judge of today and one good question beat the 32 old judges, for all 16 chatbots. Twice the data is still far away.
+
+**The big "but".** These human votes have been public since 2023, so Opus may have seen some of them in its training. We found no clear sign of it, but we can't rule it out. If it knew
+30% of the votes by heart, its lead would be gone. Only human votes that are newer than the judge can settle this.
 
 **How far to trust this**
 
-- A second AI computed the main numbers again with its own code and got the same. A published result was reproduced to three
+- For every study, another AI computed the main numbers again with its own code and got the same. A published result was reproduced to three
   decimals.
 - The method is not new (BACON, 2026, does something very similar for essays). New is the question: committee against best judge, on human preferences.
-- One dataset, judges from 2023, and pairs without a clear winner were removed.
+- Studies 1 and 3 use one dataset, in which pairs without a clear winner were removed.
+- Claude Opus planned the follow-up, was the judge in it, and wrote about it. Read it with that in mind.
 - No person has checked it yet. Good places to start: `log.md`, `committees.py`, `evaluate.py`.
 
 **If you redo it.** This dataset has now been fully looked at. Your report has to say that a pilot came first, and which choices you made after seeing

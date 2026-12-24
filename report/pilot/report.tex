@@ -188,7 +188,7 @@ nothing else can simply use GPT-4. Twice the data looks out of reach for votes o
 know how much of a vote is noise. (3)~Pairs that people found equally good were removed. With them, all values would probably be lower, as on MT-Bench.
 (4)~We assume that the judges see very many pairs without human votes. (5)~We grade with old weights: if a new chatbot is very different from the old ones, the
 weights may fit worse. The estimate stays honest, but it saves less. (6)~PPI++ is slightly biased with few votes, because it tunes $\lambda$ on the same votes. In our simulations the bias was about a
-tenth of the standard error. (7)~The exploratory results come from the same pairs as the main result and need new data for a clean test.
+tenth of the standard error. (7)~The exploratory results come from the same pairs as the main result. A follow-up with new data is in \texttt{followup.pdf}.
 
 \textbf{Code and data.} \url{https://github.com/MarcoGirelaVida/LLM-Panel-Evaluation}, branch \texttt{ai-pilot}. The votes themselves are not in the repository because of
 their licence.

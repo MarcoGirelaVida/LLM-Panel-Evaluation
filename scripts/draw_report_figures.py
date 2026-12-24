@@ -1,8 +1,8 @@
-"""The two figures of the draft report, drawn from saved results.
+"""The figures of the two draft reports, drawn from saved results.
 
     python scripts/draw_report_figures.py
 
-Reads results/runs/ (which holds no dataset rows) and writes report/pilot/figures/.
+Reads results/ (which holds no dataset texts) and writes report/pilot/figures/.
 """
 
 from __future__ import annotations
@@ -26,6 +26,7 @@ MORE_INFORMATION = "20261224-144513-what-else-could-a-judge-tell-us"
 WIDTH = 5.5  # text width of the course template, in inches
 COMMITTEE = "#00805f"
 BEST_JUDGE = "#d9540f"
+MORE_QUESTIONS = "#2b62b0"
 GREY = "#6b6b6b"
 LIGHT = "#d9dedb"
 
@@ -178,10 +179,82 @@ def draw_reasons() -> Figure:
     return fig
 
 
+def asked(ax: Axes, y: float, tau: dict[str, float], more: bool) -> None:
+    """What a judge is worth, with one question (diamond) or with more questions (circle)."""
+    value, low, high = (100 * tau[part] for part in ("value", "low", "high"))
+    color = MORE_QUESTIONS if more else BEST_JUDGE
+    marker, fill, size = ("o", color, 5.0) if more else ("D", "white", 4.4)
+    ax.plot([low, high], [y, y], color=color, linewidth=1.1, solid_capstyle="butt", zorder=2)
+    ax.plot(value, y, marker, mfc=fill, mec=color, mew=1.1, markersize=size, zorder=3)
+
+
+def draw_followup() -> Figure:
+    """The follow-up: more questions for one judge, and one judge of today against 32 old ones."""
+    second = json.loads((ROOT / "results/more_questions/result.json").read_text())["description"]
+    third = json.loads((ROOT / "results/modern_judge/result.json").read_text())["τ"]
+    fig, (left, right) = plt.subplots(
+        1, 2, figsize=(WIDTH - 0.12, 2.35), layout="constrained", width_ratios=[1, 1.15]
+    )
+
+    judges = {
+        "Claude Haiku": "haiku",
+        "Claude Sonnet": "sonnet",
+        "Claude Opus": "opus",
+        "all three and\nGPT-4 Turbo": "all judges",
+    }
+    for y, key in enumerate(reversed(judges.values())):
+        asked(left, y + 0.15, second[f"τ {key}, one question"], more=False)
+        asked(left, y - 0.15, second[f"τ {key}, checklist"], more=True)
+    limit = 100 * second["τ limit"]["value"]
+    left.axvline(limit, color=GREY, linewidth=0.9, linestyle=(0, (4, 3)), zorder=1)
+    left.annotate(
+        "perfect judge",
+        (limit, 1.0),
+        xycoords=("data", "axes fraction"),
+        xytext=(0, 3),
+        textcoords="offset points",
+        ha="center",
+        fontsize=7,
+        color=GREY,
+    )
+    left.set_yticks(range(len(judges)), list(reversed(judges)))
+    left.set_xlim(99, 141)
+    left.set_xticks([100, 110, 120, 130, 140])
+    left.set_title("a", loc="left", fontweight="bold", fontsize=9, x=-0.52)
+
+    rows = [
+        ("GPT-4 Turbo", "GPT-4 Turbo", False),
+        ("32 old judges", "32 old judges", False),
+        ("Claude Opus", "Opus, one vote", False),
+        ("Claude Opus,\n2 questions", "Opus, two questions", True),
+        ("Claude Opus and\n32 old judges", "32 old judges and Opus with two questions", True),
+    ]
+    for y, (_, key, more) in enumerate(reversed(rows)):
+        asked(right, y, third[key], more)
+    right.set_yticks(range(len(rows)), [name for name, _, _ in reversed(rows)])
+    right.set_xlim(98, 204)
+    right.set_xticks([100, 125, 150, 175, 200])
+    twice_the_data(right)
+    right.set_title("b", loc="left", fontweight="bold", fontsize=9, x=-0.52)
+
+    for ax, count in ((left, len(judges)), (right, len(rows))):
+        ax.tick_params(axis="y", length=0)
+        ax.spines["left"].set_visible(False)
+        ax.set_ylim(-0.6, count - 0.4)
+        ax.grid(axis="x", color=LIGHT, linewidth=0.6)
+        ax.set_axisbelow(True)
+        ax.set_xlabel("What 100 votes are worth")
+    one = left.plot([], [], "D-", color=BEST_JUDGE, mfc="white", markersize=4, label="one question")
+    several = left.plot([], [], "o-", color=MORE_QUESTIONS, markersize=4.6, label="more questions")
+    fig.legend(handles=[*one, *several], loc="outside lower center", ncols=2)
+    return fig
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     with plt.rc_context(STYLE):
-        for name, draw in (("chatbots", draw_chatbots), ("reasons", draw_reasons)):
+        figures = {"chatbots": draw_chatbots, "reasons": draw_reasons, "followup": draw_followup}
+        for name, draw in figures.items():
             fig = draw()
             fig.savefig(OUT / f"{name}.png", bbox_inches="tight", pad_inches=0.06)
             plt.close(fig)
