@@ -173,11 +173,11 @@ class Setup:
         400,
         "data",
         "Pairs a chatbot needs",
-        "Chatbots with fewer pairs are not graded.",
+        "Chatbots with fewer pairs are not graded. With few pairs the saving looks a bit too high.",
         "slider",
-        min=100,
+        min=20,
         max=800,
-        step=50,
+        step=10,
         sweep=[100, 200, 300, 400, 500, 600, 700],
     )
     question_types: tuple[str, ...] = setting(
@@ -187,6 +187,21 @@ class Setup:
         "Only use questions of these types. None selected means all.",
         "chips",
         source="question_types",
+    )
+    types_limit: str = setting(
+        "grading",
+        "data",
+        "The question types limit",
+        "Whether the weights are still learned from all question types.",
+        "options",
+        options={
+            "grading": ["Grading", "The weights are still learned from all question types."],
+            "both": [
+                "Learning too",
+                "The weights are learned from these types only, so from far fewer votes.",
+            ],
+        },
+        needs="question_types",
     )
     leave_out: tuple[str, ...] = setting(
         (),
@@ -250,6 +265,7 @@ class Setup:
             f.name: values[f.name]
             for f in fields(self)
             if all(values[k] in allowed for k, allowed in f.metadata.get("shown_if", {}).items())
+            and ("needs" not in f.metadata or values[f.metadata["needs"]])
         }
 
     def in_words(self, name: str) -> str:

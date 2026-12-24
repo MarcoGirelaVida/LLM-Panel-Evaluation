@@ -21,24 +21,30 @@ function fill(node, attributes, children) {
 /** An HTML element: h('p', {class: 'muted'}, 'Hello'). */
 export const h = (tag, attributes, ...children) => fill(document.createElement(tag), attributes, children)
 
+/** Replace what is inside a node. Leaves out false, null and undefined, like h() does. */
+export function put(node, ...children) {
+  node.replaceChildren()
+  return fill(node, {}, children)
+}
+
 /** An SVG element. */
 export const s = (tag, attributes, ...children) => fill(document.createElementNS(SVG, tag), attributes, children)
 
 const PATHS = {
-  lab: 'M9 3h6M10 3v6l-5.2 8.6A2.3 2.3 0 0 0 6.800 21h10.400a2.300 2.300 0 0 0 2-3.400L14 9V3M7.500 15h9',
+  lab: 'M9 3h6M10 3v6l-5.2 8.6A2.3 2.3 0 0 0 6.8 21h10.4a2.3 2.3 0 0 0 2-3.4L14 9V3M7.5 15h9',
   sweep: 'M3 20h18M5 16l4-6 4 3 6-9',
-  experiments: 'M4 5h16M4 12h16M4 19h10M18 16l3.500 2.500L18 21z',
+  experiments: 'M4 5h16M4 12h16M4 19h10M18 16l3.5 2.5L18 21z',
   runs: 'M5 4h14v17l-7-4-7 4z',
   judges: 'M12 4v16M7 20h10M5 8h14M5 8l-3 6h6zM19 8l-3 6h6z',
   pairs: 'M3 5h8v12H7l-4 3zM21 5h-8v12h4l4 3z',
-  whatif: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5',
-  guide: 'M9.500 9a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100 1-1.100 1.800M12 16.500v.1M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
+  whatif: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5',
+  guide: 'M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8M12 16.5v.1M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
   undo: 'M8 5L4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3', redo: 'M16 5l4 4-4 4M20 9H10a6 6 0 0 0 0 12h3',
   pin: 'M9 3h6l-1 7 4 4H6l4-4zM12 14v7', save: 'M12 4v11M7 10l5 5 5-5M4 20h16',
-  yes: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.200l2.800 2.800L16 9.500',
+  yes: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.2l2.8 2.8L16 9.5',
   no: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9l6 6M15 9l-6 6',
   unclear: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12h8',
-  star: 'M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z',
+  star: 'M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z',
   table: 'M4 5h16v14H4zM4 10h16M10 10v9', image: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
   data: 'M12 4v11M7 10l5 5 5-5M5 20h14', link: 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',
 }
@@ -85,7 +91,7 @@ function place(event) {
   box.style.top = `${Math.max(8, Math.min(innerHeight - hgt - 8, y + 14))}px`
 }
 export function showTip(event, content) {
-  box.replaceChildren(...[content()].flat())
+  put(box, content())
   box.hidden = false
   place(event)
 }

@@ -34,6 +34,7 @@ class Run:
     setup: Setup
     report: Callable[[float, str], None] = lambda done, what: None
     stop: Callable[[], bool] = lambda: False
+    show: Callable[[Any], None] = lambda partial: None  # what the panel can draw already
 
     def progress(self, done: int, total: int, what: str = "") -> None:
         """Tell the panel how far we are. Raises InterruptedError if the person pressed Stop."""
@@ -108,6 +109,7 @@ def sweep(
             except ValueError as problem:  # for example: no chatbot has enough pairs
                 row["problem"] = str(problem)
             rows.append(row)
+            run.show(list(rows))
             run.progress(len(rows), total, f"{len(rows)} of {total}")
     return rows
 
@@ -205,7 +207,7 @@ def all_committees(run: Run, draws: int = 400) -> list[Block]:
     better = sum(r[-1] == "better" for r in rows)
     return [
         blocks.text(
-            f"{better} of {len(rows)} committees are surely better than the baseline: "
+            f"{better} of {len(rows)} committees beat the baseline: "
             "their whole 95% interval lies above 1."
         ),
         blocks.bars(

@@ -58,6 +58,11 @@ class Slice:
     own: list[NDArray[np.int64]]  # for every chatbot, its pairs
     side: list[Array]  # for each of them, +1 if the chatbot gave response 1, else -1
     table: list[Floats32]  # their votes: one column per voter, the human last
+    counted: list[NDArray[np.bool_]]  # which of them are graded (all, unless a type is chosen)
+
+    def graded_votes(self, c: int) -> Floats32:
+        """The votes on the graded pairs of chatbot c: +1 means that the voter prefers c."""
+        return (self.table[c] * self.side[c][:, None].astype(np.float32))[self.counted[c]]
 
     @cached_property
     def products(self) -> list[Floats32]:
@@ -135,15 +140,24 @@ class Engine:
 
     def slice_of(self, setup: Setup) -> Slice:
         s = setup
-        return self.slice(s.question_types, s.leave_out, s.share, s.noise)
+        learn_everywhere = s.types_limit == "grading"
+        return self.slice(s.question_types, learn_everywhere, s.leave_out, s.share, s.noise)
 
     def _slice(
-        self, question_types: tuple[str, ...], leave_out: tuple[str, ...], share: int, noise: int
+        self,
+        question_types: tuple[str, ...],
+        learn_everywhere: bool,
+        leave_out: tuple[str, ...],
+        share: int,
+        noise: int,
     ) -> Slice:
         votes = self.data.votes
         keep = ~(np.isin(votes.model_1, leave_out) | np.isin(votes.model_2, leave_out))
+        right_type = np.ones(len(votes), dtype=bool)
         if question_types:
-            keep &= np.isin(self.data.question_type, question_types)
+            right_type = np.isin(self.data.question_type, question_types)
+        if not learn_everywhere:
+            keep &= right_type
         rng = np.random.default_rng(SEED)
         if share < 100:  # the same order of pairs for every share, so samples are nested
             order = rng.permutation(len(votes))
@@ -156,11 +170,20 @@ class Engine:
         names = [str(name) for name in np.unique(np.concatenate([model_1, model_2]))]
         own = [np.flatnonzero((model_1 == name) | (model_2 == name)) for name in names]
         side = [np.where(model_1[o] == n, 1.0, -1.0) for n, o in zip(names, own, strict=True)]
-        return Slice(len(table), votes.query[keep], names, own, side, [table[o] for o in own])
+        return Slice(
+            pairs=len(table),
+            query=votes.query[keep],
+            names=names,
+            own=own,
+            side=side,
+            table=[table[o] for o in own],
+            counted=[right_type[keep][o] for o in own],
+        )
 
     def graded(self, setup: Setup) -> list[int]:
         """The chatbots with enough pairs, as positions in `Slice.names`."""
-        return [c for c, own in enumerate(self.slice_of(setup).own) if len(own) >= setup.min_pairs]
+        counted = self.slice_of(setup).counted
+        return [c for c, pairs in enumerate(counted) if pairs.sum() >= setup.min_pairs]
 
     # --- Who sits in the committee, and what replaces it ------------------------------------------
 
@@ -211,15 +234,15 @@ class Engine:
             return run_same_votes(self, setup)
         data, graded = self.slice_of(setup), self.graded(setup)
         if not graded:
-            raise ValueError("No chatbot has enough pairs. Lower 'Pairs a chatbot needs'.")
+            raise ValueError("No chatbot has enough pairs. Lower “Pairs a chatbot needs”")
         once = np.ones((1, data.pairs), dtype=np.float32)
         tau, base, weights, baseline = self._taus(setup, data, graded, once)
         outcome = Outcome(
             setup=setup,
             chatbots=[data.names[c] for c in graded],
-            pairs=np.array([len(data.own[c]) for c in graded]),
+            pairs=np.array([data.counted[c].sum() for c in graded]),
             win_rate=np.array(
-                [(1 + (data.table[c][:, -1] * data.side[c]).mean()) / 2 for c in graded]
+                [(1 + data.graded_votes(c)[:, -1].mean(dtype=np.float64)) / 2 for c in graded]
             ),
             tau=tau[0],
             tau_baseline=base[0],
@@ -256,16 +279,21 @@ class Engine:
         committee, baseline = np.empty(shape), np.empty(shape)
         tau, tau_baseline = np.empty(shape[:2]), np.empty(shape[:2])
         for m, c in enumerate(graded):
+            counted = data.counted[c]
+            graded_counts, graded_sums = own_counts[c], sums[c]
+            if not counted.all():
+                graded_counts = graded_counts[:, counted]
+                graded_sums = graded_counts @ data.products[c][counted]
             for d in range(len(counts)):
                 n_own = float(own_counts[c][d].sum())
-                own = self._training(n_own, sums[c][d])
+                own = self._training(float(graded_counts[d].sum()), graded_sums[d])
                 other = self._training(float(pairs[d]) - n_own, total[d] - sums[c][d])
                 train = own if setup.learn_from == "cheating" else other
                 committee[d, m] = self.committee(setup, train)
                 baseline[d, m] = self.baseline(setup, train, own)
             sign = RULES[setup.voting].sign
-            tau[:, m] = self._saving(data, c, committee[:, m], own_counts[c], sign)
-            tau_baseline[:, m] = self._saving(data, c, baseline[:, m], own_counts[c], False)
+            tau[:, m] = self._saving(data, c, committee[:, m], graded_counts, sign)
+            tau_baseline[:, m] = self._saving(data, c, baseline[:, m], graded_counts, False)
         return tau, tau_baseline, committee, baseline
 
     def _training(self, pairs: float, packed: Floats32) -> Training:
@@ -275,11 +303,10 @@ class Engine:
     @staticmethod
     def _saving(data: Slice, c: int, weights: Array, counts: NDArray[Any], sign: bool) -> Array:
         """τ = 1 / (1 - ρ²) on the pairs of chatbot c, for every sample."""
-        table, side, counts = data.table[c], data.side[c][:, None], counts.astype(np.float64)
-        score = table[:, :-1].astype(np.float64) @ weights.T  # pairs × samples
+        votes, counts = data.graded_votes(c).astype(np.float64), counts.astype(np.float64)
+        score, human = votes[:, :-1] @ weights.T, votes[:, -1:]  # score: pairs × samples
         if sign:
             score = np.sign(np.round(score, 9))
-        score, human = score * side, table[:, -1:].astype(np.float64) * side
         share = (counts / counts.sum(axis=1, keepdims=True)).T
         mean_s, mean_h = (share * score).sum(axis=0), (share * human).sum(axis=0)
         covariance = (share * score * human).sum(axis=0) - mean_s * mean_h
@@ -287,4 +314,6 @@ class Engine:
         explained = np.divide(
             covariance**2, variances, out=np.zeros_like(covariance), where=variances > 1e-12
         )
-        return np.asarray(1 / (1 - explained))
+        # n pairs can't show that the judges explain more than 1 - 1/n. This only matters for tiny
+        # samples, where a judge may agree with every single vote by luck.
+        return np.asarray(1 / np.maximum(1 - explained, 1 / len(votes)))

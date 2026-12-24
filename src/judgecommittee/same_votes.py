@@ -27,14 +27,14 @@ def run_same_votes(engine: Engine, setup: Setup, repeats: int = REPEATS) -> Outc
     from judgecommittee.engine import SEED, Outcome
 
     data = engine.slice_of(setup)
-    graded = [c for c in engine.graded(setup) if len(data.own[c]) >= 2 * setup.n]
+    graded = [c for c in engine.graded(setup) if data.counted[c].sum() >= 2 * setup.n]
     if not graded:
-        raise ValueError("Every graded chatbot needs at least 2n pairs. Lower n.")
+        raise ValueError("Every graded chatbot needs at least 2n pairs. Lower n")
     rng = np.random.default_rng(SEED)
     sign = RULES[setup.voting].sign
     rows = []
     for c in graded:
-        table = data.table[c].astype(np.float64) * data.side[c][:, None]
+        table = data.graded_votes(c).astype(np.float64)
         votes, human = table[:, :-1], table[:, -1]
         truth = human.mean()
         everything = Training(len(votes), votes.T @ votes, votes.T @ human)

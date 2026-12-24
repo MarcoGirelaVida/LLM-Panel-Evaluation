@@ -19,6 +19,7 @@ class Job:
     done: float = 0.0
     step: str = ""
     result: dict[str, Any] = field(default_factory=dict)
+    partial: Any = None  # what the experiment has shown so far
     error: str = ""
     started: float = 0.0
     seconds: float = 0.0
@@ -27,6 +28,9 @@ class Job:
     def report(self, done: float, step: str) -> None:
         self.done, self.step = done, step
         self.seconds = time.time() - self.started
+
+    def show(self, partial: Any) -> None:
+        self.partial = partial
 
     def as_dict(self) -> dict[str, Any]:
         left = self.seconds * (1 - self.done) / self.done if self.done > 0.02 else None
@@ -37,6 +41,7 @@ class Job:
             "done": self.done,
             "step": self.step,
             "result": self.result,
+            "partial": self.partial if self.status == "running" else None,
             "error": self.error,
             "seconds": self.seconds,
             "seconds_left": left if self.status == "running" else None,

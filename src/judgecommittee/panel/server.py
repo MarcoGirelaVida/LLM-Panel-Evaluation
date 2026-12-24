@@ -1,7 +1,7 @@
 """The control panel's server. It answers the web page's questions with the engine's numbers.
 
     pixi run panel            starts it and opens the browser
-    pixi run panel --demo     the same with made-up votes, without the dataset
+    pixi run panel-demo       the same with made-up votes, without the dataset
 
 It only listens on this computer. The dataset never leaves it.
 """
@@ -10,12 +10,17 @@ from __future__ import annotations
 
 import argparse
 import math
+import os
+import subprocess
+import sys
 import threading
+import time
 import webbrowser
 from collections.abc import Mapping
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import numpy as np
 import pandas as pd
@@ -38,7 +43,9 @@ from judgecommittee.simulate import World, as_file_table, make_votes
 from judgecommittee.votes import Votes
 
 STATIC = Path(__file__).parent / "static"
+THIS_COMPUTER = ["localhost", "127.0.0.1", "testserver"]
 PORT = 8032
+STARTED = time.time()  # tells the page whether a restart has happened
 Json = dict[str, Any]
 
 
@@ -113,7 +120,9 @@ def summary(engine: Engine, outcome: Outcome) -> Json:
             "judge": judge,
             "weight": outcome.weights[:, j].mean(),
             "seat": (outcome.weights[:, j] != 0).mean(),
-            "baseline": (outcome.baseline_votes[:, j] != 0).mean(),
+            "baseline": np.abs(
+                outcome.baseline_votes[:, j]
+            ).mean(),  # how often it was the baseline
         }
         for j, judge in enumerate(engine.voters)
     ]
@@ -142,6 +151,13 @@ def summary(engine: Engine, outcome: Outcome) -> Json:
     return result
 
 
+def other_votes_only(setup: Setup) -> Setup:
+    """Views that need hundreds of runs at once are too slow for learning from the same votes."""
+    if setup.learn_from == "same votes":
+        raise ValueError("this view is too slow while the weights are learned from the same votes")
+    return setup
+
+
 def headline(result: Json) -> str:
     committee, baseline, gain = result["committee"], result["baseline"], result["gain"]
     line = (
@@ -156,9 +172,7 @@ def headline(result: Json) -> str:
 def create_app(table: pd.DataFrame, runs_folder: Path, demo: bool = False) -> FastAPI:
     app = FastAPI(title="Judge committee panel", docs_url="/api/docs", openapi_url="/api/openapi")
     # Other websites must not be able to talk to this server through the browser.
-    app.add_middleware(
-        TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
-    )
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=THIS_COMPUTER)
     engine = Engine(dataset_from(table))
     reader, store, jobs = PairReader(engine, table), Store(runs_folder), Jobs()
 
@@ -185,6 +199,7 @@ def create_app(table: pd.DataFrame, runs_folder: Path, demo: bool = False) -> Fa
         result: Json = clean(
             {
                 "demo": demo,
+                "started": STARTED,
                 "code": code_version(),
                 "pairs": len(votes),
                 "groups": GROUPS,
@@ -218,12 +233,12 @@ def create_app(table: pd.DataFrame, runs_folder: Path, demo: bool = False) -> Fa
 
     @app.post("/api/growth")
     def committee_growth(setup: Json = Body(embed=True)) -> Json:
-        result: Json = clean(growth(engine, read(setup)))
+        result: Json = clean(growth(engine, other_votes_only(read(setup))))
         return result
 
     @app.post("/api/without-one")
     def leave_one_out(setup: Json = Body(embed=True)) -> Json:
-        return {"rows": clean(without_one(engine, read(setup)))}
+        return {"rows": clean(without_one(engine, other_votes_only(read(setup))))}
 
     # --- Sweeps and experiments ----------------------------------------------------------------
 
@@ -247,8 +262,12 @@ def create_app(table: pd.DataFrame, runs_folder: Path, demo: bool = False) -> Fa
         }
 
         def work(job: Job) -> Json:
-            run = Run(engine, base, job.report, lambda: job.stop_requested)
+            run = Run(
+                engine, base, job.report, lambda: job.stop_requested, lambda p: job.show(clean(p))
+            )
             rows = sweep(run, name, values, split_by, split_values, draws)
+            if all("problem" in row for row in rows):
+                raise ValueError(rows[0]["problem"])
             content = clean({"sweep": question, "rows": rows, "seconds": job.seconds})
             return store.add("sweep", title, base, content)
 
@@ -267,7 +286,9 @@ def create_app(table: pd.DataFrame, runs_folder: Path, demo: bool = False) -> Fa
         }
 
         def work(job: Job) -> Json:
-            run = Run(engine, base, job.report, lambda: job.stop_requested)
+            run = Run(
+                engine, base, job.report, lambda: job.stop_requested, lambda p: job.show(clean(p))
+            )
             result = clean(chosen.function(run, **given))
             content = {
                 "experiment": name,
@@ -281,7 +302,11 @@ def create_app(table: pd.DataFrame, runs_folder: Path, demo: bool = False) -> Fa
 
     @app.get("/api/jobs")
     def all_jobs() -> list[Json]:
-        return [j.as_dict() | {"result": {"id": j.result.get("id")}} for j in jobs.all.values()]
+        # Only the id of the result and no unfinished rows, because the panel asks often.
+        return [
+            j.as_dict() | {"result": {"id": j.result.get("id")}, "partial": None}
+            for j in jobs.all.values()
+        ]
 
     @app.get("/api/jobs/{job_id}")
     def one_job(job_id: str) -> Json:
@@ -459,14 +484,46 @@ def create_app(table: pd.DataFrame, runs_folder: Path, demo: bool = False) -> Fa
             for name, chosen in groups
         ]
 
+    # --- New code -------------------------------------------------------------------------------
+
+    @app.post("/api/reload")
+    def reload_code() -> Json:
+        """Start the server again, so that it uses the code as it is now."""
+        if any(j.status in {"waiting", "running"} for j in jobs.all.values()):
+            raise ValueError("An experiment is still running. Stop it or wait for it.")
+        problem = problem_in_code()
+        if problem:
+            raise ValueError(
+                f"The new code has a problem, so the old one keeps running.\n\n{problem}"
+            )
+        threading.Timer(0.3, restart).start()
+        return {"started": STARTED}
+
     @app.middleware("http")
-    async def always_fresh(request: Request, call_next: Any) -> Any:
+    async def only_this_page(request: Request, call_next: Any) -> Any:
+        origin = request.headers.get("origin")
+        if origin and urlsplit(origin).hostname not in THIS_COMPUTER:
+            return PlainTextResponse("Only the panel's own page may ask.", status_code=403)
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-cache"
         return response
 
     app.mount("/", StaticFiles(directory=STATIC, html=True), name="page")
     return app
+
+
+def problem_in_code() -> str:
+    """Load the code in a second Python. Returns the error message, or nothing if all is well."""
+    test = [sys.executable, "-c", "import judgecommittee.panel.server"]
+    answer = subprocess.run(test, capture_output=True, text=True, timeout=60)
+    return "" if answer.returncode == 0 else answer.stderr.strip()
+
+
+def restart() -> None:
+    """Replace this program by a new one with the same options."""
+    options = [o for o in sys.argv[1:] if o != "--no-browser"]
+    command = [sys.executable, "-m", "judgecommittee.panel.server", *options, "--no-browser"]
+    os.execv(sys.executable, command)
 
 
 def _similar_order(between: Any) -> list[int]:
@@ -495,7 +552,9 @@ def main() -> None:
     elif path.exists():
         table = load_preference_dissection(path)
     else:
-        raise SystemExit("The dataset is missing. Run `pixi run data` first, or add --demo.")
+        raise SystemExit(
+            "The dataset is missing. Run `pixi run data` first, or try `pixi run panel-demo`."
+        )
     folder = ROOT / "results" / ("runs-demo" if options.demo else "runs")
     app = create_app(table, folder, options.demo)
     address = f"http://localhost:{options.port}"

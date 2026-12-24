@@ -77,20 +77,39 @@ def what_if(
 def what_if_map(
     judges: float, human_agreement: float, votes_per_pair: int, steps: int = 41
 ) -> dict[str, Any]:
-    """τ for every combination of judge agreement (x) and likeness (y), for the map."""
+    """τ for every combination of judge agreement (x) and likeness (y), for the map.
+
+    `lines` holds the agreement at which the map reaches a level of τ, for every likeness. `edge` is
+    where the judges would explain as much as another person could. Right of it is impossible:
+    judges that all agree with people must also agree with each other.
+    """
     x, y = np.linspace(0.5, 0.95, steps), np.linspace(0, 1, steps)
     top = ceiling(human_agreement)
-    values = []
-    for alike in y:
-        row = []
-        for agreement in x:
-            r2 = explained(float(agreement), float(alike), judges)
-            # Judges that all agree with the people must also agree with each other.
-            possible = r2 <= top + 1e-9
-            tau = saving(with_more_votes(r2, human_agreement, votes_per_pair))
-            row.append(tau if possible else None)
-        values.append(row)
-    return {"x": x.tolist(), "y": y.tolist(), "tau": values}
+    whole = top + (1 - top) / votes_per_pair
+
+    def skill_for(r2: float) -> list[float]:
+        """The agreement that one judge needs, solved from `explained`."""
+        return [float(0.5 + 0.5 * np.sqrt(r2 * (1 + (judges - 1) * r) / judges)) for r in y]
+
+    needed = {level: (1 - 1 / level) * whole for level in (1.25, 1.5, 2.0)}
+    values = [
+        [
+            saving(
+                with_more_votes(min(explained(a, r, judges), top), human_agreement, votes_per_pair)
+            )
+            for a in x.tolist()
+        ]
+        for r in y.tolist()
+    ]
+    return {
+        "x": x.tolist(),
+        "y": y.tolist(),
+        "tau": values,
+        "lines": [
+            {"level": level, "x": skill_for(r2)} for level, r2 in needed.items() if r2 <= top + 1e-9
+        ],
+        "edge": skill_for(top),
+    }
 
 
 def inside_correlations(engine: Engine, setup: Setup) -> tuple[Array, Array]:
@@ -103,7 +122,7 @@ def inside_correlations(engine: Engine, setup: Setup) -> tuple[Array, Array]:
     size = len(engine.voters) + 1
     total = np.zeros((size, size))
     for c in graded:
-        total += np.corrcoef((data.table[c] * data.side[c][:, None]).T)
+        total += np.corrcoef(data.graded_votes(c).T)
     total /= len(graded)
     return total[:-1, :-1], total[:-1, -1]
 
