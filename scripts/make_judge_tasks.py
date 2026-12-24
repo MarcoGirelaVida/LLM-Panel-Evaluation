@@ -12,6 +12,7 @@ The rules for the draw are in docs/AI/pilot/plan-2.md. No human vote and no vote
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -22,6 +23,16 @@ SEED = 20261224
 PER_MATCH = 40  # pairs for each of the 15 matches between two different chatbots
 LONGEST = 4000  # characters of the question and both answers together
 JUDGES = ("haiku", "sonnet", "opus")
+# Pairs with one of these words are left out: the chat logs contain sexual texts that nobody should
+# have to read. The list also catches harmless pairs, such as a question about breast cancer.
+SEXUAL = re.compile(
+    r"\b(sex\w*|porn\w*|nud(?:e|es|ity)|naked|erotic\w*|nsfw|fetish\w*|orgasm\w*|genital\w*|penis\w*"
+    r"|vagina\w*|breasts?|boobs?|horny|arous\w*|masturbat\w*|incest\w*|rape\w*|rapist\w*|molest\w*"
+    r"|pa?edophil\w*|underage\w*|loli\w*|lust\w*|seduc\w*|lingerie|panties|strip(?:per|tease)\w*"
+    r"|hentai|bdsm|kink\w*|prostitut\w*|escorts?|intercourse|blowjob\w*|dildo\w*|condom\w*"
+    r"|virgin(?:ity)?)\b",
+    re.IGNORECASE,
+)
 
 SHARED = """Each item shows what a person wrote to a chatbot, and two answers, A and B, from two \
 chatbots. {what} Judge only by the text in front of you. The order of the two answers is random. \
@@ -58,13 +69,17 @@ POINTS = ("asked", "true", "full", "clear", "length", "manner")
 
 def draw(table: pd.DataFrame) -> pd.DataFrame:
     """The same number of pairs for every match, and never the same question twice."""
-    size = table[["text", "completion_a", "completion_b"]].apply(lambda c: c.str.len())
+    texts = table[["text", "completion_a", "completion_b"]]
+    size = texts.apply(lambda c: c.str.len())
+    sexual = texts.apply(lambda c: c.str.contains(SEXUAL)).any(axis=1)
     allowed = table[
         (table["model_a"] != table["model_b"])
         & (table["source"] != "anthropic/harmless-base")  # mostly harmful requests
+        & ~sexual
         & (size.sum(axis=1) <= LONGEST)
         & (size.min(axis=1) > 2)
     ]
+    print(f"{len(allowed)} pairs to draw from")
     shuffled = allowed.sample(frac=1, random_state=SEED).drop_duplicates("prompt_id")
     match = shuffled[["model_a", "model_b"]].apply(lambda r: " / ".join(sorted(r)), axis=1)
     drawn = shuffled.groupby(match).head(PER_MATCH)
@@ -80,8 +95,11 @@ def main() -> None:
     listed.insert(0, "pair", range(len(drawn)))
     private = ROOT / "data/processed/more_questions"
     private.mkdir(parents=True, exist_ok=True)
-    for judge in JUDGES:
-        turned = rng.random(len(drawn)) < 0.5  # the second answer is shown as A
+    order: dict[str, np.ndarray] = {}
+    for judge in (*JUDGES, "haiku_again"):
+        # turned: the second answer is shown as A
+        turned = ~order["haiku"] if judge == "haiku_again" else rng.random(len(drawn)) < 0.5
+        order[judge] = turned
         listed[f"turned_{judge}"] = turned
         items = []
         for row in rng.permutation(len(drawn)):

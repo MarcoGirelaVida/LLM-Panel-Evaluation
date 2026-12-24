@@ -20,8 +20,12 @@ MultiPref (Miranda et al., arXiv 2410.19133, licence ODC-BY): 10,461 pairs of an
 votes of 4 people (2 crowd workers, 2 with knowledge of the topic). Nobody in this project has used it before.
 
 We draw 600 pairs by chance: 40 for each of the 15 matches between two different chatbots. Left out: pairs with more than
-4,000 characters (reading costs), one source that consists mostly of harmful requests, and second pairs with the same
-question. That leaves 4,059 pairs to draw from.
+4,000 characters (reading costs), one source that consists mostly of harmful requests, pairs with sexual words, and second
+pairs with the same question. That leaves 3,903 pairs to draw from.
+
+**One change before the start.** In a first trial with 43 readings, one reader reported a sexual text about minors in the chat logs.
+We threw the trial and the draw away, added the word filter (in `scripts/make_judge_tasks.py`), and drew again. No answer of a
+judge had been compared with a human vote.
 
 **What we already looked at,** to choose the number of pairs: how much people agree with each other, how often they vote for
 the second answer, and how long the texts are. We have not compared any judge with the people, and that includes the votes of
@@ -44,7 +48,7 @@ GPT-4 Turbo that come with the dataset.
 
 | Judge | One question | Checklist |
 |---|---|---|
-| Claude Haiku 5.5 | yes, and a second time by a new reader | yes |
+| Claude Haiku 5.5 | yes, and a second time by new readers with A and B swapped | yes |
 | Claude Sonnet 5.6 | yes | yes |
 | Claude Opus 5.6 | yes | yes |
 | GPT-4 Turbo (comes with the dataset) | yes, only "A" or "B" | no |
@@ -82,7 +86,7 @@ no clear difference, and the interval says how large it could be.
 
 ## Also reported, but only as a description
 
-- Haiku asked the same question twice, against Haiku with the checklist. If asking twice helps as much, then the checklist only averages out
+- Haiku asked the same question twice (the second time with A and B swapped), against Haiku with the checklist. If asking twice helps as much, then the checklist only averages out
   noise.
 - Everything together: all judges with all their answers.
 - Which points get the largest weights.
