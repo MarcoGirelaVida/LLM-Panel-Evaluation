@@ -24,6 +24,7 @@ from judgecommittee.committees import PENALTY as COMMITTEE_PENALTY
 from judgecommittee.estimators import Array
 from judgecommittee.votes import Votes
 
+STEPS = {"A2": 2.0, "A1": 1.0, "0": 0.0, "B1": -1.0, "B2": -2.0}  # A clearly, A slightly, ...
 PENALTY = 20.0  # for the few columns of the new judge, as in the second study
 COMMITTEE = "32 old judges"
 
@@ -35,6 +36,15 @@ class Reading:
     votes: Votes
     sample: NDArray[np.bool_]
     columns: Mapping[str, Array]  # name -> one value per pair, 0 outside the sample
+
+
+def first_minus_second(answers: Sequence[str], turned: Array) -> Array:
+    """The judge's words as numbers: +2 if response 1 is clearly better, -2 if response 2 is.
+
+    The judge saw response 1 as "A", except in the turned pairs. There it saw response 2 as "A".
+    """
+    said = np.array([STEPS[a] for a in answers])
+    return np.asarray(np.where(turned, -said, said))
 
 
 def weighted_ridge(x: Array, y: Array, weights: Array, penalty: float) -> Array:
@@ -52,9 +62,16 @@ def saving(score: Array, human: Array, weights: Array) -> float:
 
 
 def savings(
-    reading: Reading, setups: Mapping[str, Sequence[str]], chatbots: Sequence[str], weights: Array
+    reading: Reading,
+    setups: Mapping[str, Sequence[str]],
+    chatbots: Sequence[str],
+    weights: Array,
+    only: NDArray[np.bool_] | None = None,
 ) -> dict[str, Array]:
     """log τ per chatbot for the committee and for every setup (a list of columns).
+
+    `only` limits the pairs that are graded, for example to short texts. The weights are still
+    learned from all pairs.
 
     A setup may contain COMMITTEE: then the committee's score is one more column. It is learned
     without the graded chatbot too.
@@ -69,6 +86,8 @@ def savings(
         side = (votes.model_1 == chatbot).astype(float) - (votes.model_2 == chatbot)
         other = side == 0
         graded = ~other & sample & (weights > 0)
+        if only is not None:
+            graded &= only
         learn = other & sample
         w = weighted_ridge(
             votes.judges[other], votes.human[other], weights[other], COMMITTEE_PENALTY

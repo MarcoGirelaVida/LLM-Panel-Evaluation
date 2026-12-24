@@ -10,6 +10,7 @@ from judgecommittee.engine import Dataset, Engine
 from judgecommittee.estimators import saving_factor
 from judgecommittee.evaluate import MainComparison, bootstrap_weights
 from judgecommittee.extras import Extra, extra_information
+from judgecommittee.modern_judge import COMMITTEE, PENALTY, Reading, savings
 from judgecommittee.panel.server import demo_table
 from judgecommittee.rules import RULES, Training, on, rule
 from judgecommittee.setup import PREREGISTERED, Setup, controls
@@ -145,11 +146,34 @@ def test_extra_information_is_used_by_ridge_only(engine):
 def test_turning_a_pair_around_turns_its_extra_information_around():
     table = demo_table(JUDGE_NAMES).head(60)
     turned = table.rename(columns=lambda c: c.translate(str.maketrans("12", "21")))
+    turned[["new_vote", "new_full"]] *= -1  # already "first minus second"
     before, after = extra_information(table), extra_information(turned)
-    assert set(before) == {"checklist", "layout", "opponent"}
+    assert set(before) == {"checklist", "layout", "opponent", "opus vote", "opus full"}
     for name, extra in before.items():
         np.testing.assert_allclose(extra.values, -after[name].values)
-        np.testing.assert_allclose((extra.values**2).mean(axis=0), 1)
+        known = slice(None) if extra.known is None else extra.known
+        np.testing.assert_allclose((extra.values[known] ** 2).mean(axis=0), 1)
+
+
+def test_the_new_judge_only_counts_where_it_read(engine):
+    """The Lab gives the numbers of the third study's own code (modern_judge.py)."""
+    data = engine.data
+    rng = np.random.default_rng(6)
+    known = rng.random(len(data.votes)) < 0.5
+    said = np.where(known, data.votes.human + rng.normal(0, 1, len(known)), 0)
+    said /= np.sqrt((said[known] ** 2).mean())
+    lab = Engine(replace(data, extras={"opus vote": Extra(("new",), said[:, None], known)}))
+    names = engine.run(SMALL).chatbots
+    own = savings(Reading(data.votes, known, {"new": said}), {"new": ["new"]}, names, np.ones(2500))
+    alone = replace(SMALL, members="chosen", chosen=(), extras=("opus vote",), penalty=PENALTY)
+    same_pairs = replace(SMALL, new_judge_pairs=True)
+    new, old = lab.run(alone), lab.run(same_pairs)
+    assert new.chatbots == old.chatbots == names  # chatbots are counted in all pairs
+    np.testing.assert_allclose(new.tau, np.exp(own["new"]), rtol=1e-6)
+    np.testing.assert_allclose(old.tau, np.exp(own[COMMITTEE]), rtol=1e-6)
+    np.testing.assert_array_equal(new.pairs, old.pairs)
+    with pytest.raises(ValueError, match="no pair"):
+        engine.run(same_pairs)
 
 
 def test_an_empty_committee_saves_nothing(engine):

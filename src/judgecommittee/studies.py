@@ -5,6 +5,7 @@ None of them is preregistered. They appear on the panel's Experiments page.
 
 from __future__ import annotations
 
+import json
 from collections.abc import Sequence
 from dataclasses import replace
 from typing import Any
@@ -351,3 +352,128 @@ def mtbench(run: Run, draws: int = 400) -> list[Block]:
             [[n, *taus[i, 0].tolist()] for i, n in enumerate(MTBENCH_CHATBOTS)],
         ),
     ]
+
+
+# --- The second and the third study: their saved results ------------------------------------------
+
+RESULTS = RAW.parents[1] / "results"
+
+
+def _saved(name: str) -> Any:
+    """A result that a script has written. Nothing is computed again here."""
+    path = RESULTS / name
+    if not path.exists():
+        raise ValueError(f"{path.name} is missing. The scripts in scripts/ write it")
+    return json.loads(path.read_text())
+
+
+def _worth(rows: dict[str, Any], names: dict[str, tuple[str, str]]) -> list[dict[str, Any]]:
+    """Bars for some saved values of τ. names: saved name -> (label, role)."""
+    return [
+        {
+            "label": label,
+            "role": role,
+            **interval({k: rows[name][k] for k in ("value", "low", "high")}, 100),
+        }
+        for name, (label, role) in names.items()
+    ]
+
+
+def _comparisons(title: str, rows: dict[str, Any], note: str) -> Block:
+    return blocks.table(
+        title,
+        ["comparison", "ratio", "low", "high"],
+        [[name, r["value"], r["low"], r["high"]] for name, r in rows.items()],
+        note,
+    )
+
+
+@experiment("Saved: more questions, or more judges?", uses_setup=False, minutes=0.01)
+def second_study(run: Run) -> list[Block]:
+    """The second study, on other data (MultiPref, 599 pairs with four human votes each). Is it
+    better to ask one judge a checklist of seven questions, or to ask more judges one question?
+    Shows the saved result of scripts/run_more_questions.py. The plan is docs/AI/pilot/plan-2.md."""
+    result, more = _saved("more_questions/result.json"), _saved("more_questions/exploratory.json")
+    main = result["main"]
+    tau = result["description"]
+    rows = _worth(
+        tau,
+        {
+            "τ gpt-4-turbo, one question": ("GPT-4 Turbo, one question", "plain"),
+            "τ haiku, one question": ("Haiku, one question", "plain"),
+            "τ haiku, checklist": ("Haiku, checklist", "committee"),
+            "τ sonnet, one question": ("Sonnet, one question", "plain"),
+            "τ sonnet, checklist": ("Sonnet, checklist", "committee"),
+            "τ opus, one question": ("Opus, one question", "plain"),
+            "τ opus, checklist": ("Opus, checklist", "committee"),
+            "τ all judges, one question": ("all four judges, one question", "baseline"),
+            "τ everything": ("all judges, all answers", "baseline"),
+        },
+    )
+    limit = 100 * tau["τ limit"]["value"]
+    return [
+        blocks.text(
+            f"A checklist makes a judge better: {in_words_97(main['checklist gain'])} per human "
+            "vote, as planned. One judge with a checklist against four judges with one question: "
+            f"{in_words_97(main['best judge with checklist against all judges'])}, so no clear "
+            "difference, but it takes one reading instead of four."
+        ),
+        blocks.bars("What 100 human votes are worth", rows, WORTH, 100, (limit, "a perfect judge")),
+        _comparisons(
+            "Why does the checklist help? (looked up afterwards, not planned)",
+            more["second dataset"]["comparisons"],
+            "“Full” is the question which answer gives more of what the person needs. “Length” "
+            "is the free word count.",
+        ),
+    ]
+
+
+@experiment("Saved: one judge of today against 32 old ones", uses_setup=False, minutes=0.01)
+def third_study(run: Run) -> list[Block]:
+    """The third study, on 1,500 pairs of our dataset. Claude Opus 5.6 answers two questions: which
+    answer is better, and which gives more of what the person needs? Shows the saved result of
+    scripts/run_modern_judge.py. The plan is docs/AI/pilot/plan-3.md. To try it yourself, choose
+    "Claude Opus 5.6" under "Extra information" in the Lab."""
+    result, more = _saved("modern_judge/result.json"), _saved("modern_judge/exploratory.json")
+    old, second = result["main"].values()
+    rows = _worth(
+        result["τ"],
+        {
+            "words alone": ("word count alone", "plain"),
+            "GPT-4 Turbo": ("GPT-4 Turbo (2023), one vote", "plain"),
+            "32 old judges": ("32 old judges (2023)", "baseline"),
+            "Opus, one vote": ("Opus, one vote", "committee"),
+            "Opus, vote and words": ("Opus, vote and word count", "committee"),
+            "Opus, two questions": ("Opus, two questions", "committee"),
+            "32 old judges and Opus with two questions": ("Opus and the 32 together", "committee"),
+        },
+    )
+    leak = more["could Opus know the votes?"]
+    there = leak["agrees with the person there"]
+    return [
+        blocks.text(
+            f"Opus with two questions against the ridge committee: {in_words_97(old)} per human "
+            f"vote, better for {old['better for']} of {result['chatbots']} chatbots. The second "
+            f"question on top of the vote and the word count: {in_words_97(second)}."
+        ),
+        blocks.bars("What 100 human votes are worth", rows, WORTH, 100, TWICE),
+        blocks.text(
+            "A warning. The human votes of this dataset have been public since 2023, so Opus may "
+            "have seen some of them in its training. On the "
+            f"{leak['pairs where at least 27 of the 31 other old judges vote against the person']} "
+            "pairs where nearly all old judges vote against the person, Opus sides with the person "
+            f"in {there['Opus']:.0%}, GPT-4 Turbo in {there['GPT-4 Turbo']:.0%}. A judge that "
+            "reads better would do that too, so this doesn't prove a leak, and nothing here can "
+            "exclude one."
+        ),
+        _comparisons(
+            "How solid is it? (looked up afterwards, not planned)",
+            more["comparisons"],
+            "“Without the steps”: only which answer, not whether clearly or slightly.",
+        ),
+    ]
+
+
+def in_words_97(gain: dict[str, Any]) -> str:
+    """A main comparison of the second or third study. Each has two, so each gets 97.5%."""
+    return in_words(gain).replace("95%", "97.5%")

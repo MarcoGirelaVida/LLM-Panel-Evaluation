@@ -1,0 +1,75 @@
+{
+  "comparisons": {
+    "second question alone against both": {
+      "value": 1.0017,
+      "low": 0.9961,
+      "high": 1.0072
+    },
+    "second question alone against the first": {
+      "value": 1.0712,
+      "low": 1.0325,
+      "high": 1.1114
+    },
+    "second question alone against 32 old judges": {
+      "value": 1.1867,
+      "low": 1.1126,
+      "high": 1.2659
+    },
+    "both without the steps against 32 old judges": {
+      "value": 1.1205,
+      "low": 1.0467,
+      "high": 1.1994
+    },
+    "vote without the steps against 32 old judges": {
+      "value": 1.0448,
+      "low": 0.9777,
+      "high": 1.1166
+    },
+    "second question without the steps against 32 old judges": {
+      "value": 1.1179,
+      "low": 1.0441,
+      "high": 1.197
+    },
+    "short texts: both against 32 old judges": {
+      "value": 1.275,
+      "low": 1.1506,
+      "high": 1.4127
+    },
+    "long texts: both against 32 old judges": {
+      "value": 1.1083,
+      "low": 1.003,
+      "high": 1.2245
+    },
+    "answers of similar length: both against 32 old judges": {
+      "value": 1.0796,
+      "low": 0.9923,
+      "high": 1.1745
+    },
+    "answers of different length: both against 32 old judges": {
+      "value": 1.3169,
+      "low": 1.1751,
+      "high": 1.4757
+    }
+  },
+  "could Opus know the votes?": {
+    "agrees with the person, all pairs": {
+      "Opus": 0.811,
+      "GPT-4 Turbo": 0.778
+    },
+    "pairs where at least 27 of the 31 other old judges vote against the person": 178,
+    "agrees with the person there": {
+      "Opus": 0.494,
+      "GPT-4 Turbo": 0.275
+    },
+    "Opus votes against a united panel": 143,
+    "and the person agrees with Opus": 0.601,
+    "gain over the 32 old judges if part of the pairs were known by heart": {
+      "0%": 1.185,
+      "5%": 1.153,
+      "10%": 1.118,
+      "15%": 1.088,
+      "20%": 1.053,
+      "30%": 0.987
+    }
+  }
+}

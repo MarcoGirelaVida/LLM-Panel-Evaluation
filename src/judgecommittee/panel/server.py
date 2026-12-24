@@ -31,7 +31,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from judgecommittee import studies, theory
-from judgecommittee.data import RAW, load_preference_dissection, to_votes
+from judgecommittee.data import RAW, load_preference_dissection, to_votes, with_new_judge
 from judgecommittee.engine import Dataset, Engine, Outcome
 from judgecommittee.experiments import EXPERIMENTS, Run, growth, sweep, without_one
 from judgecommittee.extras import extra_information
@@ -88,6 +88,11 @@ def demo_table(judge_names: tuple[str, ...]) -> pd.DataFrame:
             [{"relevance": int(r), "funny": int(f)} for r, f in zip(relevance, funny, strict=True)]
         )
         table[f"errors_response_{i}"] = pd.Series([{"errors": []} for _ in range(len(table))])
+    # A new judge that read some of the pairs.
+    unread = rng.random(len(table)) > 0.3
+    for column, luck in (("new_vote", 1.5), ("new_full", 1.0)):
+        said = np.clip(np.round(votes.human + rng.normal(0, luck, len(table))), -2, 2)
+        table[column] = np.where(unread, np.nan, said)
     return table
 
 
@@ -571,7 +576,7 @@ def main() -> None:
 
         table = demo_table(JUDGE_NAMES)
     elif path.exists():
-        table = load_preference_dissection(path)
+        table = with_new_judge(load_preference_dissection(path))
     else:
         raise SystemExit(
             "The dataset is missing. Run `pixi run data` first, or try `pixi run panel-demo`."

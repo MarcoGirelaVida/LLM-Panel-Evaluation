@@ -70,7 +70,8 @@ DESCRIPTION = {
 }
 
 
-def load() -> Reading:
+def load() -> tuple[Reading, Array]:
+    """The votes with the new judge's answers, and how many words the two answers of a pair have."""
     table = load_preference_dissection()
     votes = to_votes(table)
     pairs = pd.read_csv(SAVED / "pairs.csv")
@@ -85,17 +86,17 @@ def load() -> Reading:
         return full
 
     first, second = (
-        np.log1p([len(answer["content"].split()) for answer in table[f"response_{i}"]])
+        np.array([len(answer["content"].split()) for answer in table[f"response_{i}"]], dtype=float)
         for i in (1, 2)
     )
     old = votes.judges[:, votes.judge_names.index(OLD_BEST)]
     columns = {
         "vote": column(said["vote"].to_numpy(dtype=float)),
         "full": column(said["full"].to_numpy(dtype=float)),
-        "words": column((first - second)[rows]),
+        "words": column((np.log1p(first) - np.log1p(second))[rows]),
         "old best": column(old[rows]),
     }
-    return Reading(votes, sample, columns)
+    return Reading(votes, sample, columns), first + second
 
 
 def some_draws(
@@ -117,7 +118,7 @@ def row(value: float, draws: pd.Series, level: float) -> dict[str, float]:
 
 
 def main(shuffled: bool) -> None:
-    reading = load()
+    reading, _ = load()
     votes = reading.votes
     chatbots = votes.models(MIN_PAIRS)
     if shuffled:

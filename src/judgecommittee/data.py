@@ -13,6 +13,7 @@ from numpy.typing import NDArray
 from judgecommittee.votes import Votes
 
 RAW = Path(__file__).parents[2] / "data" / "raw"
+NEW_JUDGE = Path(__file__).parents[2] / "results" / "modern_judge"
 PAIRS, JUDGES = 5240, 32
 
 
@@ -65,6 +66,14 @@ def load_preference_dissection(path: Path = RAW / "preference_dissection.parquet
     table = pd.read_parquet(path)
     check_table(table)
     return table
+
+
+def with_new_judge(table: pd.DataFrame, folder: Path = NEW_JUDGE) -> pd.DataFrame:
+    """Add what Claude Opus 5.6 said about 1,500 of the pairs in the third study (else empty)."""
+    if len(table) != PAIRS or not (folder / "votes.csv").exists():
+        return table
+    said = pd.read_csv(folder / "votes.csv").set_index("row")[["vote", "full"]]
+    return table.join(said.rename(columns={"vote": "new_vote", "full": "new_full"}))
 
 
 SIDE = {"model_a": 1.0, "model_b": -1.0}  # everything else means undecided

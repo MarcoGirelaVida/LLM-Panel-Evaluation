@@ -13,7 +13,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
-from judgecommittee.data import load_preference_dissection
+from judgecommittee.data import load_preference_dissection, with_new_judge
 from judgecommittee.engine import Engine
 from judgecommittee.experiments import EXPERIMENTS, Run, sweep
 from judgecommittee.panel.server import clean, dataset_from, summary
@@ -25,7 +25,8 @@ ALLOWED = 1e-6
 
 def compute(saved: dict[str, Any]) -> tuple[Any, Any]:
     """The result of a saved run, and the same computed again."""
-    engine, setup = Engine(dataset_from(load_preference_dissection())), Setup.read(saved["setup"])
+    engine = Engine(dataset_from(with_new_judge(load_preference_dissection())))
+    setup = Setup.read(saved["setup"])
     if saved["kind"] == "lab":
         return saved["result"], summary(engine, engine.run(setup, saved["draws"]))
     run = Run(engine, setup, lambda *_: None, lambda: False, lambda _: None)

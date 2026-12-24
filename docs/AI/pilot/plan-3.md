@@ -80,3 +80,20 @@ comparison.
   similar (correlation 0.95). In the second study, where the vote and the checklist came from different readers, they could differ more. So
   comparison 2 may find less here.
 - The script (`scripts/run_modern_judge.py`) was tested with mixed-up human votes: every τ is about 1.00, and both main comparisons contain 1.
+
+## Corrections, written after the result
+
+24 Dec 2026, night. A separate checker computed everything again without seeing our numbers, and got the same ones. Then it read this plan and the code. The plan above
+is unchanged, and no number changed.
+
+- **The rehearsal was too optimistic.** The real spread is 3.3% and 1.4%, not 2.1% and 0.7%. So comparison 1 could only show differences of about 10% for sure.
+- **"One judge replaces the committee" needs three additions.** (1) Opus answers in five steps, the old judges only said yes or no. If we keep only the side of its
+  first vote, the gain over the committee is 4.5% and not clear (−2.2 to +11.7). The second question alone still wins without the steps (+11.8%, 4.4 to 19.7). (2) 135 for the committee holds
+  for these 1,500 pairs. On all pairs it is 139. (3) The gain is larger for short texts (+27%) than for long ones (+11%).
+- **"Two questions" is more than needed.** The second question alone is as good as both. But it was always answered after the first.
+- **"We can't check this" (whether Opus knows the votes)** should be "we can check it only roughly". What we found is in `results/modern_judge/exploratory.json`. Where nearly all old
+  judges vote against the person, Opus sides with the person in 49% of the pairs, GPT-4 Turbo in 28%. That can be a leak or better reading. When Opus leaves a united
+  panel, the person is with it in only 60%, and remembered votes would be right nearly always. If Opus knew 5, 10 or 20% of the votes by heart, the gain without them would be about 15,
+  12 or 5%.
+- **Another filter** was not written down: pairs with an answer of two characters or fewer were left out too (36 pairs).
+- **The step from the readers' words to the numbers** was not in the repository. It is now: `answers.csv`, `first_minus_second` and a test.

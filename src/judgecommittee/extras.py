@@ -5,6 +5,8 @@ A vote only says which answer is better. Other things are known for free or can 
                 The authors of Preference Dissection collected this without the human votes.
     layout      Length, lines, lists, code and refusals, counted from the text.
     opponent    Which other chatbot played. Weak opponents are beaten more often.
+    new judge   What Claude Opus 5.6 said in the third study. It read only 1,500 of the pairs, so a
+                setup that uses it is limited to them.
 
 Every column is the difference between response 1 and response 2, so turning a pair around flips its
 sign, as for a vote. Every column is scaled so that its average square is 1, also as for a vote. The
@@ -20,6 +22,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from numpy.typing import NDArray
 
 from judgecommittee.estimators import Array
 
@@ -34,6 +37,7 @@ class Extra:
 
     names: tuple[str, ...]
     values: Array
+    known: NDArray[np.bool_] | None = None  # the pairs it is known for; None means all of them
 
 
 def _scaled(names: list[str], difference: Array) -> Extra:
@@ -67,6 +71,23 @@ def _layout(answer: Mapping[str, Any]) -> Array:
     )
 
 
+NEW_JUDGE = {
+    "opus vote": ("Opus: better overall", "new_vote"),
+    "opus full": ("Opus: gives more", "new_full"),
+}
+
+
+def _new_judge(table: pd.DataFrame) -> dict[str, Extra]:
+    """The two answers of the new judge, from -2 to 2, scaled on the pairs that it read."""
+    found = {}
+    for key, (name, column) in NEW_JUDGE.items():
+        said = table[column].to_numpy(dtype=float)
+        known = ~np.isnan(said)
+        size = np.sqrt((said[known] ** 2).mean())
+        found[key] = Extra((name,), np.nan_to_num(said)[:, None] / size, known)
+    return found
+
+
 LAYOUT_NAMES = ["words", "lines", "list items", "code", "refusal", "asks a question"]
 
 
@@ -96,4 +117,6 @@ def extra_information(table: pd.DataFrame) -> dict[str, Extra]:
     chatbots = sorted(set(models[0]) | set(models[1]))
     plays = [(models[0] == c).astype(float) - (models[1] == c) for c in chatbots]
     found["opponent"] = _scaled([f"chatbot {c}" for c in chatbots], np.column_stack(plays))
+    if "new_vote" in table:
+        found |= _new_judge(table)
     return found

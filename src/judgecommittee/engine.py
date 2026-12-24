@@ -61,6 +61,7 @@ class Slice:
     side: list[Array]  # for each of them, +1 if the chatbot gave response 1, else -1
     table: list[Floats32]  # their votes: one column per voter (then the extras), the human last
     counted: list[NDArray[np.bool_]]  # which of them are graded (all, unless a type is chosen)
+    size: list[int]  # how many would be graded if the new judge had read all pairs
 
     def graded_votes(self, c: int) -> Floats32:
         """The votes on the graded pairs of chatbot c: +1 means that the voter prefers c."""
@@ -162,13 +163,20 @@ class Engine:
         s = setup
         learn_everywhere = s.types_limit == "grading"
         return self.slice(
-            s.question_types, learn_everywhere, s.leave_out, s.share, s.noise, self.used_extras(s)
+            s.question_types,
+            learn_everywhere,
+            s.new_judge_pairs,
+            s.leave_out,
+            s.share,
+            s.noise,
+            self.used_extras(s),
         )
 
     def _slice(
         self,
         question_types: tuple[str, ...],
         learn_everywhere: bool,
+        new_judge_pairs: bool,
         leave_out: tuple[str, ...],
         share: int,
         noise: int,
@@ -185,6 +193,12 @@ class Engine:
         if share < 100:  # the same order of pairs for every share, so samples are nested
             order = rng.permutation(len(votes))
             keep &= np.argsort(order) < len(votes) * share / 100
+        would_count = keep & right_type
+        for extra in (self.data.extras[e] for e in extras):  # what is unknown can't be used
+            if extra.known is not None:
+                keep = keep & extra.known
+        if new_judge_pairs:
+            right_type = right_type & self._read_by_new_judge()
         table = np.column_stack([self.columns(extras), votes.human])[keep].astype(np.float32)
         if noise:
             flipped = rng.random(len(votes))[keep] < noise / 100
@@ -201,12 +215,26 @@ class Engine:
             side=side,
             table=[table[o] for o in own],
             counted=[right_type[keep][o] for o in own],
+            size=[
+                int((would_count & ((votes.model_1 == n) | (votes.model_2 == n))).sum())
+                for n in names
+            ],
         )
+
+    def _read_by_new_judge(self) -> NDArray[np.bool_]:
+        known = [e.known for e in self.data.extras.values() if e.known is not None]
+        if not known:
+            raise ValueError("The new judge has read no pair of this dataset")
+        return known[0]
 
     def graded(self, setup: Setup) -> list[int]:
         """The chatbots with enough pairs, as positions in `Slice.names`."""
-        counted = self.slice_of(setup).counted
-        return [c for c, pairs in enumerate(counted) if pairs.sum() >= setup.min_pairs]
+        data = self.slice_of(setup)
+        return [
+            c
+            for c, size in enumerate(data.size)
+            if size >= setup.min_pairs and data.counted[c].any()
+        ]
 
     # --- Who sits in the committee, and what replaces it ------------------------------------------
 

@@ -130,6 +130,14 @@ class Setup:
                 "Opponent",
                 "Which chatbot gave the other answer. Weak opponents are beaten more often.",
             ],
+            "opus vote": [
+                "Claude Opus 5.6: vote",
+                "Which answer is better? It read 1,500 pairs. Only these are used then.",
+            ],
+            "opus full": [
+                "Claude Opus 5.6: gives more",
+                "Which answer gives more of what the person needs? Also on 1,500 pairs only.",
+            ],
         },
         shown_if={"voting": [n for n, r in RULES.items() if r.uses_penalty]},
     )
@@ -224,6 +232,14 @@ class Setup:
             ],
         },
         needs="question_types",
+    )
+    new_judge_pairs: bool = setting(
+        False,
+        "data",
+        "Grade on the pairs that Claude Opus 5.6 read",
+        "Compare old committees with the new judge on the same 1,500 pairs. The weights of the old "
+        "judges are still learned from all pairs.",
+        "toggle",
     )
     leave_out: tuple[str, ...] = setting(
         (),
