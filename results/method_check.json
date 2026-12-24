@@ -1,0 +1,330 @@
+{
+ "estimator": [
+  {
+   "win_rate": 0.5,
+   "judge_accuracy": 0.6,
+   "n": 50,
+   "bias": -0.00017739732033850153,
+   "bias_noise": 0.0007087435305419283,
+   "tau_measured": 1.0132069516594393,
+   "tau_formula": 1.041237113402062,
+   "coverage": 0.933
+  },
+  {
+   "win_rate": 0.5,
+   "judge_accuracy": 0.6,
+   "n": 100,
+   "bias": -0.0004948118037564342,
+   "bias_noise": 0.0004908976734450596,
+   "tau_measured": 1.0258476044307339,
+   "tau_formula": 1.0408163265306123,
+   "coverage": 0.9456
+  },
+  {
+   "win_rate": 0.5,
+   "judge_accuracy": 0.6,
+   "n": 200,
+   "bias": 0.00014264077329539937,
+   "bias_noise": 0.0003457353624244534,
+   "tau_measured": 1.0385271836970185,
+   "tau_formula": 1.04,
+   "coverage": 0.9489
+  },
+  {
+   "win_rate": 0.5,
+   "judge_accuracy": 0.8,
+   "n": 50,
+   "bias": -9.596320855564944e-05,
+   "bias_noise": 0.0005761951621528574,
+   "tau_measured": 1.5211724227580772,
+   "tau_formula": 1.553846153846154,
+   "coverage": 0.9358
+  },
+  {
+   "win_rate": 0.5,
+   "judge_accuracy": 0.8,
+   "n": 100,
+   "bias": -1.0588972241931671e-05,
+   "bias_noise": 0.00040159333816738965,
+   "tau_measured": 1.5386204507005146,
+   "tau_formula": 1.5454545454545456,
+   "coverage": 0.9502
+  },
+  {
+   "win_rate": 0.5,
+   "judge_accuracy": 0.8,
+   "n": 200,
+   "bias": -2.8973490222794496e-05,
+   "bias_noise": 0.0002867252734270336,
+   "tau_measured": 1.5137330879135027,
+   "tau_formula": 1.5294117647058827,
+   "coverage": 0.9462
+  },
+  {
+   "win_rate": 0.5,
+   "judge_accuracy": 0.9,
+   "n": 50,
+   "bias": -0.0005663316551687836,
+   "bias_noise": 0.0004377357613554718,
+   "tau_measured": 2.652952460174767,
+   "tau_formula": 2.7297297297297307,
+   "coverage": 0.9425
+  },
+  {
+   "win_rate": 0.5,
+   "judge_accuracy": 0.9,
+   "n": 100,
+   "bias": -0.00026867643616362846,
+   "bias_noise": 0.00030400861653827956,
+   "tau_measured": 2.7076899260227574,
+   "tau_formula": 2.6842105263157903,
+   "coverage": 0.9465
+  },
+  {
+   "win_rate": 0.5,
+   "judge_accuracy": 0.9,
+   "n": 200,
+   "bias": -0.0003965205531705762,
+   "bias_noise": 0.0002159584677612279,
+   "tau_measured": 2.6640687866033708,
+   "tau_formula": 2.600000000000001,
+   "coverage": 0.9557
+  },
+  {
+   "win_rate": 0.7,
+   "judge_accuracy": 0.6,
+   "n": 50,
+   "bias": -0.00032197667372324545,
+   "bias_noise": 0.000644382659830678,
+   "tau_measured": 1.0118578884514373,
+   "tau_formula": 1.034641460879893,
+   "coverage": 0.9337
+  },
+  {
+   "win_rate": 0.7,
+   "judge_accuracy": 0.6,
+   "n": 100,
+   "bias": -4.518752891757849e-06,
+   "bias_noise": 0.0004527103705502836,
+   "tau_measured": 1.0301590536044531,
+   "tau_formula": 1.0342901930048005,
+   "coverage": 0.9416
+  },
+  {
+   "win_rate": 0.7,
+   "judge_accuracy": 0.6,
+   "n": 200,
+   "bias": 0.00025929877909758314,
+   "bias_noise": 0.00032124106314026764,
+   "tau_measured": 1.0287074428879264,
+   "tau_formula": 1.0336086038025734,
+   "coverage": 0.9473
+  },
+  {
+   "win_rate": 0.7,
+   "judge_accuracy": 0.8,
+   "n": 50,
+   "bias": 0.002861769715023277,
+   "bias_noise": 0.0005431615899556399,
+   "tau_measured": 1.4278392869716774,
+   "tau_formula": 1.465643400921432,
+   "coverage": 0.9325
+  },
+  {
+   "win_rate": 0.7,
+   "judge_accuracy": 0.8,
+   "n": 100,
+   "bias": 0.0008675445216836941,
+   "bias_noise": 0.00038025385814953526,
+   "tau_measured": 1.4616721197756206,
+   "tau_formula": 1.4589829520617807,
+   "coverage": 0.9444
+  },
+  {
+   "win_rate": 0.7,
+   "judge_accuracy": 0.8,
+   "n": 200,
+   "bias": 0.0006971906474446676,
+   "bias_noise": 0.0002734185361404949,
+   "tau_measured": 1.4363935976725932,
+   "tau_formula": 1.4462177731608274,
+   "coverage": 0.9474
+  },
+  {
+   "win_rate": 0.7,
+   "judge_accuracy": 0.9,
+   "n": 50,
+   "bias": 0.004848151243777243,
+   "bias_noise": 0.00042273640671099783,
+   "tau_measured": 2.4137673704348686,
+   "tau_formula": 2.457005333680241,
+   "coverage": 0.9301
+  },
+  {
+   "win_rate": 0.7,
+   "judge_accuracy": 0.9,
+   "n": 100,
+   "bias": 0.002634879919445887,
+   "bias_noise": 0.0003003158819519626,
+   "tau_measured": 2.3481668564280045,
+   "tau_formula": 2.422402844805691,
+   "coverage": 0.9366
+  },
+  {
+   "win_rate": 0.7,
+   "judge_accuracy": 0.9,
+   "n": 200,
+   "bias": 0.0009675593409802508,
+   "bias_noise": 0.00021368129796131032,
+   "tau_measured": 2.3172951886191426,
+   "tau_formula": 2.3579049466537354,
+   "coverage": 0.9447
+  }
+ ],
+ "comparison": [
+  {
+   "world": "0.5",
+   "pairs": 2620,
+   "studies": 300,
+   "true_gain": 0.986260951160419,
+   "coverage": 1.0,
+   "coverage_middle_95_percent": 0.69,
+   "called_better": 0.0
+  },
+  {
+   "world": "0.575",
+   "pairs": 2620,
+   "studies": 300,
+   "true_gain": 1.0003764271508289,
+   "coverage": 0.9866666666666667,
+   "coverage_middle_95_percent": 0.8166666666666667,
+   "called_better": 0.006666666666666667
+  },
+  {
+   "world": "0.6",
+   "pairs": 2620,
+   "studies": 300,
+   "true_gain": 1.0117943362857122,
+   "coverage": 0.9833333333333333,
+   "coverage_middle_95_percent": 0.8433333333333334,
+   "called_better": 0.15333333333333332
+  },
+  {
+   "world": "0.62",
+   "pairs": 2620,
+   "studies": 300,
+   "true_gain": 1.0238974282976572,
+   "coverage": 0.9633333333333334,
+   "coverage_middle_95_percent": 0.8466666666666667,
+   "called_better": 0.71
+  },
+  {
+   "world": "0.64",
+   "pairs": 2620,
+   "studies": 300,
+   "true_gain": 1.0389372660960663,
+   "coverage": 0.9633333333333334,
+   "coverage_middle_95_percent": 0.8733333333333333,
+   "called_better": 0.9833333333333333
+  },
+  {
+   "world": "0.67",
+   "pairs": 2620,
+   "studies": 300,
+   "true_gain": 1.0673541401120135,
+   "coverage": 0.9633333333333334,
+   "coverage_middle_95_percent": 0.8966666666666666,
+   "called_better": 1.0
+  },
+  {
+   "world": "lookalike",
+   "pairs": 2620,
+   "studies": 300,
+   "true_gain": 1.0619764666982592,
+   "coverage": 0.9666666666666667,
+   "coverage_middle_95_percent": 0.9466666666666667,
+   "called_better": 0.9866666666666667
+  },
+  {
+   "world": "lookalike, small gain",
+   "pairs": 2620,
+   "studies": 300,
+   "true_gain": 1.0327034284738468,
+   "coverage": 0.98,
+   "coverage_middle_95_percent": 0.9466666666666667,
+   "called_better": 0.9933333333333333
+  },
+  {
+   "world": "0.5",
+   "pairs": 5240,
+   "studies": 300,
+   "true_gain": 0.9922920103626619,
+   "coverage": 0.9966666666666667,
+   "coverage_middle_95_percent": 0.5933333333333334,
+   "called_better": 0.0
+  },
+  {
+   "world": "0.575",
+   "pairs": 5240,
+   "studies": 300,
+   "true_gain": 1.0068697100108943,
+   "coverage": 0.98,
+   "coverage_middle_95_percent": 0.7633333333333333,
+   "called_better": 0.29333333333333333
+  },
+  {
+   "world": "0.6",
+   "pairs": 5240,
+   "studies": 300,
+   "true_gain": 1.0186542165150938,
+   "coverage": 0.9533333333333334,
+   "coverage_middle_95_percent": 0.81,
+   "called_better": 0.9533333333333334
+  },
+  {
+   "world": "0.62",
+   "pairs": 5240,
+   "studies": 300,
+   "true_gain": 1.0309371361739477,
+   "coverage": 0.95,
+   "coverage_middle_95_percent": 0.8233333333333334,
+   "called_better": 1.0
+  },
+  {
+   "world": "0.64",
+   "pairs": 5240,
+   "studies": 300,
+   "true_gain": 1.0457744061151366,
+   "coverage": 0.9566666666666667,
+   "coverage_middle_95_percent": 0.8466666666666667,
+   "called_better": 1.0
+  },
+  {
+   "world": "0.67",
+   "pairs": 5240,
+   "studies": 300,
+   "true_gain": 1.0746342371182265,
+   "coverage": 0.9433333333333334,
+   "coverage_middle_95_percent": 0.8833333333333333,
+   "called_better": 1.0
+  },
+  {
+   "world": "lookalike",
+   "pairs": 5240,
+   "studies": 300,
+   "true_gain": 1.0659223342587116,
+   "coverage": 0.9533333333333334,
+   "coverage_middle_95_percent": 0.93,
+   "called_better": 1.0
+  },
+  {
+   "world": "lookalike, small gain",
+   "pairs": 5240,
+   "studies": 300,
+   "true_gain": 1.035860839412075,
+   "coverage": 0.98,
+   "coverage_middle_95_percent": 0.9333333333333333,
+   "called_better": 1.0
+  }
+ ]
+}

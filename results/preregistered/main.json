@@ -1,0 +1,31 @@
+{
+ "pairs_used": 5240,
+ "chatbots": [
+  "RWKV-4-Raven-14B",
+  "alpaca-13b",
+  "chatglm-6b",
+  "claude-instant-v1",
+  "claude-v1",
+  "dolly-v2-12b",
+  "fastchat-t5-3b",
+  "gpt-3.5-turbo",
+  "gpt-4",
+  "koala-13b",
+  "mpt-7b-chat",
+  "oasst-pythia-12b",
+  "palm-2",
+  "stablelm-tuned-alpha-7b",
+  "vicuna-13b",
+  "vicuna-7b"
+ ],
+ "main": {
+  "value": 1.0886963798610032,
+  "low": 1.058634906506215,
+  "high": 1.1196114923454918,
+  "committee_is_better": true
+ },
+ "tau_best_single": 1.2737730878980498,
+ "tau_committee": 1.3867521495589783,
+ "any_chatbot_and_committee_surely_above_2": false,
+ "effective_judges": 1.790550844788577
+}
