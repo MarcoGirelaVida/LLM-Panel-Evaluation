@@ -17,6 +17,7 @@ from judgecommittee.data import RAW, mtbench_table
 from judgecommittee.engine import Outcome
 from judgecommittee.estimators import Array, saving_factor
 from judgecommittee.experiments import Run, experiment, interval
+from judgecommittee.theory import AGREEMENT_FOR_TWICE, second_person
 
 BEST = "gpt-4-1106-preview"
 WORTH = "what 100 human votes are worth"
@@ -95,6 +96,11 @@ def extra_information(run: Run, draws: int = 400) -> list[Block]:
     ]
 
 
+# How often each of two experts agrees with the crowd, in two samples of about 160 Chatbot Arena
+# pairs each: table "agreement-rate" in Chiang et al. (2024), arXiv 2403.04132.
+EXPERTS = (0.728, 0.738, 0.778, 0.831)
+
+
 @experiment("Why not twice the data?", uses_setup=False, minutes=0.2)
 def why_not_twice(run: Run) -> list[Block]:
     """Splits one human vote into what the judges predict and what they miss. For twice the data
@@ -121,6 +127,24 @@ def why_not_twice(run: Run) -> list[Block]:
         )
         for a in (0.70, 0.75, 0.80, 0.85)
     ]
+    people: list[dict[str, Any]] = [
+        {
+            "label": f"an expert who agrees on {100 * a:.0f}%",
+            "role": "plain",
+            "value": 100 * (second_person(a) or 1),
+        }
+        for a in EXPERTS
+    ]
+    machines = [
+        {"label": name, "role": role, "value": 100 / (1 - r2 / 100)}
+        for name, role, r2 in (
+            ("best single judge", "baseline", best),
+            ("32 judges", "committee", committee),
+            ("32 judges and extra information", "committee", extras),
+        )
+    ]
+    data = run.engine.data.votes
+    agreement = max(float((v == data.human).mean()) for v in data.judges.T)
     return [
         blocks.text(
             f"All 32 judges together predict {committee:.0f}% of the variation of a human vote. "
@@ -145,6 +169,21 @@ def why_not_twice(run: Run) -> list[Block]:
             "half of the answers win."
         ),
         blocks.numbers(noise),
+        blocks.text(
+            "Is doubling a fair demand? A yes/no judge must agree with people on at least "
+            f"{100 * AGREEMENT_FOR_TWICE:.0f}% of the pairs to double the data. Our best judge "
+            f"agrees on {100 * agreement:.0f}%. Even a second person as the judge would hardly do "
+            "it:"
+        ),
+        blocks.bars(
+            "What 100 human votes are worth, by who judges",
+            people + machines,
+            WORTH,
+            100,
+            TWICE,
+            "Experts: from their agreement with the crowd in Chiang et al. (2024), if half of the "
+            "answers win. Judges: measured on our data.",
+        ),
     ]
 
 
@@ -158,6 +197,10 @@ def strong_and_weak(run: Run, draws: int = 400) -> list[Block]:
         for name, w, t in zip(outcome.chatbots, outcome.win_rate, outcome.tau, strict=True)
     ]
     correlation = _rank_correlation(outcome.win_rate, outcome.tau)
+    covered = 0
+    for name, win_rate in zip(outcome.chatbots, outcome.win_rate, strict=True):
+        own = run.engine.data.votes.seen_from(name)
+        covered += max((v == own.human).mean() for v in own.judges.T) <= win_rate
     order = np.argsort(outcome.win_rate)
     half = len(order) // 2
     rows = []
@@ -169,7 +212,9 @@ def strong_and_weak(run: Run, draws: int = 400) -> list[Block]:
         blocks.text(
             f"Rank correlation between win rate and saving over {len(points)} chatbots: "
             f"{correlation:+.2f}. Close to -1 would mean that strong chatbots save less, and 0 "
-            "that there is no relation."
+            "that there is no relation. The proof only covers chatbots that win at least as often "
+            f"as the judge agrees with people. With the best judge for each chatbot, that is "
+            f"{covered} of {len(points)}. No proof keeps the others below twice the data."
         ),
         blocks.bars("Weak against strong chatbots", rows, WORTH, 100, TWICE),
         blocks.dots(

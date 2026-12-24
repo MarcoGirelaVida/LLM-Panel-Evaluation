@@ -52,3 +52,31 @@ def test_lines_on_the_map_are_where_the_map_reaches_the_level():
             assert tau == pytest.approx(line["level"])
     # If people only agree on 70%, nothing can reach twice the data.
     assert [li["level"] for li in theory.what_if_map(judges, 0.7, 1)["lines"]] == [1.25, 1.5]
+
+
+@pytest.mark.parametrize("win_rate", [0.3, 0.5, 0.62])
+def test_best_yes_no_judge(win_rate):
+    """Compared with trying every way to split the mistakes into missed wins and false wins."""
+    agreement, wrong = 0.85, 0.15
+    missed = np.linspace(0, wrong, 301)
+    says_win = win_rate + wrong - 2 * missed
+    covariance = win_rate - missed - win_rate * says_win
+    r2 = covariance**2 / (win_rate * (1 - win_rate) * says_win * (1 - says_win))
+    assert theory.best_yes_no(agreement, win_rate) == pytest.approx(r2.max())
+
+
+def test_agreement_needed_for_twice_the_data():
+    win_rates = np.linspace(0.2, 0.8, 601)
+    a = theory.AGREEMENT_FOR_TWICE
+    possible = [theory.best_yes_no(a, b) for b in win_rates if a > max(b, 1 - b)]
+    assert max(possible) == pytest.approx(0.5, abs=1e-5)
+    assert theory.best_yes_no(a, 0.5) < 0.49  # most win rates need more than that
+
+
+def test_second_person():
+    """Two people drawn from the same crowd, in a world where half of the answers win."""
+    rng = np.random.default_rng(1)
+    p = rng.choice([0.1, 0.3, 0.7, 0.9], 400_000)
+    one, two = np.where(rng.random((2, len(p))) < p, 1, -1)
+    tau = 1 / (1 - np.corrcoef(one, two)[0, 1] ** 2)
+    assert theory.second_person(float((one == two).mean())) == pytest.approx(tau, abs=0.01)
