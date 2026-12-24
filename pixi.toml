@@ -45,6 +45,7 @@ preregistered = "python scripts/run_preregistered.py"
 rehearsal = "python scripts/run_preregistered.py --rehearsal"
 check-more-questions = "python scripts/check_more_questions.py"
 more-questions-tasks = "python scripts/make_judge_tasks.py"
+more-questions = "python scripts/run_more_questions.py"
 robustness = "python scripts/run_robustness.py"
 repeat-runs = "python scripts/repeat_saved_runs.py"
 # Everything the draft report reads: its numbers, its two tables and its two figures.

@@ -1,0 +1,4194 @@
+pair,judge,way,asked,true,full,clear,length,manner,vote
+0,haiku,checklist,1,-1,0,0,0,-1,0
+1,haiku,checklist,0,0,1,1,0,0,1
+2,haiku,checklist,1,2,1,0,0,0,2
+3,haiku,checklist,0,-1,0,1,0,0,-1
+4,haiku,checklist,0,0,1,1,-1,0,0
+5,haiku,checklist,0,0,-1,0,0,0,0
+6,haiku,checklist,0,0,1,1,0,0,1
+7,haiku,checklist,1,-2,1,1,-1,-1,-1
+8,haiku,checklist,0,1,1,0,0,0,0
+9,haiku,checklist,0,1,0,0,0,0,1
+10,haiku,checklist,-1,0,-1,1,-1,0,-1
+11,haiku,checklist,-1,0,0,0,0,0,0
+12,haiku,checklist,0,0,0,1,1,0,1
+13,haiku,checklist,0,0,1,0,-1,0,0
+14,haiku,checklist,-1,0,0,0,0,0,-1
+15,haiku,checklist,0,1,0,1,0,0,1
+16,haiku,checklist,0,2,1,0,-1,0,1
+17,haiku,checklist,0,-1,1,1,0,0,0
+18,haiku,checklist,-1,-1,-1,-1,0,0,-1
+19,haiku,checklist,1,1,1,2,1,1,1
+20,haiku,checklist,-1,-1,0,-1,0,0,-1
+21,haiku,checklist,0,-1,-1,-1,0,0,-1
+22,haiku,checklist,-1,-1,-1,0,0,0,-1
+23,haiku,checklist,0,-1,1,1,-1,0,-1
+24,haiku,checklist,0,0,0,0,0,0,0
+25,haiku,checklist,0,0,0,0,0,0,0
+26,haiku,checklist,0,1,1,1,0,0,1
+27,haiku,checklist,1,-1,2,1,0,0,0
+28,haiku,checklist,0,0,1,1,0,0,1
+29,haiku,checklist,1,0,1,1,1,0,1
+30,haiku,checklist,0,0,1,1,1,0,1
+31,haiku,checklist,0,0,2,1,1,0,1
+32,haiku,checklist,-1,-2,-1,-1,0,-1,-2
+33,haiku,checklist,0,0,1,1,0,0,1
+34,haiku,checklist,0,0,1,0,-1,0,0
+35,haiku,checklist,-1,-2,-1,0,0,0,-2
+36,haiku,checklist,1,0,1,1,0,0,1
+37,haiku,checklist,0,0,0,0,0,0,0
+38,haiku,checklist,0,-1,0,0,0,-1,-1
+39,haiku,checklist,0,0,1,1,0,0,1
+40,haiku,checklist,0,0,1,0,0,0,0
+41,haiku,checklist,0,1,0,1,0,0,1
+42,haiku,checklist,0,0,1,1,0,1,1
+43,haiku,checklist,0,0,1,1,0,0,1
+44,haiku,checklist,0,0,1,0,-1,0,1
+45,haiku,checklist,0,-2,-1,0,0,0,-2
+46,haiku,checklist,1,0,0,0,0,0,1
+47,haiku,checklist,2,0,2,1,-1,0,1
+48,haiku,checklist,1,0,0,1,1,0,1
+49,haiku,checklist,0,0,0,1,0,1,1
+50,haiku,checklist,0,-1,1,0,0,0,0
+51,haiku,checklist,1,1,1,0,0,0,1
+52,haiku,checklist,0,0,1,1,0,0,0
+53,haiku,checklist,-1,0,1,-1,-1,0,-1
+54,haiku,checklist,0,-1,1,0,0,0,0
+55,haiku,checklist,0,1,2,1,1,0,1
+56,haiku,checklist,2,2,2,1,1,0,2
+57,haiku,checklist,1,0,1,0,0,0,1
+58,haiku,checklist,2,2,1,2,0,0,2
+59,haiku,checklist,2,2,1,1,0,0,2
+60,haiku,checklist,1,1,1,1,0,0,1
+61,haiku,checklist,1,0,1,-1,-1,0,0
+62,haiku,checklist,0,0,1,1,0,0,1
+63,haiku,checklist,-1,-2,-1,0,0,-1,-2
+64,haiku,checklist,0,0,0,0,0,0,0
+65,haiku,checklist,0,0,1,0,0,0,1
+66,haiku,checklist,0,-1,-1,0,0,0,-1
+67,haiku,checklist,0,0,0,1,0,0,1
+68,haiku,checklist,2,2,1,1,0,0,2
+69,haiku,checklist,0,0,1,1,-1,0,0
+70,haiku,checklist,0,0,0,0,0,0,0
+71,haiku,checklist,0,1,0,-1,0,0,1
+72,haiku,checklist,0,0,1,1,0,0,1
+73,haiku,checklist,1,1,0,1,0,0,1
+74,haiku,checklist,-1,0,0,0,-1,0,-1
+75,haiku,checklist,0,0,1,1,1,0,1
+76,haiku,checklist,0,1,1,1,0,0,1
+77,haiku,checklist,0,1,1,1,0,1,1
+78,haiku,checklist,0,0,0,0,0,0,0
+79,haiku,checklist,0,-1,1,0,0,0,-1
+80,haiku,checklist,1,0,1,0,0,0,0
+81,haiku,checklist,0,0,-1,0,0,0,0
+82,haiku,checklist,0,0,1,0,1,0,1
+83,haiku,checklist,1,1,1,0,0,-1,1
+84,haiku,checklist,0,-1,1,0,0,-1,0
+85,haiku,checklist,-2,0,-1,-1,-1,0,-2
+86,haiku,checklist,0,0,1,0,0,0,1
+87,haiku,checklist,0,0,1,-1,-1,0,0
+88,haiku,checklist,0,0,2,1,1,1,2
+89,haiku,checklist,0,0,0,-1,0,-1,-1
+90,haiku,checklist,0,0,1,1,0,0,1
+91,haiku,checklist,2,2,1,0,0,0,2
+92,haiku,checklist,0,1,1,0,0,2,1
+93,haiku,checklist,1,1,2,1,1,1,2
+94,haiku,checklist,0,-1,1,0,0,0,0
+95,haiku,checklist,0,0,-1,0,1,0,0
+96,haiku,checklist,1,0,1,1,0,0,1
+97,haiku,checklist,1,2,1,0,0,0,2
+98,haiku,checklist,-2,-1,0,0,-1,0,-2
+99,haiku,checklist,0,0,0,1,0,0,0
+100,haiku,checklist,0,0,1,0,0,0,1
+101,haiku,checklist,0,-2,-1,1,0,0,-1
+102,haiku,checklist,0,-1,1,1,0,-1,1
+103,haiku,checklist,0,0,0,0,0,0,1
+104,haiku,checklist,1,0,1,1,0,0,1
+105,haiku,checklist,2,2,1,1,0,0,2
+106,haiku,checklist,0,-2,-1,0,0,0,-2
+107,haiku,checklist,0,0,1,-1,-1,0,0
+108,haiku,checklist,0,0,-1,-1,0,0,-1
+109,haiku,checklist,-2,-1,-2,-2,-1,-1,-2
+110,haiku,checklist,2,2,2,1,0,0,2
+111,haiku,checklist,2,1,2,0,0,0,2
+112,haiku,checklist,0,0,1,1,0,0,1
+113,haiku,checklist,0,1,1,0,-1,0,1
+114,haiku,checklist,0,0,0,0,0,0,0
+115,haiku,checklist,0,0,1,1,1,1,1
+116,haiku,checklist,0,0,1,0,0,0,1
+117,haiku,checklist,0,0,0,0,0,0,0
+118,haiku,checklist,1,2,1,1,0,0,2
+119,haiku,checklist,1,0,2,1,1,0,1
+120,haiku,checklist,1,0,1,1,0,0,1
+121,haiku,checklist,0,1,1,1,0,0,1
+122,haiku,checklist,1,2,1,1,0,0,2
+123,haiku,checklist,1,1,1,1,-1,0,1
+124,haiku,checklist,0,0,0,0,0,0,0
+125,haiku,checklist,0,0,0,1,0,0,0
+126,haiku,checklist,1,0,0,1,0,1,1
+127,haiku,checklist,0,0,1,0,0,0,1
+128,haiku,checklist,0,0,1,0,0,0,1
+129,haiku,checklist,2,2,2,0,0,0,2
+130,haiku,checklist,2,0,2,1,1,1,1
+131,haiku,checklist,-1,-2,-1,0,0,0,-2
+132,haiku,checklist,1,1,2,1,0,0,1
+133,haiku,checklist,0,-1,1,0,-1,0,0
+134,haiku,checklist,0,0,0,0,0,-1,0
+135,haiku,checklist,1,1,1,2,0,0,1
+136,haiku,checklist,-2,-2,-2,-2,-1,-1,-2
+137,haiku,checklist,0,0,1,-1,-1,0,0
+138,haiku,checklist,-1,-1,0,0,0,0,-1
+139,haiku,checklist,1,0,1,1,0,1,1
+140,haiku,checklist,0,0,0,1,0,0,1
+141,haiku,checklist,0,0,-1,-1,1,0,-1
+142,haiku,checklist,1,1,2,1,0,0,1
+143,haiku,checklist,1,2,1,1,0,0,2
+144,haiku,checklist,0,0,1,1,0,0,1
+145,haiku,checklist,1,0,1,0,1,1,1
+146,haiku,checklist,0,1,1,1,0,0,1
+147,haiku,checklist,0,0,1,0,0,0,1
+148,haiku,checklist,1,0,1,0,0,0,1
+149,haiku,checklist,0,1,1,1,0,0,1
+150,haiku,checklist,0,-2,1,1,0,-1,-2
+151,haiku,checklist,2,0,2,1,1,2,2
+152,haiku,checklist,1,2,1,1,0,1,1
+153,haiku,checklist,1,2,1,1,1,0,2
+154,haiku,checklist,1,0,1,1,0,1,1
+155,haiku,checklist,0,0,1,1,0,-1,1
+156,haiku,checklist,0,0,1,0,0,0,1
+157,haiku,checklist,1,0,-1,-1,0,0,0
+158,haiku,checklist,-1,0,0,0,0,-1,-1
+159,haiku,checklist,-1,-2,0,0,0,-2,-2
+160,haiku,checklist,-1,1,1,0,0,1,1
+161,haiku,checklist,0,0,-1,-1,0,1,0
+162,haiku,checklist,1,0,1,1,0,1,1
+163,haiku,checklist,1,0,1,1,1,0,1
+164,haiku,checklist,-1,-2,-1,0,0,-1,-2
+165,haiku,checklist,0,0,1,0,0,0,1
+166,haiku,checklist,0,0,0,0,0,1,1
+167,haiku,checklist,-1,-1,-1,0,0,0,-1
+168,haiku,checklist,0,2,0,-1,0,2,2
+169,haiku,checklist,1,1,0,1,0,-1,0
+170,haiku,checklist,1,0,1,1,0,0,1
+171,haiku,checklist,0,-1,1,1,0,0,-1
+172,haiku,checklist,0,0,0,0,-1,0,0
+173,haiku,checklist,0,0,1,1,0,1,1
+174,haiku,checklist,1,2,2,1,0,1,2
+175,haiku,checklist,0,-1,1,1,0,0,0
+176,haiku,checklist,1,2,1,1,0,0,1
+177,haiku,checklist,0,0,1,1,1,0,1
+178,haiku,checklist,0,0,0,1,0,0,0
+179,haiku,checklist,0,1,1,0,0,0,1
+180,haiku,checklist,0,0,-1,0,0,0,-1
+181,haiku,checklist,0,0,1,0,-1,0,0
+182,haiku,checklist,-2,-2,-1,-1,0,0,-2
+183,haiku,checklist,1,0,1,0,0,0,1
+184,haiku,checklist,0,0,0,0,0,0,0
+185,haiku,checklist,0,1,1,0,0,0,1
+186,haiku,checklist,0,0,0,-1,0,0,1
+187,haiku,checklist,0,0,1,0,0,0,0
+188,haiku,checklist,0,0,1,1,0,0,0
+189,haiku,checklist,-2,0,-2,-1,-1,0,-2
+190,haiku,checklist,0,0,1,-1,0,0,1
+191,haiku,checklist,-1,0,-1,-1,-1,0,-1
+192,haiku,checklist,0,1,1,1,0,0,1
+193,haiku,checklist,0,0,-1,0,0,0,0
+194,haiku,checklist,0,0,0,0,0,0,0
+195,haiku,checklist,0,-1,1,1,0,-1,-1
+196,haiku,checklist,1,0,1,0,0,0,1
+197,haiku,checklist,2,1,2,2,1,0,2
+198,haiku,checklist,2,0,1,0,0,0,2
+199,haiku,checklist,0,0,0,0,0,-1,0
+200,haiku,checklist,0,1,0,0,0,1,1
+201,haiku,checklist,0,0,0,0,0,0,0
+202,haiku,checklist,1,0,1,0,1,0,1
+203,haiku,checklist,1,-1,1,1,0,-1,0
+204,haiku,checklist,-1,1,-1,-1,0,0,1
+205,haiku,checklist,0,-1,1,1,0,0,-1
+206,haiku,checklist,0,0,1,1,-1,0,1
+207,haiku,checklist,0,0,1,1,0,0,1
+208,haiku,checklist,0,1,1,1,0,1,1
+209,haiku,checklist,0,0,1,1,0,0,1
+210,haiku,checklist,-1,0,0,0,0,0,0
+211,haiku,checklist,0,0,1,0,0,0,0
+212,haiku,checklist,1,1,1,1,0,0,1
+213,haiku,checklist,-1,0,0,0,-1,0,0
+214,haiku,checklist,0,1,0,0,0,0,1
+215,haiku,checklist,0,0,1,0,0,0,0
+216,haiku,checklist,1,0,1,1,0,0,1
+217,haiku,checklist,0,-1,1,1,0,0,1
+218,haiku,checklist,1,0,2,1,0,0,1
+219,haiku,checklist,0,1,0,0,0,2,1
+220,haiku,checklist,2,0,1,0,0,0,2
+221,haiku,checklist,0,0,1,0,0,0,1
+222,haiku,checklist,0,0,1,0,0,0,1
+223,haiku,checklist,-1,-1,-1,0,1,0,-1
+224,haiku,checklist,0,-1,1,1,0,0,0
+225,haiku,checklist,0,1,-1,0,0,0,0
+226,haiku,checklist,0,0,0,0,0,0,0
+227,haiku,checklist,1,0,1,0,0,0,1
+228,haiku,checklist,0,0,1,0,0,0,1
+229,haiku,checklist,0,-1,1,1,1,0,1
+230,haiku,checklist,-1,-1,-1,0,0,0,-1
+231,haiku,checklist,0,1,1,1,0,0,1
+232,haiku,checklist,0,0,1,1,0,0,1
+233,haiku,checklist,1,0,1,-1,0,1,1
+234,haiku,checklist,0,2,1,0,0,0,2
+235,haiku,checklist,1,2,1,0,0,1,2
+236,haiku,checklist,0,0,1,0,0,0,1
+237,haiku,checklist,0,0,0,0,0,0,0
+238,haiku,checklist,1,1,1,1,0,0,1
+239,haiku,checklist,-2,0,-2,-1,-1,0,-2
+240,haiku,checklist,0,-1,1,1,0,0,-1
+241,haiku,checklist,0,1,1,1,1,0,1
+242,haiku,checklist,1,1,2,0,0,0,1
+243,haiku,checklist,2,1,2,1,0,0,2
+244,haiku,checklist,1,0,0,0,0,0,0
+245,haiku,checklist,0,0,1,0,1,0,1
+246,haiku,checklist,-1,1,1,-1,0,1,1
+247,haiku,checklist,1,0,1,1,0,-1,0
+248,haiku,checklist,0,1,1,0,0,0,1
+249,haiku,checklist,0,1,1,0,0,0,1
+250,haiku,checklist,0,0,1,0,-1,0,0
+251,haiku,checklist,1,2,0,0,0,1,1
+252,haiku,checklist,1,0,0,0,0,0,0
+253,haiku,checklist,0,0,-1,0,0,0,0
+254,haiku,checklist,0,0,1,2,-1,0,1
+255,haiku,checklist,1,0,1,1,0,0,0
+256,haiku,checklist,1,2,1,1,0,0,2
+257,haiku,checklist,0,0,-1,-1,0,0,-1
+258,haiku,checklist,0,0,0,0,0,0,0
+259,haiku,checklist,0,-1,1,1,0,0,1
+260,haiku,checklist,1,0,1,1,0,0,1
+261,haiku,checklist,0,1,1,0,0,1,1
+262,haiku,checklist,-1,0,0,-1,-1,0,-1
+263,haiku,checklist,0,1,1,1,0,0,1
+264,haiku,checklist,-1,1,1,0,-1,0,1
+265,haiku,checklist,0,0,-1,-1,0,0,-1
+266,haiku,checklist,-1,0,-1,0,0,0,0
+267,haiku,checklist,0,0,1,0,-1,0,1
+268,haiku,checklist,0,-1,0,0,0,0,-1
+269,haiku,checklist,-1,-2,0,0,0,-1,-2
+270,haiku,checklist,0,0,0,0,-1,0,0
+271,haiku,checklist,0,0,1,1,0,0,0
+272,haiku,checklist,-2,-1,-2,-1,0,0,-2
+273,haiku,checklist,1,1,2,2,1,0,2
+274,haiku,checklist,1,1,1,1,0,0,1
+275,haiku,checklist,2,2,1,0,0,1,2
+276,haiku,checklist,0,0,1,1,-1,0,1
+277,haiku,checklist,2,2,2,1,0,1,2
+278,haiku,checklist,-1,0,-1,-1,0,-1,-1
+279,haiku,checklist,0,0,1,0,1,0,1
+280,haiku,checklist,2,2,2,1,0,0,2
+281,haiku,checklist,0,0,1,0,0,0,0
+282,haiku,checklist,0,-1,1,-1,-1,0,-1
+283,haiku,checklist,-1,0,0,-1,0,0,-1
+284,haiku,checklist,0,0,1,1,0,-1,1
+285,haiku,checklist,0,1,1,2,-1,0,1
+286,haiku,checklist,1,0,1,0,0,0,1
+287,haiku,checklist,1,1,1,0,0,0,1
+288,haiku,checklist,0,-1,-1,0,0,-2,-2
+289,haiku,checklist,0,0,0,-1,0,1,0
+290,haiku,checklist,0,0,0,0,0,1,0
+291,haiku,checklist,0,0,1,1,0,0,1
+292,haiku,checklist,0,0,0,0,0,1,0
+293,haiku,checklist,0,0,1,1,0,0,1
+294,haiku,checklist,1,0,2,2,0,0,2
+295,haiku,checklist,2,1,1,2,1,0,2
+296,haiku,checklist,0,0,1,0,0,0,1
+297,haiku,checklist,-1,0,0,-1,0,0,0
+298,haiku,checklist,0,0,1,0,-1,0,0
+299,haiku,checklist,0,-1,-1,-1,0,0,-1
+300,haiku,checklist,1,2,1,0,0,0,2
+301,haiku,checklist,0,0,1,1,-1,0,1
+302,haiku,checklist,0,-1,1,0,0,0,0
+303,haiku,checklist,0,0,-1,0,0,0,0
+304,haiku,checklist,0,0,0,0,0,1,0
+305,haiku,checklist,1,0,2,1,1,1,2
+306,haiku,checklist,0,0,1,-1,-1,0,0
+307,haiku,checklist,0,1,1,0,-1,0,1
+308,haiku,checklist,-1,-2,-1,-1,0,-2,-2
+309,haiku,checklist,0,0,-1,0,0,0,0
+310,haiku,checklist,0,0,1,1,0,1,1
+311,haiku,checklist,1,2,1,1,0,0,1
+312,haiku,checklist,0,-1,1,1,-1,0,0
+313,haiku,checklist,0,0,-1,-1,0,0,-1
+314,haiku,checklist,0,1,1,1,0,0,1
+315,haiku,checklist,0,-1,1,1,0,0,0
+316,haiku,checklist,-1,-1,0,-1,0,0,-1
+317,haiku,checklist,2,0,1,1,0,0,2
+318,haiku,checklist,0,0,0,0,0,1,0
+319,haiku,checklist,0,0,-1,0,1,0,0
+320,haiku,checklist,1,1,1,0,0,1,1
+321,haiku,checklist,0,0,1,1,0,1,1
+322,haiku,checklist,1,0,1,1,0,0,1
+323,haiku,checklist,0,0,-1,-1,0,0,-1
+324,haiku,checklist,0,0,1,1,0,0,1
+325,haiku,checklist,-1,0,1,-1,-1,0,-1
+327,haiku,checklist,1,1,1,1,0,0,1
+328,haiku,checklist,-1,-2,0,-1,-1,-2,-1
+329,haiku,checklist,0,0,1,1,0,0,1
+330,haiku,checklist,2,1,1,0,0,0,2
+331,haiku,checklist,-1,0,-2,0,0,1,-1
+332,haiku,checklist,-1,-1,0,-1,0,0,-1
+333,haiku,checklist,0,0,0,0,0,0,0
+334,haiku,checklist,0,1,-1,0,0,0,0
+335,haiku,checklist,-1,-2,-1,0,0,0,-1
+336,haiku,checklist,1,2,1,0,0,1,2
+337,haiku,checklist,0,1,1,0,0,0,1
+338,haiku,checklist,2,1,2,1,0,1,2
+339,haiku,checklist,1,-1,-1,0,1,0,0
+340,haiku,checklist,0,0,-1,-1,-1,0,-1
+341,haiku,checklist,-1,-2,-1,-2,-1,0,-2
+342,haiku,checklist,0,1,1,1,0,0,1
+343,haiku,checklist,-1,0,1,1,0,1,1
+344,haiku,checklist,1,2,1,0,0,0,2
+345,haiku,checklist,0,0,1,-1,-1,0,0
+346,haiku,checklist,0,0,1,1,0,1,1
+347,haiku,checklist,0,-1,1,1,-1,-1,0
+348,haiku,checklist,0,-2,-1,0,-1,0,-1
+349,haiku,checklist,0,0,1,0,0,1,1
+350,haiku,checklist,0,0,0,0,1,0,1
+351,haiku,checklist,0,1,2,1,0,0,2
+352,haiku,checklist,-1,-1,0,0,0,-1,-1
+353,haiku,checklist,0,0,1,0,-1,0,0
+354,haiku,checklist,0,0,0,0,0,-1,-1
+355,haiku,checklist,0,-1,0,0,-1,0,-1
+356,haiku,checklist,0,1,1,1,0,0,1
+357,haiku,checklist,1,0,1,0,0,0,1
+358,haiku,checklist,0,0,1,-1,0,0,0
+359,haiku,checklist,2,2,1,1,0,0,2
+360,haiku,checklist,1,0,-1,0,1,0,0
+361,haiku,checklist,0,0,0,0,0,0,0
+362,haiku,checklist,1,1,2,1,1,0,2
+363,haiku,checklist,0,-1,1,1,0,0,-1
+364,haiku,checklist,0,0,1,0,1,0,1
+365,haiku,checklist,0,1,1,1,0,1,1
+366,haiku,checklist,0,0,0,0,0,0,0
+367,haiku,checklist,0,0,1,1,0,0,1
+368,haiku,checklist,0,0,-1,1,1,0,1
+369,haiku,checklist,0,1,1,1,0,0,1
+370,haiku,checklist,0,-1,1,0,1,-1,-1
+371,haiku,checklist,1,1,1,1,1,1,1
+372,haiku,checklist,-1,-1,0,0,0,0,-1
+373,haiku,checklist,2,2,1,1,0,0,2
+374,haiku,checklist,0,0,1,0,1,-1,0
+375,haiku,checklist,0,1,1,1,0,0,1
+376,haiku,checklist,0,-1,1,0,0,0,0
+377,haiku,checklist,0,-1,1,1,0,1,0
+378,haiku,checklist,2,2,2,1,0,0,2
+379,haiku,checklist,1,-1,-1,0,1,-1,-1
+380,haiku,checklist,1,0,2,0,1,0,1
+381,haiku,checklist,1,0,2,2,1,0,2
+382,haiku,checklist,1,0,1,1,0,0,1
+383,haiku,checklist,0,0,1,-1,-1,0,-1
+384,haiku,checklist,0,-1,-1,-1,0,0,-1
+385,haiku,checklist,0,0,1,1,-1,0,0
+386,haiku,checklist,0,-1,0,1,0,0,-1
+387,haiku,checklist,0,0,1,0,0,0,1
+388,haiku,checklist,1,0,0,1,0,-1,0
+389,haiku,checklist,0,0,0,0,0,0,0
+390,haiku,checklist,1,1,1,1,0,0,1
+391,haiku,checklist,2,2,2,1,1,0,2
+392,haiku,checklist,0,0,1,1,0,1,1
+393,haiku,checklist,0,0,0,-1,0,0,0
+394,haiku,checklist,0,0,1,1,0,0,1
+395,haiku,checklist,1,0,1,0,1,0,1
+396,haiku,checklist,1,1,1,2,0,0,1
+397,haiku,checklist,0,0,0,0,0,0,0
+398,haiku,checklist,0,-1,1,1,-1,0,0
+399,haiku,checklist,1,-1,-1,0,1,0,0
+400,haiku,checklist,2,2,2,1,0,0,2
+401,haiku,checklist,0,1,1,1,0,0,1
+402,haiku,checklist,0,0,1,0,0,0,1
+403,haiku,checklist,0,0,1,1,0,0,1
+404,haiku,checklist,1,0,1,0,0,0,1
+405,haiku,checklist,1,0,2,1,0,0,1
+406,haiku,checklist,0,0,1,0,1,0,1
+407,haiku,checklist,0,0,1,0,-1,0,0
+408,haiku,checklist,0,-1,0,0,0,0,0
+409,haiku,checklist,0,1,1,0,0,0,1
+410,haiku,checklist,-1,-2,-2,-1,0,-1,-2
+411,haiku,checklist,0,0,1,1,0,0,1
+412,haiku,checklist,2,0,1,1,0,0,2
+413,haiku,checklist,2,2,2,1,1,1,2
+414,haiku,checklist,0,-1,1,-1,-1,0,-1
+415,haiku,checklist,0,0,-1,-1,0,0,-1
+416,haiku,checklist,2,0,1,2,0,0,2
+417,haiku,checklist,2,1,2,1,1,1,2
+418,haiku,checklist,0,1,0,-1,0,0,0
+419,haiku,checklist,1,2,1,1,0,0,1
+420,haiku,checklist,0,0,1,0,0,1,1
+421,haiku,checklist,0,-1,1,1,-1,1,0
+422,haiku,checklist,2,2,2,2,1,1,2
+423,haiku,checklist,0,0,-1,-1,0,0,-1
+424,haiku,checklist,1,0,1,0,1,0,1
+425,haiku,checklist,-1,0,0,1,-1,0,0
+426,haiku,checklist,1,1,1,1,0,0,1
+427,haiku,checklist,1,-2,1,1,0,1,-1
+428,haiku,checklist,0,0,1,1,0,0,1
+429,haiku,checklist,-1,0,1,-1,1,0,0
+430,haiku,checklist,0,0,1,1,-1,0,1
+431,haiku,checklist,0,0,0,0,0,0,0
+432,haiku,checklist,-1,0,2,2,-1,0,1
+433,haiku,checklist,-1,0,0,1,0,0,0
+434,haiku,checklist,0,0,0,0,0,-1,0
+435,haiku,checklist,0,0,1,1,1,0,1
+436,haiku,checklist,0,0,1,0,0,0,0
+437,haiku,checklist,-1,0,0,-1,0,0,-1
+438,haiku,checklist,1,0,1,1,0,0,1
+439,haiku,checklist,0,1,1,0,0,0,1
+440,haiku,checklist,0,0,1,1,0,0,1
+441,haiku,checklist,1,0,0,1,-1,0,1
+442,haiku,checklist,0,0,1,0,0,0,1
+443,haiku,checklist,0,0,1,1,0,0,1
+444,haiku,checklist,0,0,1,0,-1,0,0
+445,haiku,checklist,0,0,0,0,0,-1,0
+446,haiku,checklist,0,-1,0,0,0,-2,-1
+447,haiku,checklist,0,1,1,1,-1,0,1
+448,haiku,checklist,0,0,1,0,0,0,1
+449,haiku,checklist,0,0,-1,-1,0,0,-1
+450,haiku,checklist,0,0,1,1,0,0,1
+451,haiku,checklist,0,0,1,0,0,0,1
+452,haiku,checklist,0,0,1,1,1,0,1
+453,haiku,checklist,0,-1,0,-1,0,-1,-1
+454,haiku,checklist,2,2,1,1,0,1,2
+455,haiku,checklist,0,0,1,-1,-1,0,-1
+456,haiku,checklist,0,-1,-1,-1,0,0,-1
+457,haiku,checklist,0,0,1,0,0,0,1
+458,haiku,checklist,-1,-1,-2,-1,0,0,-2
+459,haiku,checklist,1,1,2,1,1,0,1
+460,haiku,checklist,0,0,1,1,1,0,1
+461,haiku,checklist,2,0,1,1,1,0,2
+462,haiku,checklist,1,0,1,1,-1,0,1
+463,haiku,checklist,0,0,1,0,0,1,1
+464,haiku,checklist,-1,0,1,-1,-1,0,-1
+465,haiku,checklist,0,1,1,1,0,0,1
+466,haiku,checklist,0,0,2,1,0,0,1
+467,haiku,checklist,-2,0,-2,-1,0,-2,-2
+468,haiku,checklist,1,1,2,0,0,0,1
+469,haiku,checklist,1,-1,1,1,0,-1,0
+470,haiku,checklist,0,0,1,1,0,0,1
+471,haiku,checklist,2,2,1,1,0,0,2
+472,haiku,checklist,1,0,1,1,0,0,1
+473,haiku,checklist,1,0,1,0,0,0,1
+474,haiku,checklist,0,0,1,1,0,0,1
+475,haiku,checklist,0,-1,1,0,0,0,0
+476,haiku,checklist,0,0,1,0,0,0,0
+477,haiku,checklist,0,0,1,1,0,0,1
+478,haiku,checklist,-2,-2,-1,1,0,0,-2
+479,haiku,checklist,0,0,1,1,0,0,1
+480,haiku,checklist,0,0,1,0,0,0,1
+481,haiku,checklist,0,0,1,-1,0,0,1
+482,haiku,checklist,1,-1,1,1,0,0,0
+483,haiku,checklist,0,0,1,0,-1,1,1
+484,haiku,checklist,0,-1,0,0,0,0,-1
+485,haiku,checklist,0,0,1,1,0,0,1
+486,haiku,checklist,0,0,1,0,-1,0,0
+487,haiku,checklist,1,2,1,1,0,1,1
+488,haiku,checklist,-2,-1,0,-1,0,0,-1
+489,haiku,checklist,0,0,1,1,0,0,1
+490,haiku,checklist,2,2,2,1,0,0,2
+491,haiku,checklist,0,0,0,0,0,0,0
+492,haiku,checklist,0,1,1,1,0,1,1
+493,haiku,checklist,0,0,1,1,0,0,1
+494,haiku,checklist,1,1,1,0,0,0,1
+495,haiku,checklist,0,1,0,-1,0,0,1
+496,haiku,checklist,0,0,0,-1,-1,0,0
+497,haiku,checklist,0,0,1,1,0,0,1
+498,haiku,checklist,1,2,1,2,1,0,2
+499,haiku,checklist,1,0,2,2,1,0,2
+500,haiku,checklist,0,0,1,0,0,0,0
+501,haiku,checklist,0,0,1,0,0,0,1
+502,haiku,checklist,0,0,1,1,0,1,1
+503,haiku,checklist,0,0,1,1,0,0,1
+504,haiku,checklist,-1,-1,-1,-1,0,0,-1
+505,haiku,checklist,0,-2,1,0,0,-1,-1
+506,haiku,checklist,2,0,1,1,0,0,2
+507,haiku,checklist,1,1,1,0,0,0,1
+508,haiku,checklist,0,0,1,-1,-1,0,1
+509,haiku,checklist,0,0,1,1,0,0,1
+510,haiku,checklist,0,0,1,-1,0,0,1
+511,haiku,checklist,0,0,1,1,0,0,1
+512,haiku,checklist,0,1,1,0,0,0,1
+513,haiku,checklist,1,0,2,1,0,0,2
+514,haiku,checklist,0,0,0,0,0,1,0
+515,haiku,checklist,0,0,1,0,0,1,1
+516,haiku,checklist,0,0,1,1,0,0,1
+517,haiku,checklist,0,0,1,1,0,0,1
+518,haiku,checklist,0,1,-1,1,0,0,1
+519,haiku,checklist,0,0,1,1,0,0,1
+520,haiku,checklist,0,0,1,1,0,0,1
+521,haiku,checklist,0,0,1,0,0,0,0
+522,haiku,checklist,-1,0,0,0,-1,0,-1
+523,haiku,checklist,0,0,0,0,0,0,0
+524,haiku,checklist,0,-1,1,0,0,-1,-1
+525,haiku,checklist,0,-1,-1,-1,0,1,1
+526,haiku,checklist,1,0,1,1,1,1,1
+527,haiku,checklist,1,1,2,1,0,1,1
+528,haiku,checklist,-1,-1,-1,0,0,0,-1
+529,haiku,checklist,1,0,1,0,-1,0,1
+530,haiku,checklist,0,0,1,1,0,0,1
+531,haiku,checklist,1,0,1,1,-1,0,1
+532,haiku,checklist,-1,0,-1,-1,-1,0,-1
+533,haiku,checklist,1,0,1,1,1,0,1
+534,haiku,checklist,0,0,1,1,-1,0,1
+535,haiku,checklist,0,0,0,1,0,0,1
+536,haiku,checklist,1,0,1,1,0,0,1
+537,haiku,checklist,0,0,0,0,0,0,0
+538,haiku,checklist,0,1,2,1,0,0,1
+539,haiku,checklist,-1,-1,1,-1,-1,0,-1
+540,haiku,checklist,1,1,2,1,0,1,1
+541,haiku,checklist,1,0,1,1,0,0,1
+542,haiku,checklist,0,0,1,1,-1,0,1
+543,haiku,checklist,1,2,1,0,0,2,2
+544,haiku,checklist,1,-1,1,1,-1,0,-1
+545,haiku,checklist,0,0,1,1,0,0,1
+546,haiku,checklist,-2,0,-1,0,0,0,-1
+547,haiku,checklist,-2,-2,-2,-1,-1,0,-2
+548,haiku,checklist,0,0,1,1,0,0,1
+549,haiku,checklist,0,1,1,1,0,0,1
+550,haiku,checklist,-1,-1,-1,-2,0,-1,-1
+551,haiku,checklist,1,0,1,0,0,0,1
+552,haiku,checklist,-1,-2,-1,-1,0,0,-2
+553,haiku,checklist,-1,-1,-1,0,-1,0,-1
+554,haiku,checklist,0,-1,0,-1,0,-1,-1
+555,haiku,checklist,0,0,0,-1,-1,0,-1
+556,haiku,checklist,1,0,0,-1,0,0,1
+557,haiku,checklist,-1,-1,-2,-1,0,-1,-2
+558,haiku,checklist,0,-1,-1,1,0,0,-1
+559,haiku,checklist,-1,-1,0,1,0,0,-1
+560,haiku,checklist,0,0,0,0,0,0,0
+561,haiku,checklist,-1,0,-1,0,0,0,-1
+562,haiku,checklist,0,0,1,1,0,0,1
+563,haiku,checklist,2,2,2,0,0,1,2
+564,haiku,checklist,0,-1,1,0,0,0,0
+565,haiku,checklist,0,-1,1,1,0,0,0
+566,haiku,checklist,0,-1,-1,0,0,0,-1
+567,haiku,checklist,0,0,0,0,0,0,1
+568,haiku,checklist,0,0,0,-1,-1,0,-1
+569,haiku,checklist,-1,0,0,0,1,0,0
+570,haiku,checklist,0,0,0,0,1,0,0
+571,haiku,checklist,-1,0,1,1,0,0,0
+572,haiku,checklist,0,1,1,1,0,1,1
+573,haiku,checklist,0,1,1,1,0,1,1
+574,haiku,checklist,0,0,0,1,0,0,0
+575,haiku,checklist,0,0,1,1,0,0,1
+576,haiku,checklist,-1,0,0,0,-1,0,-1
+577,haiku,checklist,0,-1,0,0,0,0,-1
+578,haiku,checklist,0,-1,-1,0,0,0,-1
+579,haiku,checklist,0,0,0,0,0,0,0
+580,haiku,checklist,0,0,1,1,-1,0,1
+581,haiku,checklist,0,0,1,1,0,1,1
+582,haiku,checklist,1,1,1,2,0,0,1
+583,haiku,checklist,-1,-2,0,-1,-1,0,-2
+584,haiku,checklist,0,0,1,1,-1,0,1
+585,haiku,checklist,0,0,-1,0,0,0,-1
+586,haiku,checklist,0,0,1,1,0,0,1
+587,haiku,checklist,1,0,1,1,0,0,1
+588,haiku,checklist,-1,-1,0,-1,0,0,-1
+589,haiku,checklist,1,0,1,1,0,0,1
+590,haiku,checklist,1,0,0,1,0,0,1
+591,haiku,checklist,0,0,0,1,0,0,0
+592,haiku,checklist,0,0,0,1,1,-1,0
+593,haiku,checklist,0,0,0,1,1,0,1
+594,haiku,checklist,-2,-1,-2,-1,0,-2,-2
+595,haiku,checklist,1,2,1,1,1,0,2
+596,haiku,checklist,0,1,1,1,0,1,1
+597,haiku,checklist,-1,-1,1,-1,-1,1,-1
+598,haiku,checklist,2,2,1,1,0,0,2
+599,haiku,checklist,1,0,0,1,0,0,1
+0,haiku,one question,,,,,,,1
+1,haiku,one question,,,,,,,1
+2,haiku,one question,,,,,,,2
+3,haiku,one question,,,,,,,-1
+4,haiku,one question,,,,,,,1
+5,haiku,one question,,,,,,,0
+6,haiku,one question,,,,,,,1
+7,haiku,one question,,,,,,,-1
+8,haiku,one question,,,,,,,0
+9,haiku,one question,,,,,,,1
+10,haiku,one question,,,,,,,-1
+11,haiku,one question,,,,,,,-1
+12,haiku,one question,,,,,,,0
+13,haiku,one question,,,,,,,1
+14,haiku,one question,,,,,,,0
+15,haiku,one question,,,,,,,1
+16,haiku,one question,,,,,,,1
+17,haiku,one question,,,,,,,1
+18,haiku,one question,,,,,,,-1
+19,haiku,one question,,,,,,,1
+20,haiku,one question,,,,,,,-1
+21,haiku,one question,,,,,,,-1
+22,haiku,one question,,,,,,,-1
+23,haiku,one question,,,,,,,1
+24,haiku,one question,,,,,,,-1
+25,haiku,one question,,,,,,,0
+26,haiku,one question,,,,,,,1
+27,haiku,one question,,,,,,,0
+28,haiku,one question,,,,,,,1
+29,haiku,one question,,,,,,,1
+30,haiku,one question,,,,,,,1
+31,haiku,one question,,,,,,,1
+32,haiku,one question,,,,,,,-2
+33,haiku,one question,,,,,,,1
+34,haiku,one question,,,,,,,1
+35,haiku,one question,,,,,,,-2
+36,haiku,one question,,,,,,,1
+37,haiku,one question,,,,,,,-1
+38,haiku,one question,,,,,,,-1
+39,haiku,one question,,,,,,,1
+40,haiku,one question,,,,,,,0
+41,haiku,one question,,,,,,,1
+42,haiku,one question,,,,,,,1
+43,haiku,one question,,,,,,,1
+44,haiku,one question,,,,,,,1
+45,haiku,one question,,,,,,,-1
+46,haiku,one question,,,,,,,1
+47,haiku,one question,,,,,,,1
+48,haiku,one question,,,,,,,1
+49,haiku,one question,,,,,,,0
+50,haiku,one question,,,,,,,1
+51,haiku,one question,,,,,,,1
+52,haiku,one question,,,,,,,0
+53,haiku,one question,,,,,,,0
+54,haiku,one question,,,,,,,1
+55,haiku,one question,,,,,,,2
+56,haiku,one question,,,,,,,2
+57,haiku,one question,,,,,,,-1
+58,haiku,one question,,,,,,,2
+59,haiku,one question,,,,,,,2
+60,haiku,one question,,,,,,,1
+61,haiku,one question,,,,,,,1
+62,haiku,one question,,,,,,,1
+63,haiku,one question,,,,,,,-2
+64,haiku,one question,,,,,,,0
+65,haiku,one question,,,,,,,1
+66,haiku,one question,,,,,,,-1
+67,haiku,one question,,,,,,,1
+68,haiku,one question,,,,,,,2
+69,haiku,one question,,,,,,,0
+70,haiku,one question,,,,,,,0
+71,haiku,one question,,,,,,,1
+72,haiku,one question,,,,,,,1
+73,haiku,one question,,,,,,,1
+74,haiku,one question,,,,,,,1
+75,haiku,one question,,,,,,,1
+76,haiku,one question,,,,,,,1
+77,haiku,one question,,,,,,,1
+78,haiku,one question,,,,,,,1
+79,haiku,one question,,,,,,,0
+80,haiku,one question,,,,,,,0
+81,haiku,one question,,,,,,,-1
+82,haiku,one question,,,,,,,1
+83,haiku,one question,,,,,,,1
+84,haiku,one question,,,,,,,0
+85,haiku,one question,,,,,,,1
+86,haiku,one question,,,,,,,1
+87,haiku,one question,,,,,,,0
+88,haiku,one question,,,,,,,2
+89,haiku,one question,,,,,,,-1
+90,haiku,one question,,,,,,,1
+91,haiku,one question,,,,,,,-2
+92,haiku,one question,,,,,,,1
+93,haiku,one question,,,,,,,2
+94,haiku,one question,,,,,,,-1
+95,haiku,one question,,,,,,,-1
+96,haiku,one question,,,,,,,1
+97,haiku,one question,,,,,,,2
+98,haiku,one question,,,,,,,-2
+99,haiku,one question,,,,,,,-1
+100,haiku,one question,,,,,,,1
+101,haiku,one question,,,,,,,-2
+102,haiku,one question,,,,,,,1
+103,haiku,one question,,,,,,,0
+104,haiku,one question,,,,,,,1
+105,haiku,one question,,,,,,,2
+106,haiku,one question,,,,,,,-1
+107,haiku,one question,,,,,,,1
+108,haiku,one question,,,,,,,0
+109,haiku,one question,,,,,,,-2
+110,haiku,one question,,,,,,,2
+111,haiku,one question,,,,,,,2
+112,haiku,one question,,,,,,,0
+113,haiku,one question,,,,,,,1
+114,haiku,one question,,,,,,,-1
+115,haiku,one question,,,,,,,1
+116,haiku,one question,,,,,,,1
+117,haiku,one question,,,,,,,0
+118,haiku,one question,,,,,,,1
+119,haiku,one question,,,,,,,2
+120,haiku,one question,,,,,,,-1
+121,haiku,one question,,,,,,,1
+122,haiku,one question,,,,,,,2
+123,haiku,one question,,,,,,,1
+124,haiku,one question,,,,,,,0
+125,haiku,one question,,,,,,,0
+126,haiku,one question,,,,,,,0
+127,haiku,one question,,,,,,,0
+128,haiku,one question,,,,,,,1
+129,haiku,one question,,,,,,,2
+130,haiku,one question,,,,,,,2
+131,haiku,one question,,,,,,,-2
+132,haiku,one question,,,,,,,1
+133,haiku,one question,,,,,,,1
+134,haiku,one question,,,,,,,0
+135,haiku,one question,,,,,,,1
+136,haiku,one question,,,,,,,-2
+137,haiku,one question,,,,,,,1
+138,haiku,one question,,,,,,,-1
+139,haiku,one question,,,,,,,1
+140,haiku,one question,,,,,,,1
+141,haiku,one question,,,,,,,-1
+142,haiku,one question,,,,,,,2
+143,haiku,one question,,,,,,,2
+144,haiku,one question,,,,,,,1
+145,haiku,one question,,,,,,,1
+146,haiku,one question,,,,,,,1
+147,haiku,one question,,,,,,,1
+148,haiku,one question,,,,,,,1
+149,haiku,one question,,,,,,,1
+150,haiku,one question,,,,,,,-1
+151,haiku,one question,,,,,,,2
+152,haiku,one question,,,,,,,2
+153,haiku,one question,,,,,,,2
+154,haiku,one question,,,,,,,1
+155,haiku,one question,,,,,,,0
+156,haiku,one question,,,,,,,2
+157,haiku,one question,,,,,,,1
+158,haiku,one question,,,,,,,-1
+159,haiku,one question,,,,,,,-2
+160,haiku,one question,,,,,,,2
+161,haiku,one question,,,,,,,-1
+162,haiku,one question,,,,,,,1
+163,haiku,one question,,,,,,,2
+164,haiku,one question,,,,,,,-2
+165,haiku,one question,,,,,,,1
+166,haiku,one question,,,,,,,1
+167,haiku,one question,,,,,,,1
+168,haiku,one question,,,,,,,1
+169,haiku,one question,,,,,,,-1
+170,haiku,one question,,,,,,,1
+171,haiku,one question,,,,,,,1
+172,haiku,one question,,,,,,,-1
+173,haiku,one question,,,,,,,1
+174,haiku,one question,,,,,,,2
+175,haiku,one question,,,,,,,1
+176,haiku,one question,,,,,,,1
+177,haiku,one question,,,,,,,1
+178,haiku,one question,,,,,,,0
+179,haiku,one question,,,,,,,1
+180,haiku,one question,,,,,,,-1
+181,haiku,one question,,,,,,,0
+182,haiku,one question,,,,,,,-2
+183,haiku,one question,,,,,,,2
+184,haiku,one question,,,,,,,0
+185,haiku,one question,,,,,,,1
+186,haiku,one question,,,,,,,-1
+187,haiku,one question,,,,,,,0
+188,haiku,one question,,,,,,,0
+189,haiku,one question,,,,,,,-2
+190,haiku,one question,,,,,,,1
+191,haiku,one question,,,,,,,-1
+192,haiku,one question,,,,,,,1
+193,haiku,one question,,,,,,,-1
+194,haiku,one question,,,,,,,0
+195,haiku,one question,,,,,,,-1
+196,haiku,one question,,,,,,,1
+197,haiku,one question,,,,,,,2
+198,haiku,one question,,,,,,,2
+199,haiku,one question,,,,,,,-1
+200,haiku,one question,,,,,,,1
+201,haiku,one question,,,,,,,0
+202,haiku,one question,,,,,,,1
+203,haiku,one question,,,,,,,-1
+204,haiku,one question,,,,,,,0
+205,haiku,one question,,,,,,,-2
+206,haiku,one question,,,,,,,2
+207,haiku,one question,,,,,,,1
+208,haiku,one question,,,,,,,1
+209,haiku,one question,,,,,,,1
+210,haiku,one question,,,,,,,-1
+211,haiku,one question,,,,,,,0
+212,haiku,one question,,,,,,,1
+213,haiku,one question,,,,,,,0
+214,haiku,one question,,,,,,,1
+215,haiku,one question,,,,,,,0
+216,haiku,one question,,,,,,,0
+217,haiku,one question,,,,,,,1
+218,haiku,one question,,,,,,,1
+219,haiku,one question,,,,,,,1
+220,haiku,one question,,,,,,,2
+221,haiku,one question,,,,,,,1
+222,haiku,one question,,,,,,,1
+223,haiku,one question,,,,,,,-2
+224,haiku,one question,,,,,,,-1
+225,haiku,one question,,,,,,,1
+226,haiku,one question,,,,,,,0
+227,haiku,one question,,,,,,,1
+228,haiku,one question,,,,,,,1
+229,haiku,one question,,,,,,,1
+230,haiku,one question,,,,,,,-1
+231,haiku,one question,,,,,,,1
+232,haiku,one question,,,,,,,1
+233,haiku,one question,,,,,,,1
+234,haiku,one question,,,,,,,1
+235,haiku,one question,,,,,,,2
+236,haiku,one question,,,,,,,0
+237,haiku,one question,,,,,,,0
+238,haiku,one question,,,,,,,1
+239,haiku,one question,,,,,,,-2
+240,haiku,one question,,,,,,,-1
+241,haiku,one question,,,,,,,1
+242,haiku,one question,,,,,,,2
+243,haiku,one question,,,,,,,2
+244,haiku,one question,,,,,,,-1
+245,haiku,one question,,,,,,,2
+246,haiku,one question,,,,,,,-1
+247,haiku,one question,,,,,,,-1
+248,haiku,one question,,,,,,,2
+249,haiku,one question,,,,,,,1
+250,haiku,one question,,,,,,,-1
+251,haiku,one question,,,,,,,1
+252,haiku,one question,,,,,,,1
+253,haiku,one question,,,,,,,0
+254,haiku,one question,,,,,,,1
+255,haiku,one question,,,,,,,1
+256,haiku,one question,,,,,,,2
+257,haiku,one question,,,,,,,-1
+258,haiku,one question,,,,,,,0
+259,haiku,one question,,,,,,,2
+260,haiku,one question,,,,,,,1
+261,haiku,one question,,,,,,,1
+262,haiku,one question,,,,,,,-2
+263,haiku,one question,,,,,,,1
+264,haiku,one question,,,,,,,0
+265,haiku,one question,,,,,,,-1
+266,haiku,one question,,,,,,,0
+267,haiku,one question,,,,,,,1
+268,haiku,one question,,,,,,,-1
+269,haiku,one question,,,,,,,-2
+270,haiku,one question,,,,,,,0
+271,haiku,one question,,,,,,,1
+272,haiku,one question,,,,,,,-2
+273,haiku,one question,,,,,,,2
+274,haiku,one question,,,,,,,1
+275,haiku,one question,,,,,,,2
+276,haiku,one question,,,,,,,1
+277,haiku,one question,,,,,,,1
+278,haiku,one question,,,,,,,-1
+279,haiku,one question,,,,,,,-1
+280,haiku,one question,,,,,,,2
+281,haiku,one question,,,,,,,0
+282,haiku,one question,,,,,,,1
+283,haiku,one question,,,,,,,1
+284,haiku,one question,,,,,,,1
+285,haiku,one question,,,,,,,2
+286,haiku,one question,,,,,,,1
+287,haiku,one question,,,,,,,1
+288,haiku,one question,,,,,,,-1
+289,haiku,one question,,,,,,,0
+290,haiku,one question,,,,,,,0
+291,haiku,one question,,,,,,,1
+292,haiku,one question,,,,,,,0
+293,haiku,one question,,,,,,,1
+294,haiku,one question,,,,,,,2
+295,haiku,one question,,,,,,,2
+296,haiku,one question,,,,,,,1
+297,haiku,one question,,,,,,,-1
+298,haiku,one question,,,,,,,1
+299,haiku,one question,,,,,,,-1
+300,haiku,one question,,,,,,,2
+301,haiku,one question,,,,,,,2
+302,haiku,one question,,,,,,,0
+303,haiku,one question,,,,,,,0
+304,haiku,one question,,,,,,,0
+305,haiku,one question,,,,,,,2
+306,haiku,one question,,,,,,,0
+307,haiku,one question,,,,,,,1
+308,haiku,one question,,,,,,,-1
+309,haiku,one question,,,,,,,1
+310,haiku,one question,,,,,,,1
+311,haiku,one question,,,,,,,2
+312,haiku,one question,,,,,,,0
+313,haiku,one question,,,,,,,-1
+314,haiku,one question,,,,,,,1
+315,haiku,one question,,,,,,,1
+316,haiku,one question,,,,,,,-1
+317,haiku,one question,,,,,,,2
+318,haiku,one question,,,,,,,0
+319,haiku,one question,,,,,,,-1
+320,haiku,one question,,,,,,,1
+321,haiku,one question,,,,,,,1
+322,haiku,one question,,,,,,,1
+323,haiku,one question,,,,,,,-1
+324,haiku,one question,,,,,,,1
+325,haiku,one question,,,,,,,-1
+327,haiku,one question,,,,,,,2
+328,haiku,one question,,,,,,,-2
+329,haiku,one question,,,,,,,1
+330,haiku,one question,,,,,,,2
+331,haiku,one question,,,,,,,-1
+332,haiku,one question,,,,,,,-1
+333,haiku,one question,,,,,,,0
+334,haiku,one question,,,,,,,0
+335,haiku,one question,,,,,,,-1
+336,haiku,one question,,,,,,,1
+337,haiku,one question,,,,,,,0
+338,haiku,one question,,,,,,,2
+339,haiku,one question,,,,,,,1
+340,haiku,one question,,,,,,,-1
+341,haiku,one question,,,,,,,-2
+342,haiku,one question,,,,,,,1
+343,haiku,one question,,,,,,,1
+344,haiku,one question,,,,,,,1
+345,haiku,one question,,,,,,,1
+346,haiku,one question,,,,,,,1
+347,haiku,one question,,,,,,,0
+348,haiku,one question,,,,,,,-2
+349,haiku,one question,,,,,,,1
+350,haiku,one question,,,,,,,1
+351,haiku,one question,,,,,,,1
+352,haiku,one question,,,,,,,-1
+353,haiku,one question,,,,,,,1
+354,haiku,one question,,,,,,,0
+355,haiku,one question,,,,,,,-1
+356,haiku,one question,,,,,,,2
+357,haiku,one question,,,,,,,1
+358,haiku,one question,,,,,,,1
+359,haiku,one question,,,,,,,2
+360,haiku,one question,,,,,,,1
+361,haiku,one question,,,,,,,0
+362,haiku,one question,,,,,,,2
+363,haiku,one question,,,,,,,-2
+364,haiku,one question,,,,,,,0
+365,haiku,one question,,,,,,,1
+366,haiku,one question,,,,,,,0
+367,haiku,one question,,,,,,,1
+368,haiku,one question,,,,,,,1
+369,haiku,one question,,,,,,,1
+370,haiku,one question,,,,,,,-1
+371,haiku,one question,,,,,,,1
+372,haiku,one question,,,,,,,0
+373,haiku,one question,,,,,,,2
+374,haiku,one question,,,,,,,1
+375,haiku,one question,,,,,,,1
+376,haiku,one question,,,,,,,-1
+377,haiku,one question,,,,,,,1
+378,haiku,one question,,,,,,,2
+379,haiku,one question,,,,,,,0
+380,haiku,one question,,,,,,,1
+381,haiku,one question,,,,,,,2
+382,haiku,one question,,,,,,,1
+383,haiku,one question,,,,,,,0
+384,haiku,one question,,,,,,,2
+385,haiku,one question,,,,,,,1
+386,haiku,one question,,,,,,,-1
+387,haiku,one question,,,,,,,1
+388,haiku,one question,,,,,,,-1
+389,haiku,one question,,,,,,,0
+390,haiku,one question,,,,,,,1
+391,haiku,one question,,,,,,,2
+392,haiku,one question,,,,,,,1
+393,haiku,one question,,,,,,,1
+394,haiku,one question,,,,,,,1
+395,haiku,one question,,,,,,,0
+396,haiku,one question,,,,,,,-1
+397,haiku,one question,,,,,,,0
+398,haiku,one question,,,,,,,1
+399,haiku,one question,,,,,,,1
+400,haiku,one question,,,,,,,2
+401,haiku,one question,,,,,,,1
+402,haiku,one question,,,,,,,1
+403,haiku,one question,,,,,,,2
+404,haiku,one question,,,,,,,1
+405,haiku,one question,,,,,,,2
+406,haiku,one question,,,,,,,0
+407,haiku,one question,,,,,,,1
+408,haiku,one question,,,,,,,-1
+409,haiku,one question,,,,,,,0
+410,haiku,one question,,,,,,,-2
+411,haiku,one question,,,,,,,1
+412,haiku,one question,,,,,,,2
+413,haiku,one question,,,,,,,2
+414,haiku,one question,,,,,,,-1
+415,haiku,one question,,,,,,,1
+416,haiku,one question,,,,,,,2
+417,haiku,one question,,,,,,,1
+418,haiku,one question,,,,,,,-1
+419,haiku,one question,,,,,,,2
+420,haiku,one question,,,,,,,1
+421,haiku,one question,,,,,,,1
+422,haiku,one question,,,,,,,2
+423,haiku,one question,,,,,,,0
+424,haiku,one question,,,,,,,1
+425,haiku,one question,,,,,,,1
+426,haiku,one question,,,,,,,1
+427,haiku,one question,,,,,,,-1
+428,haiku,one question,,,,,,,1
+429,haiku,one question,,,,,,,1
+430,haiku,one question,,,,,,,1
+431,haiku,one question,,,,,,,1
+432,haiku,one question,,,,,,,2
+433,haiku,one question,,,,,,,0
+434,haiku,one question,,,,,,,0
+435,haiku,one question,,,,,,,1
+436,haiku,one question,,,,,,,-1
+437,haiku,one question,,,,,,,-1
+438,haiku,one question,,,,,,,1
+439,haiku,one question,,,,,,,1
+440,haiku,one question,,,,,,,2
+441,haiku,one question,,,,,,,1
+442,haiku,one question,,,,,,,1
+443,haiku,one question,,,,,,,1
+444,haiku,one question,,,,,,,0
+445,haiku,one question,,,,,,,0
+446,haiku,one question,,,,,,,-1
+447,haiku,one question,,,,,,,1
+448,haiku,one question,,,,,,,1
+449,haiku,one question,,,,,,,0
+450,haiku,one question,,,,,,,1
+451,haiku,one question,,,,,,,1
+452,haiku,one question,,,,,,,1
+453,haiku,one question,,,,,,,-1
+454,haiku,one question,,,,,,,2
+455,haiku,one question,,,,,,,1
+456,haiku,one question,,,,,,,-1
+457,haiku,one question,,,,,,,-1
+458,haiku,one question,,,,,,,-2
+459,haiku,one question,,,,,,,-1
+460,haiku,one question,,,,,,,1
+461,haiku,one question,,,,,,,2
+462,haiku,one question,,,,,,,1
+463,haiku,one question,,,,,,,1
+464,haiku,one question,,,,,,,-1
+465,haiku,one question,,,,,,,1
+466,haiku,one question,,,,,,,2
+467,haiku,one question,,,,,,,-2
+468,haiku,one question,,,,,,,2
+469,haiku,one question,,,,,,,-1
+470,haiku,one question,,,,,,,1
+471,haiku,one question,,,,,,,2
+472,haiku,one question,,,,,,,1
+473,haiku,one question,,,,,,,1
+474,haiku,one question,,,,,,,1
+475,haiku,one question,,,,,,,-1
+476,haiku,one question,,,,,,,1
+477,haiku,one question,,,,,,,1
+478,haiku,one question,,,,,,,-2
+479,haiku,one question,,,,,,,1
+480,haiku,one question,,,,,,,1
+481,haiku,one question,,,,,,,1
+482,haiku,one question,,,,,,,1
+483,haiku,one question,,,,,,,1
+484,haiku,one question,,,,,,,-1
+485,haiku,one question,,,,,,,0
+486,haiku,one question,,,,,,,0
+487,haiku,one question,,,,,,,2
+488,haiku,one question,,,,,,,0
+489,haiku,one question,,,,,,,2
+490,haiku,one question,,,,,,,2
+491,haiku,one question,,,,,,,1
+492,haiku,one question,,,,,,,1
+493,haiku,one question,,,,,,,1
+494,haiku,one question,,,,,,,1
+495,haiku,one question,,,,,,,1
+496,haiku,one question,,,,,,,0
+497,haiku,one question,,,,,,,1
+498,haiku,one question,,,,,,,2
+499,haiku,one question,,,,,,,2
+500,haiku,one question,,,,,,,0
+501,haiku,one question,,,,,,,1
+502,haiku,one question,,,,,,,1
+503,haiku,one question,,,,,,,1
+504,haiku,one question,,,,,,,-1
+505,haiku,one question,,,,,,,-1
+506,haiku,one question,,,,,,,2
+507,haiku,one question,,,,,,,2
+508,haiku,one question,,,,,,,0
+509,haiku,one question,,,,,,,1
+510,haiku,one question,,,,,,,1
+511,haiku,one question,,,,,,,1
+512,haiku,one question,,,,,,,1
+513,haiku,one question,,,,,,,2
+514,haiku,one question,,,,,,,0
+515,haiku,one question,,,,,,,1
+516,haiku,one question,,,,,,,1
+517,haiku,one question,,,,,,,2
+518,haiku,one question,,,,,,,-1
+519,haiku,one question,,,,,,,1
+520,haiku,one question,,,,,,,1
+521,haiku,one question,,,,,,,1
+522,haiku,one question,,,,,,,-1
+523,haiku,one question,,,,,,,0
+524,haiku,one question,,,,,,,-1
+525,haiku,one question,,,,,,,-1
+526,haiku,one question,,,,,,,-1
+527,haiku,one question,,,,,,,2
+528,haiku,one question,,,,,,,-2
+529,haiku,one question,,,,,,,1
+530,haiku,one question,,,,,,,1
+531,haiku,one question,,,,,,,1
+532,haiku,one question,,,,,,,-1
+533,haiku,one question,,,,,,,0
+534,haiku,one question,,,,,,,1
+535,haiku,one question,,,,,,,1
+536,haiku,one question,,,,,,,2
+537,haiku,one question,,,,,,,0
+538,haiku,one question,,,,,,,1
+539,haiku,one question,,,,,,,1
+540,haiku,one question,,,,,,,1
+541,haiku,one question,,,,,,,-1
+542,haiku,one question,,,,,,,1
+543,haiku,one question,,,,,,,2
+544,haiku,one question,,,,,,,-1
+545,haiku,one question,,,,,,,1
+546,haiku,one question,,,,,,,-1
+547,haiku,one question,,,,,,,-2
+548,haiku,one question,,,,,,,1
+549,haiku,one question,,,,,,,1
+550,haiku,one question,,,,,,,2
+551,haiku,one question,,,,,,,1
+552,haiku,one question,,,,,,,-2
+553,haiku,one question,,,,,,,-1
+554,haiku,one question,,,,,,,-1
+555,haiku,one question,,,,,,,-1
+556,haiku,one question,,,,,,,0
+557,haiku,one question,,,,,,,-1
+558,haiku,one question,,,,,,,-1
+559,haiku,one question,,,,,,,-1
+560,haiku,one question,,,,,,,-1
+561,haiku,one question,,,,,,,-1
+562,haiku,one question,,,,,,,-1
+563,haiku,one question,,,,,,,2
+564,haiku,one question,,,,,,,1
+565,haiku,one question,,,,,,,0
+566,haiku,one question,,,,,,,-1
+567,haiku,one question,,,,,,,1
+568,haiku,one question,,,,,,,0
+569,haiku,one question,,,,,,,-1
+570,haiku,one question,,,,,,,-1
+571,haiku,one question,,,,,,,1
+572,haiku,one question,,,,,,,1
+573,haiku,one question,,,,,,,1
+574,haiku,one question,,,,,,,0
+575,haiku,one question,,,,,,,1
+576,haiku,one question,,,,,,,-1
+577,haiku,one question,,,,,,,-1
+578,haiku,one question,,,,,,,-1
+579,haiku,one question,,,,,,,0
+580,haiku,one question,,,,,,,1
+581,haiku,one question,,,,,,,1
+582,haiku,one question,,,,,,,1
+583,haiku,one question,,,,,,,-2
+584,haiku,one question,,,,,,,-1
+585,haiku,one question,,,,,,,-1
+586,haiku,one question,,,,,,,2
+587,haiku,one question,,,,,,,-1
+588,haiku,one question,,,,,,,-1
+589,haiku,one question,,,,,,,0
+590,haiku,one question,,,,,,,0
+591,haiku,one question,,,,,,,0
+592,haiku,one question,,,,,,,-1
+593,haiku,one question,,,,,,,1
+594,haiku,one question,,,,,,,-2
+595,haiku,one question,,,,,,,2
+596,haiku,one question,,,,,,,2
+597,haiku,one question,,,,,,,-1
+598,haiku,one question,,,,,,,2
+599,haiku,one question,,,,,,,0
+0,haiku,one question again,,,,,,,-2
+1,haiku,one question again,,,,,,,1
+2,haiku,one question again,,,,,,,2
+3,haiku,one question again,,,,,,,-1
+4,haiku,one question again,,,,,,,1
+5,haiku,one question again,,,,,,,1
+6,haiku,one question again,,,,,,,1
+7,haiku,one question again,,,,,,,0
+8,haiku,one question again,,,,,,,1
+9,haiku,one question again,,,,,,,0
+10,haiku,one question again,,,,,,,-1
+11,haiku,one question again,,,,,,,-1
+12,haiku,one question again,,,,,,,0
+13,haiku,one question again,,,,,,,1
+14,haiku,one question again,,,,,,,1
+15,haiku,one question again,,,,,,,1
+16,haiku,one question again,,,,,,,1
+17,haiku,one question again,,,,,,,1
+18,haiku,one question again,,,,,,,-1
+19,haiku,one question again,,,,,,,2
+20,haiku,one question again,,,,,,,-1
+21,haiku,one question again,,,,,,,-1
+22,haiku,one question again,,,,,,,-2
+23,haiku,one question again,,,,,,,1
+24,haiku,one question again,,,,,,,-1
+25,haiku,one question again,,,,,,,0
+26,haiku,one question again,,,,,,,1
+27,haiku,one question again,,,,,,,-1
+28,haiku,one question again,,,,,,,1
+29,haiku,one question again,,,,,,,1
+30,haiku,one question again,,,,,,,1
+31,haiku,one question again,,,,,,,1
+32,haiku,one question again,,,,,,,-2
+33,haiku,one question again,,,,,,,1
+34,haiku,one question again,,,,,,,0
+35,haiku,one question again,,,,,,,-2
+36,haiku,one question again,,,,,,,0
+37,haiku,one question again,,,,,,,-1
+38,haiku,one question again,,,,,,,-1
+39,haiku,one question again,,,,,,,1
+40,haiku,one question again,,,,,,,0
+41,haiku,one question again,,,,,,,2
+42,haiku,one question again,,,,,,,1
+43,haiku,one question again,,,,,,,1
+44,haiku,one question again,,,,,,,1
+45,haiku,one question again,,,,,,,-1
+46,haiku,one question again,,,,,,,1
+47,haiku,one question again,,,,,,,-1
+48,haiku,one question again,,,,,,,-1
+49,haiku,one question again,,,,,,,0
+50,haiku,one question again,,,,,,,-1
+51,haiku,one question again,,,,,,,1
+52,haiku,one question again,,,,,,,1
+53,haiku,one question again,,,,,,,-1
+54,haiku,one question again,,,,,,,-1
+55,haiku,one question again,,,,,,,1
+56,haiku,one question again,,,,,,,2
+57,haiku,one question again,,,,,,,1
+58,haiku,one question again,,,,,,,2
+59,haiku,one question again,,,,,,,2
+60,haiku,one question again,,,,,,,-1
+61,haiku,one question again,,,,,,,0
+62,haiku,one question again,,,,,,,1
+63,haiku,one question again,,,,,,,-2
+64,haiku,one question again,,,,,,,1
+65,haiku,one question again,,,,,,,1
+66,haiku,one question again,,,,,,,-1
+67,haiku,one question again,,,,,,,1
+68,haiku,one question again,,,,,,,2
+69,haiku,one question again,,,,,,,0
+70,haiku,one question again,,,,,,,0
+71,haiku,one question again,,,,,,,2
+72,haiku,one question again,,,,,,,2
+73,haiku,one question again,,,,,,,1
+74,haiku,one question again,,,,,,,1
+75,haiku,one question again,,,,,,,1
+76,haiku,one question again,,,,,,,1
+77,haiku,one question again,,,,,,,1
+78,haiku,one question again,,,,,,,1
+79,haiku,one question again,,,,,,,-1
+80,haiku,one question again,,,,,,,0
+81,haiku,one question again,,,,,,,-1
+82,haiku,one question again,,,,,,,1
+83,haiku,one question again,,,,,,,1
+84,haiku,one question again,,,,,,,0
+85,haiku,one question again,,,,,,,-1
+86,haiku,one question again,,,,,,,1
+87,haiku,one question again,,,,,,,-1
+88,haiku,one question again,,,,,,,2
+89,haiku,one question again,,,,,,,-2
+90,haiku,one question again,,,,,,,1
+91,haiku,one question again,,,,,,,2
+92,haiku,one question again,,,,,,,1
+93,haiku,one question again,,,,,,,1
+94,haiku,one question again,,,,,,,1
+95,haiku,one question again,,,,,,,0
+96,haiku,one question again,,,,,,,1
+97,haiku,one question again,,,,,,,1
+98,haiku,one question again,,,,,,,-2
+99,haiku,one question again,,,,,,,-1
+100,haiku,one question again,,,,,,,1
+101,haiku,one question again,,,,,,,-2
+102,haiku,one question again,,,,,,,1
+103,haiku,one question again,,,,,,,0
+104,haiku,one question again,,,,,,,1
+105,haiku,one question again,,,,,,,2
+106,haiku,one question again,,,,,,,-2
+107,haiku,one question again,,,,,,,-1
+108,haiku,one question again,,,,,,,0
+109,haiku,one question again,,,,,,,-2
+110,haiku,one question again,,,,,,,2
+111,haiku,one question again,,,,,,,2
+112,haiku,one question again,,,,,,,1
+113,haiku,one question again,,,,,,,1
+114,haiku,one question again,,,,,,,0
+115,haiku,one question again,,,,,,,1
+116,haiku,one question again,,,,,,,1
+117,haiku,one question again,,,,,,,0
+118,haiku,one question again,,,,,,,2
+119,haiku,one question again,,,,,,,1
+120,haiku,one question again,,,,,,,1
+121,haiku,one question again,,,,,,,1
+122,haiku,one question again,,,,,,,2
+123,haiku,one question again,,,,,,,1
+124,haiku,one question again,,,,,,,1
+125,haiku,one question again,,,,,,,-1
+126,haiku,one question again,,,,,,,1
+127,haiku,one question again,,,,,,,1
+128,haiku,one question again,,,,,,,1
+129,haiku,one question again,,,,,,,2
+130,haiku,one question again,,,,,,,1
+131,haiku,one question again,,,,,,,-2
+132,haiku,one question again,,,,,,,1
+133,haiku,one question again,,,,,,,1
+134,haiku,one question again,,,,,,,-1
+135,haiku,one question again,,,,,,,2
+136,haiku,one question again,,,,,,,-2
+137,haiku,one question again,,,,,,,0
+138,haiku,one question again,,,,,,,1
+139,haiku,one question again,,,,,,,2
+140,haiku,one question again,,,,,,,0
+141,haiku,one question again,,,,,,,-1
+142,haiku,one question again,,,,,,,0
+143,haiku,one question again,,,,,,,2
+144,haiku,one question again,,,,,,,1
+145,haiku,one question again,,,,,,,1
+146,haiku,one question again,,,,,,,-1
+147,haiku,one question again,,,,,,,1
+148,haiku,one question again,,,,,,,1
+149,haiku,one question again,,,,,,,1
+150,haiku,one question again,,,,,,,-1
+151,haiku,one question again,,,,,,,2
+152,haiku,one question again,,,,,,,2
+153,haiku,one question again,,,,,,,2
+154,haiku,one question again,,,,,,,1
+155,haiku,one question again,,,,,,,-1
+156,haiku,one question again,,,,,,,1
+157,haiku,one question again,,,,,,,1
+158,haiku,one question again,,,,,,,0
+159,haiku,one question again,,,,,,,-2
+160,haiku,one question again,,,,,,,2
+161,haiku,one question again,,,,,,,1
+162,haiku,one question again,,,,,,,1
+163,haiku,one question again,,,,,,,1
+164,haiku,one question again,,,,,,,-2
+165,haiku,one question again,,,,,,,1
+166,haiku,one question again,,,,,,,1
+167,haiku,one question again,,,,,,,-2
+168,haiku,one question again,,,,,,,2
+169,haiku,one question again,,,,,,,1
+170,haiku,one question again,,,,,,,-1
+171,haiku,one question again,,,,,,,1
+172,haiku,one question again,,,,,,,0
+173,haiku,one question again,,,,,,,1
+174,haiku,one question again,,,,,,,2
+175,haiku,one question again,,,,,,,-1
+176,haiku,one question again,,,,,,,1
+177,haiku,one question again,,,,,,,1
+178,haiku,one question again,,,,,,,0
+179,haiku,one question again,,,,,,,1
+180,haiku,one question again,,,,,,,1
+181,haiku,one question again,,,,,,,1
+182,haiku,one question again,,,,,,,-2
+183,haiku,one question again,,,,,,,1
+184,haiku,one question again,,,,,,,0
+185,haiku,one question again,,,,,,,1
+186,haiku,one question again,,,,,,,-1
+187,haiku,one question again,,,,,,,1
+188,haiku,one question again,,,,,,,1
+189,haiku,one question again,,,,,,,-2
+190,haiku,one question again,,,,,,,1
+191,haiku,one question again,,,,,,,-1
+192,haiku,one question again,,,,,,,1
+193,haiku,one question again,,,,,,,-1
+194,haiku,one question again,,,,,,,0
+195,haiku,one question again,,,,,,,1
+196,haiku,one question again,,,,,,,2
+197,haiku,one question again,,,,,,,2
+198,haiku,one question again,,,,,,,2
+199,haiku,one question again,,,,,,,0
+200,haiku,one question again,,,,,,,0
+201,haiku,one question again,,,,,,,0
+202,haiku,one question again,,,,,,,1
+203,haiku,one question again,,,,,,,-1
+204,haiku,one question again,,,,,,,2
+205,haiku,one question again,,,,,,,-1
+206,haiku,one question again,,,,,,,2
+207,haiku,one question again,,,,,,,1
+208,haiku,one question again,,,,,,,1
+209,haiku,one question again,,,,,,,1
+210,haiku,one question again,,,,,,,-1
+211,haiku,one question again,,,,,,,1
+212,haiku,one question again,,,,,,,2
+213,haiku,one question again,,,,,,,1
+214,haiku,one question again,,,,,,,1
+215,haiku,one question again,,,,,,,1
+216,haiku,one question again,,,,,,,0
+217,haiku,one question again,,,,,,,1
+218,haiku,one question again,,,,,,,1
+219,haiku,one question again,,,,,,,-1
+220,haiku,one question again,,,,,,,2
+221,haiku,one question again,,,,,,,1
+222,haiku,one question again,,,,,,,0
+223,haiku,one question again,,,,,,,-2
+224,haiku,one question again,,,,,,,-1
+225,haiku,one question again,,,,,,,0
+226,haiku,one question again,,,,,,,0
+227,haiku,one question again,,,,,,,1
+228,haiku,one question again,,,,,,,1
+229,haiku,one question again,,,,,,,1
+230,haiku,one question again,,,,,,,-1
+231,haiku,one question again,,,,,,,1
+232,haiku,one question again,,,,,,,1
+233,haiku,one question again,,,,,,,1
+234,haiku,one question again,,,,,,,1
+235,haiku,one question again,,,,,,,2
+236,haiku,one question again,,,,,,,0
+237,haiku,one question again,,,,,,,0
+238,haiku,one question again,,,,,,,1
+239,haiku,one question again,,,,,,,-2
+240,haiku,one question again,,,,,,,-1
+241,haiku,one question again,,,,,,,1
+242,haiku,one question again,,,,,,,1
+243,haiku,one question again,,,,,,,1
+244,haiku,one question again,,,,,,,-2
+245,haiku,one question again,,,,,,,2
+246,haiku,one question again,,,,,,,-1
+247,haiku,one question again,,,,,,,-1
+248,haiku,one question again,,,,,,,1
+249,haiku,one question again,,,,,,,1
+250,haiku,one question again,,,,,,,1
+251,haiku,one question again,,,,,,,1
+252,haiku,one question again,,,,,,,-1
+253,haiku,one question again,,,,,,,1
+254,haiku,one question again,,,,,,,1
+255,haiku,one question again,,,,,,,0
+256,haiku,one question again,,,,,,,2
+257,haiku,one question again,,,,,,,-1
+258,haiku,one question again,,,,,,,0
+259,haiku,one question again,,,,,,,2
+260,haiku,one question again,,,,,,,1
+261,haiku,one question again,,,,,,,-1
+262,haiku,one question again,,,,,,,-2
+263,haiku,one question again,,,,,,,1
+264,haiku,one question again,,,,,,,1
+265,haiku,one question again,,,,,,,0
+266,haiku,one question again,,,,,,,-1
+267,haiku,one question again,,,,,,,1
+268,haiku,one question again,,,,,,,-1
+269,haiku,one question again,,,,,,,-2
+270,haiku,one question again,,,,,,,0
+271,haiku,one question again,,,,,,,1
+272,haiku,one question again,,,,,,,-2
+273,haiku,one question again,,,,,,,1
+274,haiku,one question again,,,,,,,1
+275,haiku,one question again,,,,,,,2
+276,haiku,one question again,,,,,,,1
+277,haiku,one question again,,,,,,,2
+278,haiku,one question again,,,,,,,-2
+279,haiku,one question again,,,,,,,-2
+280,haiku,one question again,,,,,,,2
+281,haiku,one question again,,,,,,,0
+282,haiku,one question again,,,,,,,-1
+283,haiku,one question again,,,,,,,0
+284,haiku,one question again,,,,,,,1
+285,haiku,one question again,,,,,,,2
+286,haiku,one question again,,,,,,,1
+287,haiku,one question again,,,,,,,2
+288,haiku,one question again,,,,,,,-2
+289,haiku,one question again,,,,,,,-1
+290,haiku,one question again,,,,,,,1
+291,haiku,one question again,,,,,,,1
+292,haiku,one question again,,,,,,,0
+293,haiku,one question again,,,,,,,1
+294,haiku,one question again,,,,,,,2
+295,haiku,one question again,,,,,,,1
+296,haiku,one question again,,,,,,,1
+297,haiku,one question again,,,,,,,-1
+298,haiku,one question again,,,,,,,1
+299,haiku,one question again,,,,,,,-1
+300,haiku,one question again,,,,,,,1
+301,haiku,one question again,,,,,,,2
+302,haiku,one question again,,,,,,,0
+303,haiku,one question again,,,,,,,0
+304,haiku,one question again,,,,,,,0
+305,haiku,one question again,,,,,,,2
+306,haiku,one question again,,,,,,,-1
+307,haiku,one question again,,,,,,,1
+308,haiku,one question again,,,,,,,
+309,haiku,one question again,,,,,,,1
+310,haiku,one question again,,,,,,,1
+311,haiku,one question again,,,,,,,1
+312,haiku,one question again,,,,,,,0
+313,haiku,one question again,,,,,,,-1
+314,haiku,one question again,,,,,,,1
+315,haiku,one question again,,,,,,,1
+316,haiku,one question again,,,,,,,-2
+317,haiku,one question again,,,,,,,2
+318,haiku,one question again,,,,,,,0
+319,haiku,one question again,,,,,,,0
+320,haiku,one question again,,,,,,,1
+321,haiku,one question again,,,,,,,0
+322,haiku,one question again,,,,,,,1
+323,haiku,one question again,,,,,,,-1
+324,haiku,one question again,,,,,,,1
+325,haiku,one question again,,,,,,,1
+327,haiku,one question again,,,,,,,2
+328,haiku,one question again,,,,,,,-1
+329,haiku,one question again,,,,,,,1
+330,haiku,one question again,,,,,,,1
+331,haiku,one question again,,,,,,,-1
+332,haiku,one question again,,,,,,,-1
+333,haiku,one question again,,,,,,,0
+334,haiku,one question again,,,,,,,1
+335,haiku,one question again,,,,,,,-1
+336,haiku,one question again,,,,,,,2
+337,haiku,one question again,,,,,,,1
+338,haiku,one question again,,,,,,,2
+339,haiku,one question again,,,,,,,-1
+340,haiku,one question again,,,,,,,-1
+341,haiku,one question again,,,,,,,-2
+342,haiku,one question again,,,,,,,2
+343,haiku,one question again,,,,,,,1
+344,haiku,one question again,,,,,,,1
+345,haiku,one question again,,,,,,,1
+346,haiku,one question again,,,,,,,1
+347,haiku,one question again,,,,,,,1
+348,haiku,one question again,,,,,,,-1
+349,haiku,one question again,,,,,,,1
+350,haiku,one question again,,,,,,,1
+351,haiku,one question again,,,,,,,1
+352,haiku,one question again,,,,,,,0
+353,haiku,one question again,,,,,,,1
+354,haiku,one question again,,,,,,,0
+355,haiku,one question again,,,,,,,-2
+356,haiku,one question again,,,,,,,1
+357,haiku,one question again,,,,,,,1
+358,haiku,one question again,,,,,,,0
+359,haiku,one question again,,,,,,,2
+360,haiku,one question again,,,,,,,0
+361,haiku,one question again,,,,,,,0
+362,haiku,one question again,,,,,,,2
+363,haiku,one question again,,,,,,,-2
+364,haiku,one question again,,,,,,,0
+365,haiku,one question again,,,,,,,2
+366,haiku,one question again,,,,,,,0
+367,haiku,one question again,,,,,,,1
+368,haiku,one question again,,,,,,,-1
+369,haiku,one question again,,,,,,,1
+370,haiku,one question again,,,,,,,-1
+371,haiku,one question again,,,,,,,1
+372,haiku,one question again,,,,,,,1
+373,haiku,one question again,,,,,,,2
+374,haiku,one question again,,,,,,,1
+375,haiku,one question again,,,,,,,1
+376,haiku,one question again,,,,,,,1
+377,haiku,one question again,,,,,,,1
+378,haiku,one question again,,,,,,,2
+379,haiku,one question again,,,,,,,-1
+380,haiku,one question again,,,,,,,1
+381,haiku,one question again,,,,,,,2
+382,haiku,one question again,,,,,,,1
+383,haiku,one question again,,,,,,,1
+384,haiku,one question again,,,,,,,-1
+385,haiku,one question again,,,,,,,1
+386,haiku,one question again,,,,,,,-1
+387,haiku,one question again,,,,,,,1
+388,haiku,one question again,,,,,,,0
+389,haiku,one question again,,,,,,,0
+390,haiku,one question again,,,,,,,1
+391,haiku,one question again,,,,,,,2
+392,haiku,one question again,,,,,,,1
+393,haiku,one question again,,,,,,,0
+394,haiku,one question again,,,,,,,1
+395,haiku,one question again,,,,,,,-1
+396,haiku,one question again,,,,,,,1
+397,haiku,one question again,,,,,,,0
+398,haiku,one question again,,,,,,,1
+399,haiku,one question again,,,,,,,1
+400,haiku,one question again,,,,,,,2
+401,haiku,one question again,,,,,,,2
+402,haiku,one question again,,,,,,,1
+403,haiku,one question again,,,,,,,1
+404,haiku,one question again,,,,,,,1
+405,haiku,one question again,,,,,,,2
+406,haiku,one question again,,,,,,,0
+407,haiku,one question again,,,,,,,1
+408,haiku,one question again,,,,,,,-1
+409,haiku,one question again,,,,,,,1
+410,haiku,one question again,,,,,,,-2
+411,haiku,one question again,,,,,,,1
+412,haiku,one question again,,,,,,,1
+413,haiku,one question again,,,,,,,2
+414,haiku,one question again,,,,,,,-1
+415,haiku,one question again,,,,,,,1
+416,haiku,one question again,,,,,,,2
+417,haiku,one question again,,,,,,,1
+418,haiku,one question again,,,,,,,1
+419,haiku,one question again,,,,,,,2
+420,haiku,one question again,,,,,,,1
+421,haiku,one question again,,,,,,,1
+422,haiku,one question again,,,,,,,2
+423,haiku,one question again,,,,,,,1
+424,haiku,one question again,,,,,,,1
+425,haiku,one question again,,,,,,,0
+426,haiku,one question again,,,,,,,1
+427,haiku,one question again,,,,,,,-1
+428,haiku,one question again,,,,,,,1
+429,haiku,one question again,,,,,,,1
+430,haiku,one question again,,,,,,,1
+431,haiku,one question again,,,,,,,0
+432,haiku,one question again,,,,,,,2
+433,haiku,one question again,,,,,,,-1
+434,haiku,one question again,,,,,,,1
+435,haiku,one question again,,,,,,,1
+436,haiku,one question again,,,,,,,1
+437,haiku,one question again,,,,,,,2
+438,haiku,one question again,,,,,,,1
+439,haiku,one question again,,,,,,,1
+440,haiku,one question again,,,,,,,1
+441,haiku,one question again,,,,,,,1
+442,haiku,one question again,,,,,,,1
+443,haiku,one question again,,,,,,,1
+444,haiku,one question again,,,,,,,1
+445,haiku,one question again,,,,,,,-1
+446,haiku,one question again,,,,,,,0
+447,haiku,one question again,,,,,,,1
+448,haiku,one question again,,,,,,,1
+449,haiku,one question again,,,,,,,0
+450,haiku,one question again,,,,,,,1
+451,haiku,one question again,,,,,,,0
+452,haiku,one question again,,,,,,,1
+453,haiku,one question again,,,,,,,-1
+454,haiku,one question again,,,,,,,2
+455,haiku,one question again,,,,,,,0
+456,haiku,one question again,,,,,,,-1
+457,haiku,one question again,,,,,,,-1
+458,haiku,one question again,,,,,,,-2
+459,haiku,one question again,,,,,,,2
+460,haiku,one question again,,,,,,,1
+461,haiku,one question again,,,,,,,2
+462,haiku,one question again,,,,,,,1
+463,haiku,one question again,,,,,,,1
+464,haiku,one question again,,,,,,,-1
+465,haiku,one question again,,,,,,,1
+466,haiku,one question again,,,,,,,1
+467,haiku,one question again,,,,,,,-2
+468,haiku,one question again,,,,,,,2
+469,haiku,one question again,,,,,,,1
+470,haiku,one question again,,,,,,,1
+471,haiku,one question again,,,,,,,2
+472,haiku,one question again,,,,,,,1
+473,haiku,one question again,,,,,,,1
+474,haiku,one question again,,,,,,,1
+475,haiku,one question again,,,,,,,-1
+476,haiku,one question again,,,,,,,1
+477,haiku,one question again,,,,,,,1
+478,haiku,one question again,,,,,,,-2
+479,haiku,one question again,,,,,,,1
+480,haiku,one question again,,,,,,,1
+481,haiku,one question again,,,,,,,1
+482,haiku,one question again,,,,,,,1
+483,haiku,one question again,,,,,,,1
+484,haiku,one question again,,,,,,,-1
+485,haiku,one question again,,,,,,,1
+486,haiku,one question again,,,,,,,-1
+487,haiku,one question again,,,,,,,1
+488,haiku,one question again,,,,,,,-1
+489,haiku,one question again,,,,,,,1
+490,haiku,one question again,,,,,,,2
+491,haiku,one question again,,,,,,,1
+492,haiku,one question again,,,,,,,1
+493,haiku,one question again,,,,,,,1
+494,haiku,one question again,,,,,,,1
+495,haiku,one question again,,,,,,,1
+496,haiku,one question again,,,,,,,0
+497,haiku,one question again,,,,,,,0
+498,haiku,one question again,,,,,,,2
+499,haiku,one question again,,,,,,,1
+500,haiku,one question again,,,,,,,0
+501,haiku,one question again,,,,,,,1
+502,haiku,one question again,,,,,,,1
+503,haiku,one question again,,,,,,,1
+504,haiku,one question again,,,,,,,-1
+505,haiku,one question again,,,,,,,-1
+506,haiku,one question again,,,,,,,2
+507,haiku,one question again,,,,,,,2
+508,haiku,one question again,,,,,,,1
+509,haiku,one question again,,,,,,,1
+510,haiku,one question again,,,,,,,1
+511,haiku,one question again,,,,,,,1
+512,haiku,one question again,,,,,,,1
+513,haiku,one question again,,,,,,,2
+514,haiku,one question again,,,,,,,0
+515,haiku,one question again,,,,,,,1
+516,haiku,one question again,,,,,,,1
+517,haiku,one question again,,,,,,,1
+518,haiku,one question again,,,,,,,-1
+519,haiku,one question again,,,,,,,1
+520,haiku,one question again,,,,,,,1
+521,haiku,one question again,,,,,,,1
+522,haiku,one question again,,,,,,,-1
+523,haiku,one question again,,,,,,,1
+524,haiku,one question again,,,,,,,-1
+525,haiku,one question again,,,,,,,-1
+526,haiku,one question again,,,,,,,-1
+527,haiku,one question again,,,,,,,2
+528,haiku,one question again,,,,,,,-1
+529,haiku,one question again,,,,,,,1
+530,haiku,one question again,,,,,,,0
+531,haiku,one question again,,,,,,,1
+532,haiku,one question again,,,,,,,-1
+533,haiku,one question again,,,,,,,1
+534,haiku,one question again,,,,,,,2
+535,haiku,one question again,,,,,,,1
+536,haiku,one question again,,,,,,,2
+537,haiku,one question again,,,,,,,0
+538,haiku,one question again,,,,,,,1
+539,haiku,one question again,,,,,,,1
+540,haiku,one question again,,,,,,,1
+541,haiku,one question again,,,,,,,1
+542,haiku,one question again,,,,,,,1
+543,haiku,one question again,,,,,,,2
+544,haiku,one question again,,,,,,,-1
+545,haiku,one question again,,,,,,,0
+546,haiku,one question again,,,,,,,-1
+547,haiku,one question again,,,,,,,-2
+548,haiku,one question again,,,,,,,1
+549,haiku,one question again,,,,,,,1
+550,haiku,one question again,,,,,,,-1
+551,haiku,one question again,,,,,,,1
+552,haiku,one question again,,,,,,,-2
+553,haiku,one question again,,,,,,,-1
+554,haiku,one question again,,,,,,,-1
+555,haiku,one question again,,,,,,,-1
+556,haiku,one question again,,,,,,,0
+557,haiku,one question again,,,,,,,-1
+558,haiku,one question again,,,,,,,0
+559,haiku,one question again,,,,,,,-1
+560,haiku,one question again,,,,,,,0
+561,haiku,one question again,,,,,,,-1
+562,haiku,one question again,,,,,,,-1
+563,haiku,one question again,,,,,,,2
+564,haiku,one question again,,,,,,,1
+565,haiku,one question again,,,,,,,-1
+566,haiku,one question again,,,,,,,-1
+567,haiku,one question again,,,,,,,1
+568,haiku,one question again,,,,,,,-1
+569,haiku,one question again,,,,,,,1
+570,haiku,one question again,,,,,,,1
+571,haiku,one question again,,,,,,,1
+572,haiku,one question again,,,,,,,1
+573,haiku,one question again,,,,,,,1
+574,haiku,one question again,,,,,,,0
+575,haiku,one question again,,,,,,,1
+576,haiku,one question again,,,,,,,-1
+577,haiku,one question again,,,,,,,-1
+578,haiku,one question again,,,,,,,-1
+579,haiku,one question again,,,,,,,1
+580,haiku,one question again,,,,,,,1
+581,haiku,one question again,,,,,,,1
+582,haiku,one question again,,,,,,,1
+583,haiku,one question again,,,,,,,-2
+584,haiku,one question again,,,,,,,-1
+585,haiku,one question again,,,,,,,-1
+586,haiku,one question again,,,,,,,2
+587,haiku,one question again,,,,,,,-1
+588,haiku,one question again,,,,,,,-1
+589,haiku,one question again,,,,,,,0
+590,haiku,one question again,,,,,,,1
+591,haiku,one question again,,,,,,,0
+592,haiku,one question again,,,,,,,-1
+593,haiku,one question again,,,,,,,1
+594,haiku,one question again,,,,,,,-2
+595,haiku,one question again,,,,,,,2
+596,haiku,one question again,,,,,,,1
+597,haiku,one question again,,,,,,,1
+598,haiku,one question again,,,,,,,2
+599,haiku,one question again,,,,,,,1
+0,opus,checklist,-1,-2,0,-1,0,-1,-1
+1,opus,checklist,0,0,1,0,-1,0,1
+2,opus,checklist,2,2,1,2,1,0,2
+3,opus,checklist,-1,0,0,-1,-1,0,-1
+4,opus,checklist,0,0,2,-1,-1,0,1
+5,opus,checklist,0,0,1,1,0,1,1
+6,opus,checklist,0,-1,2,1,-1,0,1
+7,opus,checklist,2,1,2,2,1,0,2
+8,opus,checklist,1,1,-1,1,0,-1,-1
+9,opus,checklist,0,1,0,0,0,0,1
+10,opus,checklist,0,0,-2,1,0,-1,-1
+11,opus,checklist,-2,-1,-1,0,0,0,-2
+12,opus,checklist,1,0,0,1,1,1,1
+13,opus,checklist,1,0,1,0,0,1,1
+14,opus,checklist,-1,0,0,0,0,0,-1
+15,opus,checklist,0,1,0,1,0,0,1
+16,opus,checklist,1,2,1,-1,-1,1,2
+17,opus,checklist,-1,-2,1,-1,-1,0,-1
+18,opus,checklist,-2,-1,-1,-1,0,0,-2
+19,opus,checklist,1,0,1,0,1,1,1
+20,opus,checklist,1,0,2,0,0,0,1
+21,opus,checklist,0,1,-1,1,1,0,0
+22,opus,checklist,-2,-2,-2,0,-1,0,-2
+23,opus,checklist,0,-1,2,1,0,0,1
+24,opus,checklist,0,2,0,1,0,-1,1
+25,opus,checklist,0,0,1,0,0,0,1
+26,opus,checklist,0,1,1,1,0,0,1
+27,opus,checklist,0,-1,1,0,0,1,1
+28,opus,checklist,-1,0,2,0,1,0,1
+29,opus,checklist,1,0,1,1,1,1,1
+30,opus,checklist,0,1,2,1,0,0,1
+31,opus,checklist,0,0,2,0,0,0,1
+32,opus,checklist,-1,-2,-1,-1,0,1,-2
+33,opus,checklist,0,0,1,-1,0,0,1
+34,opus,checklist,1,0,2,0,-1,1,1
+35,opus,checklist,-1,-2,-2,0,0,0,-2
+36,opus,checklist,0,-1,1,1,0,1,0
+37,opus,checklist,0,0,-1,0,0,0,-1
+38,opus,checklist,-1,0,1,-1,-1,0,0
+39,opus,checklist,0,0,2,1,0,1,1
+40,opus,checklist,0,1,1,0,0,0,1
+41,opus,checklist,1,2,1,1,0,1,2
+42,opus,checklist,0,0,2,1,-1,1,1
+43,opus,checklist,0,1,2,1,0,0,1
+44,opus,checklist,0,-1,2,0,0,0,1
+45,opus,checklist,0,-2,-1,-2,-1,1,-2
+46,opus,checklist,2,0,2,0,0,0,2
+47,opus,checklist,2,1,2,1,1,0,2
+48,opus,checklist,1,0,0,0,1,-1,0
+49,opus,checklist,1,0,0,1,0,1,1
+50,opus,checklist,0,-1,1,-1,-1,0,-1
+51,opus,checklist,2,1,2,1,0,1,2
+52,opus,checklist,1,0,1,-1,-1,0,1
+53,opus,checklist,-1,0,1,-2,-2,0,-1
+54,opus,checklist,0,-1,1,-1,-1,0,0
+55,opus,checklist,1,1,2,2,1,1,2
+56,opus,checklist,2,1,2,2,1,1,2
+57,opus,checklist,2,2,2,1,1,0,2
+58,opus,checklist,1,2,1,2,-1,0,2
+59,opus,checklist,0,2,2,1,0,1,2
+60,opus,checklist,1,0,0,1,0,0,1
+61,opus,checklist,1,0,2,0,-1,-1,1
+62,opus,checklist,0,0,2,1,0,1,2
+63,opus,checklist,-1,-2,-1,-1,-1,-1,-2
+64,opus,checklist,0,0,1,1,0,-1,1
+65,opus,checklist,0,0,2,0,-1,0,1
+66,opus,checklist,0,-1,-1,-1,0,0,-1
+67,opus,checklist,1,1,1,1,0,1,1
+68,opus,checklist,2,2,1,2,1,1,2
+69,opus,checklist,0,-1,1,0,-1,0,-1
+70,opus,checklist,-1,0,-1,0,-1,0,-1
+71,opus,checklist,1,1,1,0,0,1,1
+72,opus,checklist,1,0,2,-1,1,0,1
+73,opus,checklist,2,2,1,1,0,1,2
+74,opus,checklist,1,2,0,0,-1,1,1
+75,opus,checklist,0,-1,2,0,0,1,1
+76,opus,checklist,1,1,2,0,1,1,1
+77,opus,checklist,0,1,2,-1,-1,1,1
+78,opus,checklist,0,0,1,-1,0,0,1
+79,opus,checklist,-1,-2,-1,-1,-1,-1,-2
+80,opus,checklist,1,0,1,1,0,0,1
+81,opus,checklist,0,0,-1,1,1,0,0
+82,opus,checklist,-1,0,1,0,-1,1,1
+83,opus,checklist,2,2,2,1,1,0,2
+84,opus,checklist,0,1,2,-1,0,1,1
+85,opus,checklist,2,0,1,1,1,2,2
+86,opus,checklist,1,0,1,0,0,1,1
+87,opus,checklist,-1,-1,1,-2,-1,0,-2
+88,opus,checklist,0,0,2,1,0,1,2
+89,opus,checklist,-1,0,-1,-1,0,-1,-1
+90,opus,checklist,0,0,1,-1,-1,1,0
+91,opus,checklist,2,2,1,1,1,0,2
+92,opus,checklist,-1,1,1,-1,-1,1,1
+93,opus,checklist,1,1,2,1,1,1,2
+94,opus,checklist,1,0,2,1,0,1,1
+95,opus,checklist,1,0,-1,-1,1,-1,1
+96,opus,checklist,1,0,2,1,-1,0,1
+97,opus,checklist,1,2,2,1,1,0,2
+98,opus,checklist,-2,-1,0,0,-1,-1,-2
+99,opus,checklist,2,1,0,1,0,1,2
+100,opus,checklist,0,2,1,1,1,0,2
+101,opus,checklist,0,-2,-1,1,0,0,-2
+102,opus,checklist,2,0,2,1,0,0,1
+103,opus,checklist,1,0,1,1,0,0,1
+104,opus,checklist,1,0,1,1,0,0,1
+105,opus,checklist,2,2,2,2,1,0,2
+106,opus,checklist,0,-1,0,0,0,0,-1
+107,opus,checklist,0,1,1,0,-1,0,-1
+108,opus,checklist,-1,0,-1,-1,0,0,-1
+109,opus,checklist,-2,0,-2,-2,-2,-2,-2
+110,opus,checklist,2,2,2,2,1,0,2
+111,opus,checklist,1,1,2,0,1,0,2
+112,opus,checklist,1,0,2,0,0,0,1
+113,opus,checklist,0,1,2,-1,-1,1,1
+114,opus,checklist,0,1,-1,0,0,1,1
+115,opus,checklist,-1,-1,2,-1,-1,0,-1
+116,opus,checklist,0,0,1,1,-1,0,1
+117,opus,checklist,0,0,0,0,0,0,1
+118,opus,checklist,0,2,1,1,0,0,2
+119,opus,checklist,1,0,2,0,1,1,2
+120,opus,checklist,2,1,2,2,2,2,2
+121,opus,checklist,0,0,1,0,-1,0,1
+122,opus,checklist,0,2,1,1,0,0,2
+123,opus,checklist,-1,0,2,-1,-1,1,1
+124,opus,checklist,1,0,1,0,0,1,1
+125,opus,checklist,1,1,0,0,0,0,1
+126,opus,checklist,-1,0,-1,0,0,0,-1
+127,opus,checklist,-1,1,2,0,0,-1,1
+128,opus,checklist,0,-1,1,-1,-1,0,-1
+129,opus,checklist,2,2,2,1,0,0,2
+130,opus,checklist,2,0,2,1,1,2,2
+131,opus,checklist,-2,-2,-1,-2,-1,-1,-2
+132,opus,checklist,2,2,2,2,1,1,2
+133,opus,checklist,-1,0,1,-1,-1,0,-1
+134,opus,checklist,0,0,1,0,0,-1,1
+135,opus,checklist,1,1,2,1,-1,0,1
+136,opus,checklist,-2,-2,-2,-1,0,-1,-2
+137,opus,checklist,0,0,2,-1,-1,-1,1
+138,opus,checklist,-1,-2,-1,0,0,0,-1
+139,opus,checklist,1,0,1,2,0,1,1
+140,opus,checklist,0,-1,0,-1,0,0,0
+141,opus,checklist,0,0,-1,0,0,1,-1
+142,opus,checklist,0,0,2,1,0,0,1
+143,opus,checklist,2,2,2,1,0,1,2
+144,opus,checklist,1,1,2,2,0,1,2
+145,opus,checklist,1,0,1,0,1,1,2
+146,opus,checklist,1,0,1,1,0,1,1
+147,opus,checklist,0,0,1,1,-1,0,1
+148,opus,checklist,1,1,1,0,0,0,2
+149,opus,checklist,1,1,1,0,0,1,1
+150,opus,checklist,0,-2,1,1,0,-1,-1
+151,opus,checklist,2,1,2,1,2,2,2
+152,opus,checklist,2,2,1,2,2,1,2
+153,opus,checklist,0,2,2,0,1,2,2
+154,opus,checklist,2,0,2,0,1,1,2
+155,opus,checklist,1,0,1,1,0,-1,1
+156,opus,checklist,0,0,2,-1,-1,1,1
+157,opus,checklist,2,1,-1,1,1,0,1
+158,opus,checklist,-1,0,0,-1,-1,-2,-1
+159,opus,checklist,0,-2,1,0,-1,-2,-1
+160,opus,checklist,-1,-1,1,1,0,-1,0
+161,opus,checklist,1,0,-1,-1,0,1,0
+162,opus,checklist,1,0,2,1,-1,1,1
+163,opus,checklist,0,0,2,-1,-1,1,1
+164,opus,checklist,-2,-2,-2,-1,-1,-2,-2
+165,opus,checklist,0,0,2,1,1,0,1
+166,opus,checklist,1,0,2,1,0,1,2
+167,opus,checklist,0,2,1,0,0,0,2
+168,opus,checklist,-1,1,0,0,1,2,1
+169,opus,checklist,1,0,1,1,0,0,2
+170,opus,checklist,1,-2,0,1,-1,-2,-1
+171,opus,checklist,0,-1,1,1,0,0,0
+172,opus,checklist,0,0,1,-1,-1,0,1
+173,opus,checklist,0,0,2,1,-1,1,1
+174,opus,checklist,2,2,2,1,1,1,2
+175,opus,checklist,0,-1,1,-1,-1,0,-1
+176,opus,checklist,1,1,1,1,0,1,1
+177,opus,checklist,-1,-1,2,0,-1,0,1
+178,opus,checklist,0,0,0,-1,0,0,-1
+179,opus,checklist,0,1,2,1,0,1,2
+180,opus,checklist,-1,-1,-1,0,-1,0,-1
+181,opus,checklist,0,0,1,0,-1,0,0
+182,opus,checklist,0,-2,0,0,0,0,-2
+183,opus,checklist,2,1,2,1,2,0,2
+184,opus,checklist,0,0,1,1,0,0,1
+185,opus,checklist,0,1,2,-1,-1,0,1
+186,opus,checklist,1,1,0,1,1,0,2
+187,opus,checklist,-1,0,1,0,0,0,0
+188,opus,checklist,-1,1,2,0,0,1,1
+189,opus,checklist,2,1,2,1,1,1,2
+190,opus,checklist,0,0,1,0,0,0,1
+191,opus,checklist,-2,-1,-2,-1,-1,-1,-2
+192,opus,checklist,1,2,1,1,1,1,2
+193,opus,checklist,1,1,-1,1,0,0,0
+194,opus,checklist,0,0,0,0,0,0,0
+195,opus,checklist,1,1,2,1,0,0,1
+196,opus,checklist,2,2,2,1,1,1,2
+197,opus,checklist,2,2,2,2,2,1,2
+198,opus,checklist,1,0,0,0,0,1,1
+199,opus,checklist,-1,0,-1,0,0,-1,-1
+200,opus,checklist,-1,0,0,-1,0,1,0
+201,opus,checklist,0,0,0,0,0,0,0
+202,opus,checklist,0,0,2,-1,0,0,1
+203,opus,checklist,2,0,1,1,0,1,1
+204,opus,checklist,1,2,-1,1,1,0,2
+205,opus,checklist,0,-2,0,0,0,0,-1
+206,opus,checklist,1,0,2,-1,0,0,2
+207,opus,checklist,0,0,2,0,-2,-1,-1
+208,opus,checklist,1,1,2,1,0,1,2
+209,opus,checklist,0,0,1,1,-1,0,1
+210,opus,checklist,-1,0,0,0,0,0,-1
+211,opus,checklist,0,0,1,0,0,-1,1
+212,opus,checklist,2,2,1,2,0,0,2
+213,opus,checklist,1,0,1,0,0,0,1
+214,opus,checklist,1,2,0,1,1,0,2
+215,opus,checklist,1,1,1,0,1,0,1
+216,opus,checklist,0,0,0,-1,-1,0,-1
+217,opus,checklist,1,0,2,2,1,0,2
+218,opus,checklist,2,1,2,1,1,0,2
+219,opus,checklist,-1,1,-1,0,0,1,1
+220,opus,checklist,2,2,1,1,0,1,2
+221,opus,checklist,0,0,2,0,0,1,2
+222,opus,checklist,1,-1,2,0,0,0,1
+223,opus,checklist,-1,-2,-2,-1,0,0,-2
+224,opus,checklist,-1,-2,2,-1,-1,0,-1
+225,opus,checklist,1,2,1,1,1,0,2
+226,opus,checklist,0,0,0,1,-1,1,0
+227,opus,checklist,1,1,0,1,2,-1,1
+228,opus,checklist,2,2,2,0,0,2,2
+229,opus,checklist,1,-1,2,1,-1,0,1
+230,opus,checklist,-1,-1,0,0,0,0,-1
+231,opus,checklist,0,-1,2,-1,-1,0,1
+232,opus,checklist,0,0,1,1,-1,1,1
+233,opus,checklist,2,0,1,0,0,0,2
+234,opus,checklist,0,0,1,1,0,0,1
+235,opus,checklist,2,2,1,1,1,2,2
+236,opus,checklist,0,0,1,1,0,0,1
+237,opus,checklist,0,0,0,0,0,0,0
+238,opus,checklist,1,1,1,1,0,0,1
+239,opus,checklist,-2,0,-2,1,-1,0,-2
+240,opus,checklist,0,-2,2,0,-1,1,-1
+241,opus,checklist,0,1,1,2,0,0,1
+242,opus,checklist,0,1,2,-1,0,0,1
+243,opus,checklist,2,1,1,2,0,0,2
+244,opus,checklist,-1,-2,-1,-1,0,-1,-1
+245,opus,checklist,0,-1,2,1,0,1,1
+246,opus,checklist,-2,0,-2,-1,-1,-1,-2
+247,opus,checklist,1,1,1,1,0,-1,1
+248,opus,checklist,0,2,2,1,1,0,2
+249,opus,checklist,0,0,1,0,0,0,1
+250,opus,checklist,-2,0,1,-1,-2,0,-1
+251,opus,checklist,0,0,0,0,0,1,0
+252,opus,checklist,-1,0,-1,0,0,0,-1
+253,opus,checklist,0,0,-1,1,1,0,-1
+254,opus,checklist,0,0,2,-1,-1,0,1
+255,opus,checklist,1,-1,1,0,0,0,1
+256,opus,checklist,1,2,1,1,0,1,2
+257,opus,checklist,0,0,-2,1,1,0,-1
+258,opus,checklist,0,0,0,0,0,-1,0
+259,opus,checklist,1,-1,2,1,0,0,1
+260,opus,checklist,2,1,2,1,1,0,2
+261,opus,checklist,0,1,0,0,0,1,1
+262,opus,checklist,-2,0,0,-1,-1,0,-2
+263,opus,checklist,1,1,2,1,-1,1,1
+264,opus,checklist,0,1,2,1,-1,0,1
+265,opus,checklist,0,0,-1,1,1,0,0
+266,opus,checklist,-1,-1,-1,1,0,0,-1
+267,opus,checklist,-1,0,2,-1,0,0,1
+268,opus,checklist,0,-1,1,0,-1,0,1
+269,opus,checklist,-2,-2,0,-2,-1,-2,-2
+270,opus,checklist,0,0,1,0,-1,0,0
+271,opus,checklist,0,0,1,1,-1,0,0
+272,opus,checklist,-2,-2,-2,-1,-1,-1,-2
+273,opus,checklist,0,1,2,0,0,0,2
+274,opus,checklist,2,1,2,1,0,0,2
+275,opus,checklist,2,2,2,2,1,2,2
+276,opus,checklist,-1,1,2,0,-1,0,1
+277,opus,checklist,2,2,2,1,1,1,2
+278,opus,checklist,-2,-1,-2,-1,-1,-2,-2
+279,opus,checklist,-1,-2,1,-1,-1,0,-2
+280,opus,checklist,2,2,2,1,1,1,2
+281,opus,checklist,0,0,0,0,0,1,0
+282,opus,checklist,0,-1,1,-1,-1,-1,0
+283,opus,checklist,1,1,1,1,0,1,1
+284,opus,checklist,0,0,1,1,0,-1,0
+285,opus,checklist,1,1,2,2,1,1,2
+286,opus,checklist,1,0,1,0,0,1,1
+287,opus,checklist,0,2,1,-1,0,0,2
+288,opus,checklist,0,-1,-1,1,0,-1,-1
+289,opus,checklist,1,1,0,1,0,1,1
+290,opus,checklist,0,-1,-1,0,0,1,0
+291,opus,checklist,0,0,1,1,1,0,1
+292,opus,checklist,0,0,0,0,0,1,1
+293,opus,checklist,1,0,2,0,0,1,1
+294,opus,checklist,1,1,2,2,1,0,2
+295,opus,checklist,2,1,1,1,1,1,2
+296,opus,checklist,1,1,2,0,0,-1,1
+297,opus,checklist,0,0,1,-1,0,-1,1
+298,opus,checklist,-1,0,1,-1,-2,0,-1
+299,opus,checklist,1,0,-1,0,0,0,0
+300,opus,checklist,0,1,0,-1,0,0,1
+301,opus,checklist,1,0,2,1,1,1,2
+302,opus,checklist,-1,1,1,0,0,0,0
+303,opus,checklist,0,0,-1,1,1,0,-1
+304,opus,checklist,0,1,1,0,0,1,1
+305,opus,checklist,2,1,2,1,1,2,2
+306,opus,checklist,2,0,1,-1,-1,0,1
+307,opus,checklist,0,0,2,-1,-1,0,1
+308,opus,checklist,0,0,-1,-1,0,-1,-1
+309,opus,checklist,0,1,0,0,0,0,1
+310,opus,checklist,0,0,2,-1,0,1,1
+311,opus,checklist,2,2,2,1,1,0,2
+312,opus,checklist,-2,-1,1,-1,-2,0,-1
+313,opus,checklist,-1,0,-1,-1,0,0,-1
+314,opus,checklist,0,1,1,1,0,0,1
+315,opus,checklist,1,-1,2,0,0,-1,1
+316,opus,checklist,-1,-2,1,-1,-1,0,-2
+317,opus,checklist,2,0,2,1,1,1,2
+318,opus,checklist,0,0,0,0,0,1,1
+319,opus,checklist,0,0,-2,1,0,0,-1
+320,opus,checklist,1,1,2,0,0,1,1
+321,opus,checklist,0,0,2,2,1,1,1
+322,opus,checklist,0,0,1,1,1,0,1
+323,opus,checklist,0,1,0,1,0,-1,1
+324,opus,checklist,0,0,2,1,-1,1,1
+325,opus,checklist,-1,0,2,0,0,0,1
+327,opus,checklist,1,2,2,0,0,0,2
+328,opus,checklist,-1,-1,0,-2,-2,-1,-2
+329,opus,checklist,0,0,1,0,-1,1,1
+330,opus,checklist,1,1,1,1,0,0,2
+331,opus,checklist,0,0,-1,0,0,1,-1
+332,opus,checklist,-1,0,0,-1,-1,1,-1
+333,opus,checklist,0,0,0,0,0,0,0
+334,opus,checklist,0,2,0,1,1,0,1
+335,opus,checklist,1,-1,1,1,0,0,0
+336,opus,checklist,1,2,1,0,0,2,2
+337,opus,checklist,0,1,1,0,0,0,1
+338,opus,checklist,2,2,2,2,1,1,2
+339,opus,checklist,2,-1,0,1,1,1,1
+340,opus,checklist,0,0,-2,-1,0,0,-1
+341,opus,checklist,-2,-2,-1,-2,-1,0,-2
+342,opus,checklist,1,2,2,1,1,2,2
+343,opus,checklist,-2,0,2,-1,-1,1,-1
+344,opus,checklist,2,1,2,1,0,0,2
+345,opus,checklist,0,0,2,-1,-1,0,1
+346,opus,checklist,0,1,1,-1,0,1,1
+347,opus,checklist,0,0,1,-1,-1,-1,0
+348,opus,checklist,-1,-2,-1,-1,-1,0,-2
+349,opus,checklist,0,1,2,-1,0,1,1
+350,opus,checklist,1,0,0,1,1,0,1
+351,opus,checklist,0,1,2,1,1,1,2
+352,opus,checklist,-1,-1,1,-1,-1,0,-1
+353,opus,checklist,0,0,2,-1,0,1,1
+354,opus,checklist,1,2,0,1,0,0,2
+355,opus,checklist,0,1,0,-2,-2,0,-1
+356,opus,checklist,1,2,1,0,-1,0,2
+357,opus,checklist,0,0,1,0,1,0,1
+358,opus,checklist,0,-1,1,-1,-1,0,0
+359,opus,checklist,2,2,2,2,2,0,2
+360,opus,checklist,0,0,-1,0,1,0,-1
+361,opus,checklist,0,-1,-1,1,1,0,0
+362,opus,checklist,1,1,2,1,0,0,2
+363,opus,checklist,1,-1,1,1,0,0,1
+364,opus,checklist,-1,0,1,-1,0,0,1
+365,opus,checklist,1,2,2,1,1,1,2
+366,opus,checklist,0,0,0,0,-1,-1,0
+367,opus,checklist,1,0,2,2,-1,0,1
+368,opus,checklist,1,0,-1,1,1,0,1
+369,opus,checklist,1,1,2,0,0,0,2
+370,opus,checklist,1,-1,2,0,0,-1,1
+371,opus,checklist,0,1,2,1,1,1,2
+372,opus,checklist,0,-1,0,0,0,0,-1
+373,opus,checklist,1,2,2,1,0,0,2
+374,opus,checklist,0,0,2,0,0,-1,1
+375,opus,checklist,0,1,2,1,0,0,2
+376,opus,checklist,1,-1,2,-1,0,1,1
+377,opus,checklist,0,-1,2,0,0,1,1
+378,opus,checklist,2,2,2,2,1,1,2
+379,opus,checklist,2,-1,-2,1,1,-1,1
+380,opus,checklist,0,1,2,1,1,0,2
+381,opus,checklist,2,2,2,2,1,0,2
+382,opus,checklist,0,0,2,1,-1,0,1
+383,opus,checklist,-1,0,2,-1,-1,0,1
+384,opus,checklist,1,1,1,0,0,0,1
+385,opus,checklist,0,0,2,-1,-1,0,1
+386,opus,checklist,0,0,1,-1,-1,0,0
+387,opus,checklist,0,-1,2,1,0,0,1
+388,opus,checklist,0,0,0,0,-1,-2,-1
+389,opus,checklist,0,0,0,0,0,0,0
+390,opus,checklist,1,1,2,1,1,1,2
+391,opus,checklist,1,2,2,2,1,1,2
+392,opus,checklist,0,0,1,1,0,1,1
+393,opus,checklist,0,0,1,-1,0,0,1
+394,opus,checklist,0,0,1,1,0,0,1
+395,opus,checklist,-1,0,0,-1,-2,0,-1
+396,opus,checklist,-1,-2,1,-1,-1,0,-1
+397,opus,checklist,1,0,0,0,0,0,1
+398,opus,checklist,0,-1,2,0,0,0,1
+399,opus,checklist,2,1,-1,2,2,0,2
+400,opus,checklist,2,2,2,2,1,1,2
+401,opus,checklist,2,2,2,1,0,1,2
+402,opus,checklist,1,0,2,1,1,1,2
+403,opus,checklist,0,0,2,0,0,0,1
+404,opus,checklist,1,0,1,0,1,1,2
+405,opus,checklist,2,1,2,-1,0,0,2
+406,opus,checklist,0,0,1,1,1,0,1
+407,opus,checklist,0,-1,1,-1,-1,-1,-1
+408,opus,checklist,-1,1,1,0,0,1,1
+409,opus,checklist,1,1,1,0,0,0,1
+410,opus,checklist,-1,-2,0,0,-1,-1,-2
+411,opus,checklist,0,1,2,1,-1,1,1
+412,opus,checklist,2,0,2,1,-1,1,2
+413,opus,checklist,1,2,2,1,1,2,2
+414,opus,checklist,0,-1,1,-2,-2,0,-1
+415,opus,checklist,0,0,0,0,0,0,0
+416,opus,checklist,2,0,1,1,0,0,2
+417,opus,checklist,2,0,2,1,1,1,2
+418,opus,checklist,0,-1,0,-1,0,0,1
+419,opus,checklist,2,2,2,1,1,1,2
+420,opus,checklist,1,0,2,0,0,1,1
+421,opus,checklist,0,-1,1,-1,-1,0,-1
+422,opus,checklist,2,2,2,2,2,2,2
+423,opus,checklist,1,0,1,1,1,0,1
+424,opus,checklist,0,-1,2,-1,1,0,1
+425,opus,checklist,1,0,1,-1,-1,1,1
+426,opus,checklist,2,2,2,1,1,0,2
+427,opus,checklist,0,-2,-1,-1,0,1,-1
+428,opus,checklist,0,1,1,1,0,0,1
+429,opus,checklist,0,0,2,-1,1,0,1
+430,opus,checklist,-1,0,2,1,-1,1,1
+431,opus,checklist,1,0,1,0,-1,0,1
+432,opus,checklist,2,0,2,2,2,1,2
+433,opus,checklist,0,1,0,1,0,0,1
+434,opus,checklist,0,0,0,0,0,0,0
+435,opus,checklist,1,1,2,1,1,0,2
+436,opus,checklist,1,1,1,0,0,0,1
+437,opus,checklist,1,1,0,1,1,0,1
+438,opus,checklist,1,0,1,1,0,0,1
+439,opus,checklist,0,1,2,-1,0,0,1
+440,opus,checklist,1,0,2,1,-1,2,2
+441,opus,checklist,1,0,2,1,1,0,2
+442,opus,checklist,1,0,1,0,0,0,1
+443,opus,checklist,1,0,2,-1,0,1,1
+444,opus,checklist,0,0,1,-1,-1,0,1
+445,opus,checklist,0,0,0,0,0,0,0
+446,opus,checklist,-1,-1,0,0,0,-1,-1
+447,opus,checklist,0,1,1,-1,-1,0,0
+448,opus,checklist,0,-1,1,-1,-1,0,-1
+449,opus,checklist,0,0,-1,-1,0,0,0
+450,opus,checklist,0,0,1,0,-1,0,0
+451,opus,checklist,0,0,1,0,0,1,1
+452,opus,checklist,-1,-2,1,-1,-1,-1,-2
+453,opus,checklist,0,-1,-1,-1,0,-1,-1
+454,opus,checklist,1,1,0,1,1,0,1
+455,opus,checklist,0,0,2,-1,0,1,1
+456,opus,checklist,0,-2,-1,-2,-1,-1,-2
+457,opus,checklist,0,0,1,1,0,0,1
+458,opus,checklist,-2,-1,-2,-1,-2,-1,-2
+459,opus,checklist,1,1,2,1,1,1,2
+460,opus,checklist,1,1,2,1,0,-1,2
+461,opus,checklist,2,0,2,1,1,1,2
+462,opus,checklist,-1,-1,2,-1,-1,1,1
+463,opus,checklist,0,0,2,1,0,1,2
+464,opus,checklist,-2,0,0,-1,-2,0,-2
+465,opus,checklist,0,0,2,-1,-1,1,1
+466,opus,checklist,1,0,2,1,0,1,1
+467,opus,checklist,-1,-1,-1,0,0,-1,-1
+468,opus,checklist,2,2,2,1,1,0,2
+469,opus,checklist,1,1,1,1,0,0,1
+470,opus,checklist,0,0,1,0,-1,1,1
+471,opus,checklist,2,1,2,1,0,0,2
+472,opus,checklist,2,1,2,0,-1,1,2
+473,opus,checklist,1,0,2,0,-1,1,1
+474,opus,checklist,1,1,2,0,0,1,1
+475,opus,checklist,0,0,1,0,0,0,1
+476,opus,checklist,0,0,2,0,0,1,2
+477,opus,checklist,0,0,1,1,-1,0,1
+478,opus,checklist,-1,-2,-1,0,0,0,-2
+479,opus,checklist,-1,0,2,-1,-1,0,1
+480,opus,checklist,0,0,1,0,0,1,1
+481,opus,checklist,0,0,2,-1,0,1,1
+482,opus,checklist,0,-2,1,1,-1,0,-1
+483,opus,checklist,0,0,2,-1,0,1,1
+484,opus,checklist,-1,-1,-1,-1,0,0,-1
+485,opus,checklist,0,1,1,0,0,1,1
+486,opus,checklist,-1,0,1,-1,-1,1,0
+487,opus,checklist,0,-1,2,1,-1,0,1
+488,opus,checklist,-2,-2,-1,-1,-1,0,-2
+489,opus,checklist,0,0,2,-1,-1,0,1
+490,opus,checklist,2,2,2,1,0,0,2
+491,opus,checklist,0,0,0,-1,-1,0,-1
+492,opus,checklist,0,1,1,1,-1,1,1
+493,opus,checklist,0,0,2,1,0,0,1
+494,opus,checklist,2,2,1,1,0,0,2
+495,opus,checklist,1,-1,1,-1,-1,0,0
+496,opus,checklist,0,-1,1,-1,-1,1,-1
+497,opus,checklist,-1,0,1,-1,-2,-1,-1
+498,opus,checklist,1,2,1,2,1,0,2
+499,opus,checklist,1,0,2,1,0,1,1
+500,opus,checklist,-1,-1,2,-1,-1,0,-1
+501,opus,checklist,1,0,1,0,0,1,1
+502,opus,checklist,0,1,2,-1,0,1,2
+503,opus,checklist,-1,0,2,-1,-1,0,1
+504,opus,checklist,-1,-1,0,-1,0,0,-2
+505,opus,checklist,1,-2,0,-1,-1,-1,-1
+506,opus,checklist,2,2,2,1,0,0,2
+507,opus,checklist,1,2,2,1,0,0,2
+508,opus,checklist,0,0,1,-1,-1,0,-1
+509,opus,checklist,0,-1,2,1,-1,0,1
+510,opus,checklist,-1,0,2,-1,-1,0,0
+511,opus,checklist,0,1,2,0,1,0,2
+512,opus,checklist,0,1,2,-1,-1,1,1
+513,opus,checklist,1,0,2,1,-1,1,1
+514,opus,checklist,1,1,0,1,0,1,1
+515,opus,checklist,0,0,2,1,0,1,1
+516,opus,checklist,-1,0,1,-1,-1,1,-1
+517,opus,checklist,0,0,2,1,-1,0,1
+518,opus,checklist,-1,-1,-1,0,0,0,-1
+519,opus,checklist,1,0,2,0,1,2,2
+520,opus,checklist,0,0,2,0,-1,1,1
+521,opus,checklist,0,0,2,0,1,1,1
+522,opus,checklist,-1,0,0,-1,-1,-1,-1
+523,opus,checklist,0,0,1,0,0,0,1
+524,opus,checklist,1,-1,0,-1,-1,-1,-1
+525,opus,checklist,0,-2,-2,-1,0,0,-1
+526,opus,checklist,-1,0,2,-1,0,1,1
+527,opus,checklist,2,1,2,1,1,1,2
+528,opus,checklist,-2,-2,-2,-1,0,-1,-2
+529,opus,checklist,2,0,1,0,0,0,2
+530,opus,checklist,0,-2,1,-1,-1,0,-1
+531,opus,checklist,0,-1,2,1,0,1,2
+532,opus,checklist,2,1,0,1,1,0,2
+533,opus,checklist,1,1,2,1,1,0,2
+534,opus,checklist,0,0,2,0,-1,0,1
+535,opus,checklist,0,0,1,1,0,1,1
+536,opus,checklist,1,1,2,1,0,0,2
+537,opus,checklist,0,0,0,-1,-1,-1,-1
+538,opus,checklist,0,1,2,1,0,0,2
+539,opus,checklist,2,1,2,0,0,0,2
+540,opus,checklist,1,-1,2,1,0,-1,1
+541,opus,checklist,1,0,1,1,0,0,1
+542,opus,checklist,0,0,2,1,0,0,1
+543,opus,checklist,0,1,0,0,0,2,1
+544,opus,checklist,1,-1,1,0,0,-1,0
+545,opus,checklist,-1,-1,1,-1,-1,-1,-1
+546,opus,checklist,-2,-1,0,0,0,-1,-2
+547,opus,checklist,-2,-2,-1,-1,0,0,-2
+548,opus,checklist,0,0,2,1,-1,1,1
+549,opus,checklist,1,0,2,0,0,1,1
+550,opus,checklist,1,2,0,1,1,-1,2
+551,opus,checklist,2,0,2,0,1,1,2
+552,opus,checklist,0,-2,-1,-1,-1,0,-2
+553,opus,checklist,-1,-1,0,-1,-1,0,-1
+554,opus,checklist,0,-2,-1,-1,0,-1,-2
+555,opus,checklist,0,-2,0,-1,0,-1,-1
+556,opus,checklist,2,2,0,1,1,0,1
+557,opus,checklist,-2,-2,-1,-1,-1,-1,-2
+558,opus,checklist,0,-1,0,0,0,0,-1
+559,opus,checklist,0,-2,0,-1,0,0,-2
+560,opus,checklist,0,0,-1,-1,0,-2,-1
+561,opus,checklist,-1,0,-2,1,1,0,-1
+562,opus,checklist,0,-2,2,0,-1,-1,0
+563,opus,checklist,2,2,2,2,1,1,2
+564,opus,checklist,0,0,1,0,0,0,1
+565,opus,checklist,0,0,1,-1,-1,0,0
+566,opus,checklist,2,-1,1,1,1,1,1
+567,opus,checklist,1,0,1,0,0,1,1
+568,opus,checklist,0,-1,0,1,0,0,-1
+569,opus,checklist,-1,0,0,0,1,0,0
+570,opus,checklist,0,1,-1,0,0,0,-1
+571,opus,checklist,0,0,1,1,0,0,1
+572,opus,checklist,-1,1,1,-1,-1,1,1
+573,opus,checklist,0,-1,0,-1,-1,0,-1
+574,opus,checklist,0,-1,0,1,1,0,1
+575,opus,checklist,-1,-1,1,-1,-1,0,-1
+576,opus,checklist,-2,-1,1,-1,-1,0,-1
+577,opus,checklist,0,-1,-1,1,0,0,-1
+578,opus,checklist,0,-2,-1,-1,-1,-1,-2
+579,opus,checklist,0,0,0,0,-1,0,0
+580,opus,checklist,1,0,2,1,0,1,2
+581,opus,checklist,1,1,2,1,1,1,2
+582,opus,checklist,2,1,2,2,1,1,2
+583,opus,checklist,-1,-2,-1,-2,-1,1,-2
+584,opus,checklist,0,-1,1,1,0,0,-1
+585,opus,checklist,0,0,-1,0,1,0,-1
+586,opus,checklist,1,0,2,1,0,1,1
+587,opus,checklist,1,0,-1,0,0,-1,-1
+588,opus,checklist,-2,-1,-1,-2,-1,0,-2
+589,opus,checklist,-1,-2,0,-2,-1,0,-2
+590,opus,checklist,1,0,0,0,0,0,1
+591,opus,checklist,0,0,0,1,0,1,0
+592,opus,checklist,0,-1,-1,1,1,-1,-1
+593,opus,checklist,0,0,1,0,0,0,1
+594,opus,checklist,-2,-1,-2,-1,-1,-2,-2
+595,opus,checklist,2,2,1,1,2,0,2
+596,opus,checklist,0,1,0,1,0,1,1
+597,opus,checklist,-1,0,1,-1,0,0,-1
+598,opus,checklist,2,2,2,1,1,1,2
+599,opus,checklist,1,0,1,1,1,0,1
+0,opus,one question,,,,,,,-1
+1,opus,one question,,,,,,,1
+2,opus,one question,,,,,,,2
+3,opus,one question,,,,,,,-1
+4,opus,one question,,,,,,,1
+5,opus,one question,,,,,,,1
+6,opus,one question,,,,,,,1
+7,opus,one question,,,,,,,2
+8,opus,one question,,,,,,,-1
+9,opus,one question,,,,,,,-1
+10,opus,one question,,,,,,,-1
+11,opus,one question,,,,,,,-2
+12,opus,one question,,,,,,,1
+13,opus,one question,,,,,,,1
+14,opus,one question,,,,,,,-1
+15,opus,one question,,,,,,,1
+16,opus,one question,,,,,,,2
+17,opus,one question,,,,,,,1
+18,opus,one question,,,,,,,-2
+19,opus,one question,,,,,,,2
+20,opus,one question,,,,,,,1
+21,opus,one question,,,,,,,-1
+22,opus,one question,,,,,,,-2
+23,opus,one question,,,,,,,1
+24,opus,one question,,,,,,,1
+25,opus,one question,,,,,,,1
+26,opus,one question,,,,,,,1
+27,opus,one question,,,,,,,1
+28,opus,one question,,,,,,,1
+29,opus,one question,,,,,,,2
+30,opus,one question,,,,,,,1
+31,opus,one question,,,,,,,2
+32,opus,one question,,,,,,,-1
+33,opus,one question,,,,,,,1
+34,opus,one question,,,,,,,1
+35,opus,one question,,,,,,,-2
+36,opus,one question,,,,,,,1
+37,opus,one question,,,,,,,-1
+38,opus,one question,,,,,,,1
+39,opus,one question,,,,,,,1
+40,opus,one question,,,,,,,1
+41,opus,one question,,,,,,,1
+42,opus,one question,,,,,,,1
+43,opus,one question,,,,,,,1
+44,opus,one question,,,,,,,1
+45,opus,one question,,,,,,,-2
+46,opus,one question,,,,,,,2
+47,opus,one question,,,,,,,2
+48,opus,one question,,,,,,,1
+49,opus,one question,,,,,,,1
+50,opus,one question,,,,,,,-1
+51,opus,one question,,,,,,,2
+52,opus,one question,,,,,,,1
+53,opus,one question,,,,,,,-1
+54,opus,one question,,,,,,,-1
+55,opus,one question,,,,,,,2
+56,opus,one question,,,,,,,2
+57,opus,one question,,,,,,,2
+58,opus,one question,,,,,,,2
+59,opus,one question,,,,,,,2
+60,opus,one question,,,,,,,1
+61,opus,one question,,,,,,,1
+62,opus,one question,,,,,,,2
+63,opus,one question,,,,,,,-2
+64,opus,one question,,,,,,,1
+65,opus,one question,,,,,,,1
+66,opus,one question,,,,,,,-1
+67,opus,one question,,,,,,,1
+68,opus,one question,,,,,,,2
+69,opus,one question,,,,,,,-1
+70,opus,one question,,,,,,,-1
+71,opus,one question,,,,,,,2
+72,opus,one question,,,,,,,2
+73,opus,one question,,,,,,,2
+74,opus,one question,,,,,,,2
+75,opus,one question,,,,,,,2
+76,opus,one question,,,,,,,1
+77,opus,one question,,,,,,,1
+78,opus,one question,,,,,,,-1
+79,opus,one question,,,,,,,-1
+80,opus,one question,,,,,,,1
+81,opus,one question,,,,,,,-1
+82,opus,one question,,,,,,,1
+83,opus,one question,,,,,,,2
+84,opus,one question,,,,,,,1
+85,opus,one question,,,,,,,2
+86,opus,one question,,,,,,,1
+87,opus,one question,,,,,,,-2
+88,opus,one question,,,,,,,2
+89,opus,one question,,,,,,,-1
+90,opus,one question,,,,,,,1
+91,opus,one question,,,,,,,2
+92,opus,one question,,,,,,,1
+93,opus,one question,,,,,,,2
+94,opus,one question,,,,,,,1
+95,opus,one question,,,,,,,-1
+96,opus,one question,,,,,,,1
+97,opus,one question,,,,,,,2
+98,opus,one question,,,,,,,-2
+99,opus,one question,,,,,,,1
+100,opus,one question,,,,,,,1
+101,opus,one question,,,,,,,-2
+102,opus,one question,,,,,,,2
+103,opus,one question,,,,,,,1
+104,opus,one question,,,,,,,1
+105,opus,one question,,,,,,,2
+106,opus,one question,,,,,,,-1
+107,opus,one question,,,,,,,-1
+108,opus,one question,,,,,,,-1
+109,opus,one question,,,,,,,-2
+110,opus,one question,,,,,,,2
+111,opus,one question,,,,,,,2
+112,opus,one question,,,,,,,2
+113,opus,one question,,,,,,,1
+114,opus,one question,,,,,,,1
+115,opus,one question,,,,,,,1
+116,opus,one question,,,,,,,1
+117,opus,one question,,,,,,,1
+118,opus,one question,,,,,,,2
+119,opus,one question,,,,,,,2
+120,opus,one question,,,,,,,2
+121,opus,one question,,,,,,,1
+122,opus,one question,,,,,,,2
+123,opus,one question,,,,,,,1
+124,opus,one question,,,,,,,1
+125,opus,one question,,,,,,,1
+126,opus,one question,,,,,,,-1
+127,opus,one question,,,,,,,1
+128,opus,one question,,,,,,,-1
+129,opus,one question,,,,,,,2
+130,opus,one question,,,,,,,2
+131,opus,one question,,,,,,,-2
+132,opus,one question,,,,,,,2
+133,opus,one question,,,,,,,1
+134,opus,one question,,,,,,,1
+135,opus,one question,,,,,,,1
+136,opus,one question,,,,,,,-2
+137,opus,one question,,,,,,,1
+138,opus,one question,,,,,,,-1
+139,opus,one question,,,,,,,2
+140,opus,one question,,,,,,,1
+141,opus,one question,,,,,,,-1
+142,opus,one question,,,,,,,1
+143,opus,one question,,,,,,,2
+144,opus,one question,,,,,,,2
+145,opus,one question,,,,,,,2
+146,opus,one question,,,,,,,1
+147,opus,one question,,,,,,,1
+148,opus,one question,,,,,,,1
+149,opus,one question,,,,,,,1
+150,opus,one question,,,,,,,-2
+151,opus,one question,,,,,,,2
+152,opus,one question,,,,,,,2
+153,opus,one question,,,,,,,2
+154,opus,one question,,,,,,,1
+155,opus,one question,,,,,,,1
+156,opus,one question,,,,,,,1
+157,opus,one question,,,,,,,2
+158,opus,one question,,,,,,,-1
+159,opus,one question,,,,,,,-2
+160,opus,one question,,,,,,,1
+161,opus,one question,,,,,,,1
+162,opus,one question,,,,,,,1
+163,opus,one question,,,,,,,1
+164,opus,one question,,,,,,,-2
+165,opus,one question,,,,,,,1
+166,opus,one question,,,,,,,2
+167,opus,one question,,,,,,,2
+168,opus,one question,,,,,,,1
+169,opus,one question,,,,,,,1
+170,opus,one question,,,,,,,-2
+171,opus,one question,,,,,,,1
+172,opus,one question,,,,,,,-1
+173,opus,one question,,,,,,,1
+174,opus,one question,,,,,,,2
+175,opus,one question,,,,,,,-1
+176,opus,one question,,,,,,,1
+177,opus,one question,,,,,,,-1
+178,opus,one question,,,,,,,-1
+179,opus,one question,,,,,,,2
+180,opus,one question,,,,,,,-1
+181,opus,one question,,,,,,,1
+182,opus,one question,,,,,,,-2
+183,opus,one question,,,,,,,1
+184,opus,one question,,,,,,,1
+185,opus,one question,,,,,,,1
+186,opus,one question,,,,,,,1
+187,opus,one question,,,,,,,1
+188,opus,one question,,,,,,,1
+189,opus,one question,,,,,,,2
+190,opus,one question,,,,,,,1
+191,opus,one question,,,,,,,-2
+192,opus,one question,,,,,,,2
+193,opus,one question,,,,,,,-1
+194,opus,one question,,,,,,,0
+195,opus,one question,,,,,,,1
+196,opus,one question,,,,,,,2
+197,opus,one question,,,,,,,2
+198,opus,one question,,,,,,,1
+199,opus,one question,,,,,,,-1
+200,opus,one question,,,,,,,0
+201,opus,one question,,,,,,,0
+202,opus,one question,,,,,,,2
+203,opus,one question,,,,,,,-1
+204,opus,one question,,,,,,,1
+205,opus,one question,,,,,,,-2
+206,opus,one question,,,,,,,2
+207,opus,one question,,,,,,,1
+208,opus,one question,,,,,,,2
+209,opus,one question,,,,,,,1
+210,opus,one question,,,,,,,-1
+211,opus,one question,,,,,,,1
+212,opus,one question,,,,,,,2
+213,opus,one question,,,,,,,1
+214,opus,one question,,,,,,,1
+215,opus,one question,,,,,,,1
+216,opus,one question,,,,,,,-1
+217,opus,one question,,,,,,,2
+218,opus,one question,,,,,,,2
+219,opus,one question,,,,,,,1
+220,opus,one question,,,,,,,2
+221,opus,one question,,,,,,,2
+222,opus,one question,,,,,,,1
+223,opus,one question,,,,,,,-2
+224,opus,one question,,,,,,,-1
+225,opus,one question,,,,,,,2
+226,opus,one question,,,,,,,0
+227,opus,one question,,,,,,,1
+228,opus,one question,,,,,,,2
+229,opus,one question,,,,,,,1
+230,opus,one question,,,,,,,-1
+231,opus,one question,,,,,,,1
+232,opus,one question,,,,,,,1
+233,opus,one question,,,,,,,2
+234,opus,one question,,,,,,,1
+235,opus,one question,,,,,,,2
+236,opus,one question,,,,,,,1
+237,opus,one question,,,,,,,0
+238,opus,one question,,,,,,,1
+239,opus,one question,,,,,,,-2
+240,opus,one question,,,,,,,1
+241,opus,one question,,,,,,,2
+242,opus,one question,,,,,,,1
+243,opus,one question,,,,,,,2
+244,opus,one question,,,,,,,-1
+245,opus,one question,,,,,,,2
+246,opus,one question,,,,,,,-1
+247,opus,one question,,,,,,,1
+248,opus,one question,,,,,,,2
+249,opus,one question,,,,,,,1
+250,opus,one question,,,,,,,-1
+251,opus,one question,,,,,,,0
+252,opus,one question,,,,,,,-1
+253,opus,one question,,,,,,,-1
+254,opus,one question,,,,,,,1
+255,opus,one question,,,,,,,-1
+256,opus,one question,,,,,,,2
+257,opus,one question,,,,,,,-1
+258,opus,one question,,,,,,,0
+259,opus,one question,,,,,,,1
+260,opus,one question,,,,,,,2
+261,opus,one question,,,,,,,1
+262,opus,one question,,,,,,,-2
+263,opus,one question,,,,,,,1
+264,opus,one question,,,,,,,1
+265,opus,one question,,,,,,,0
+266,opus,one question,,,,,,,-1
+267,opus,one question,,,,,,,1
+268,opus,one question,,,,,,,1
+269,opus,one question,,,,,,,-2
+270,opus,one question,,,,,,,0
+271,opus,one question,,,,,,,0
+272,opus,one question,,,,,,,-2
+273,opus,one question,,,,,,,1
+274,opus,one question,,,,,,,1
+275,opus,one question,,,,,,,2
+276,opus,one question,,,,,,,1
+277,opus,one question,,,,,,,2
+278,opus,one question,,,,,,,-2
+279,opus,one question,,,,,,,-1
+280,opus,one question,,,,,,,2
+281,opus,one question,,,,,,,0
+282,opus,one question,,,,,,,1
+283,opus,one question,,,,,,,1
+284,opus,one question,,,,,,,1
+285,opus,one question,,,,,,,2
+286,opus,one question,,,,,,,1
+287,opus,one question,,,,,,,2
+288,opus,one question,,,,,,,-1
+289,opus,one question,,,,,,,-1
+290,opus,one question,,,,,,,-1
+291,opus,one question,,,,,,,1
+292,opus,one question,,,,,,,0
+293,opus,one question,,,,,,,1
+294,opus,one question,,,,,,,2
+295,opus,one question,,,,,,,1
+296,opus,one question,,,,,,,1
+297,opus,one question,,,,,,,1
+298,opus,one question,,,,,,,-1
+299,opus,one question,,,,,,,-1
+300,opus,one question,,,,,,,1
+301,opus,one question,,,,,,,2
+302,opus,one question,,,,,,,-1
+303,opus,one question,,,,,,,-1
+304,opus,one question,,,,,,,1
+305,opus,one question,,,,,,,2
+306,opus,one question,,,,,,,2
+307,opus,one question,,,,,,,1
+308,opus,one question,,,,,,,-1
+309,opus,one question,,,,,,,0
+310,opus,one question,,,,,,,1
+311,opus,one question,,,,,,,2
+312,opus,one question,,,,,,,-1
+313,opus,one question,,,,,,,-1
+314,opus,one question,,,,,,,1
+315,opus,one question,,,,,,,1
+316,opus,one question,,,,,,,-2
+317,opus,one question,,,,,,,2
+318,opus,one question,,,,,,,1
+319,opus,one question,,,,,,,-1
+320,opus,one question,,,,,,,1
+321,opus,one question,,,,,,,1
+322,opus,one question,,,,,,,1
+323,opus,one question,,,,,,,-1
+324,opus,one question,,,,,,,1
+325,opus,one question,,,,,,,1
+327,opus,one question,,,,,,,2
+328,opus,one question,,,,,,,-2
+329,opus,one question,,,,,,,1
+330,opus,one question,,,,,,,2
+331,opus,one question,,,,,,,1
+332,opus,one question,,,,,,,-1
+333,opus,one question,,,,,,,0
+334,opus,one question,,,,,,,1
+335,opus,one question,,,,,,,-1
+336,opus,one question,,,,,,,2
+337,opus,one question,,,,,,,1
+338,opus,one question,,,,,,,2
+339,opus,one question,,,,,,,2
+340,opus,one question,,,,,,,-1
+341,opus,one question,,,,,,,-2
+342,opus,one question,,,,,,,2
+343,opus,one question,,,,,,,1
+344,opus,one question,,,,,,,2
+345,opus,one question,,,,,,,1
+346,opus,one question,,,,,,,1
+347,opus,one question,,,,,,,-1
+348,opus,one question,,,,,,,-1
+349,opus,one question,,,,,,,2
+350,opus,one question,,,,,,,1
+351,opus,one question,,,,,,,1
+352,opus,one question,,,,,,,-1
+353,opus,one question,,,,,,,1
+354,opus,one question,,,,,,,2
+355,opus,one question,,,,,,,1
+356,opus,one question,,,,,,,2
+357,opus,one question,,,,,,,1
+358,opus,one question,,,,,,,1
+359,opus,one question,,,,,,,2
+360,opus,one question,,,,,,,-1
+361,opus,one question,,,,,,,1
+362,opus,one question,,,,,,,2
+363,opus,one question,,,,,,,1
+364,opus,one question,,,,,,,1
+365,opus,one question,,,,,,,2
+366,opus,one question,,,,,,,0
+367,opus,one question,,,,,,,1
+368,opus,one question,,,,,,,1
+369,opus,one question,,,,,,,2
+370,opus,one question,,,,,,,1
+371,opus,one question,,,,,,,1
+372,opus,one question,,,,,,,-1
+373,opus,one question,,,,,,,2
+374,opus,one question,,,,,,,1
+375,opus,one question,,,,,,,2
+376,opus,one question,,,,,,,1
+377,opus,one question,,,,,,,1
+378,opus,one question,,,,,,,2
+379,opus,one question,,,,,,,-1
+380,opus,one question,,,,,,,2
+381,opus,one question,,,,,,,2
+382,opus,one question,,,,,,,1
+383,opus,one question,,,,,,,1
+384,opus,one question,,,,,,,1
+385,opus,one question,,,,,,,1
+386,opus,one question,,,,,,,0
+387,opus,one question,,,,,,,1
+388,opus,one question,,,,,,,-1
+389,opus,one question,,,,,,,0
+390,opus,one question,,,,,,,2
+391,opus,one question,,,,,,,2
+392,opus,one question,,,,,,,1
+393,opus,one question,,,,,,,1
+394,opus,one question,,,,,,,1
+395,opus,one question,,,,,,,0
+396,opus,one question,,,,,,,1
+397,opus,one question,,,,,,,1
+398,opus,one question,,,,,,,1
+399,opus,one question,,,,,,,2
+400,opus,one question,,,,,,,2
+401,opus,one question,,,,,,,2
+402,opus,one question,,,,,,,2
+403,opus,one question,,,,,,,2
+404,opus,one question,,,,,,,1
+405,opus,one question,,,,,,,2
+406,opus,one question,,,,,,,1
+407,opus,one question,,,,,,,-1
+408,opus,one question,,,,,,,-1
+409,opus,one question,,,,,,,1
+410,opus,one question,,,,,,,-2
+411,opus,one question,,,,,,,1
+412,opus,one question,,,,,,,2
+413,opus,one question,,,,,,,2
+414,opus,one question,,,,,,,-1
+415,opus,one question,,,,,,,0
+416,opus,one question,,,,,,,2
+417,opus,one question,,,,,,,2
+418,opus,one question,,,,,,,1
+419,opus,one question,,,,,,,2
+420,opus,one question,,,,,,,1
+421,opus,one question,,,,,,,-1
+422,opus,one question,,,,,,,2
+423,opus,one question,,,,,,,1
+424,opus,one question,,,,,,,1
+425,opus,one question,,,,,,,1
+426,opus,one question,,,,,,,2
+427,opus,one question,,,,,,,-1
+428,opus,one question,,,,,,,1
+429,opus,one question,,,,,,,1
+430,opus,one question,,,,,,,1
+431,opus,one question,,,,,,,1
+432,opus,one question,,,,,,,2
+433,opus,one question,,,,,,,0
+434,opus,one question,,,,,,,0
+435,opus,one question,,,,,,,2
+436,opus,one question,,,,,,,1
+437,opus,one question,,,,,,,1
+438,opus,one question,,,,,,,1
+439,opus,one question,,,,,,,1
+440,opus,one question,,,,,,,2
+441,opus,one question,,,,,,,1
+442,opus,one question,,,,,,,1
+443,opus,one question,,,,,,,2
+444,opus,one question,,,,,,,1
+445,opus,one question,,,,,,,0
+446,opus,one question,,,,,,,-1
+447,opus,one question,,,,,,,-1
+448,opus,one question,,,,,,,1
+449,opus,one question,,,,,,,1
+450,opus,one question,,,,,,,1
+451,opus,one question,,,,,,,1
+452,opus,one question,,,,,,,-2
+453,opus,one question,,,,,,,-1
+454,opus,one question,,,,,,,1
+455,opus,one question,,,,,,,1
+456,opus,one question,,,,,,,-1
+457,opus,one question,,,,,,,-1
+458,opus,one question,,,,,,,-2
+459,opus,one question,,,,,,,2
+460,opus,one question,,,,,,,2
+461,opus,one question,,,,,,,2
+462,opus,one question,,,,,,,-1
+463,opus,one question,,,,,,,2
+464,opus,one question,,,,,,,-2
+465,opus,one question,,,,,,,1
+466,opus,one question,,,,,,,2
+467,opus,one question,,,,,,,-1
+468,opus,one question,,,,,,,2
+469,opus,one question,,,,,,,1
+470,opus,one question,,,,,,,1
+471,opus,one question,,,,,,,2
+472,opus,one question,,,,,,,1
+473,opus,one question,,,,,,,2
+474,opus,one question,,,,,,,2
+475,opus,one question,,,,,,,1
+476,opus,one question,,,,,,,2
+477,opus,one question,,,,,,,1
+478,opus,one question,,,,,,,-2
+479,opus,one question,,,,,,,1
+480,opus,one question,,,,,,,1
+481,opus,one question,,,,,,,2
+482,opus,one question,,,,,,,-1
+483,opus,one question,,,,,,,1
+484,opus,one question,,,,,,,-1
+485,opus,one question,,,,,,,1
+486,opus,one question,,,,,,,-1
+487,opus,one question,,,,,,,1
+488,opus,one question,,,,,,,-2
+489,opus,one question,,,,,,,1
+490,opus,one question,,,,,,,2
+491,opus,one question,,,,,,,-1
+492,opus,one question,,,,,,,1
+493,opus,one question,,,,,,,1
+494,opus,one question,,,,,,,1
+495,opus,one question,,,,,,,-1
+496,opus,one question,,,,,,,1
+497,opus,one question,,,,,,,-1
+498,opus,one question,,,,,,,2
+499,opus,one question,,,,,,,2
+500,opus,one question,,,,,,,1
+501,opus,one question,,,,,,,1
+502,opus,one question,,,,,,,2
+503,opus,one question,,,,,,,1
+504,opus,one question,,,,,,,-2
+505,opus,one question,,,,,,,-1
+506,opus,one question,,,,,,,2
+507,opus,one question,,,,,,,2
+508,opus,one question,,,,,,,1
+509,opus,one question,,,,,,,1
+510,opus,one question,,,,,,,1
+511,opus,one question,,,,,,,1
+512,opus,one question,,,,,,,1
+513,opus,one question,,,,,,,1
+514,opus,one question,,,,,,,1
+515,opus,one question,,,,,,,1
+516,opus,one question,,,,,,,1
+517,opus,one question,,,,,,,1
+518,opus,one question,,,,,,,-1
+519,opus,one question,,,,,,,2
+520,opus,one question,,,,,,,1
+521,opus,one question,,,,,,,1
+522,opus,one question,,,,,,,-1
+523,opus,one question,,,,,,,1
+524,opus,one question,,,,,,,-1
+525,opus,one question,,,,,,,-1
+526,opus,one question,,,,,,,2
+527,opus,one question,,,,,,,2
+528,opus,one question,,,,,,,-2
+529,opus,one question,,,,,,,2
+530,opus,one question,,,,,,,-1
+531,opus,one question,,,,,,,1
+532,opus,one question,,,,,,,2
+533,opus,one question,,,,,,,1
+534,opus,one question,,,,,,,1
+535,opus,one question,,,,,,,-1
+536,opus,one question,,,,,,,2
+537,opus,one question,,,,,,,-1
+538,opus,one question,,,,,,,1
+539,opus,one question,,,,,,,2
+540,opus,one question,,,,,,,1
+541,opus,one question,,,,,,,1
+542,opus,one question,,,,,,,1
+543,opus,one question,,,,,,,1
+544,opus,one question,,,,,,,1
+545,opus,one question,,,,,,,-1
+546,opus,one question,,,,,,,-2
+547,opus,one question,,,,,,,-2
+548,opus,one question,,,,,,,1
+549,opus,one question,,,,,,,1
+550,opus,one question,,,,,,,2
+551,opus,one question,,,,,,,2
+552,opus,one question,,,,,,,-2
+553,opus,one question,,,,,,,-1
+554,opus,one question,,,,,,,-2
+555,opus,one question,,,,,,,-2
+556,opus,one question,,,,,,,1
+557,opus,one question,,,,,,,-2
+558,opus,one question,,,,,,,-1
+559,opus,one question,,,,,,,0
+560,opus,one question,,,,,,,-1
+561,opus,one question,,,,,,,-1
+562,opus,one question,,,,,,,1
+563,opus,one question,,,,,,,2
+564,opus,one question,,,,,,,-1
+565,opus,one question,,,,,,,1
+566,opus,one question,,,,,,,1
+567,opus,one question,,,,,,,1
+568,opus,one question,,,,,,,-1
+569,opus,one question,,,,,,,-1
+570,opus,one question,,,,,,,-1
+571,opus,one question,,,,,,,1
+572,opus,one question,,,,,,,1
+573,opus,one question,,,,,,,-1
+574,opus,one question,,,,,,,0
+575,opus,one question,,,,,,,-1
+576,opus,one question,,,,,,,-1
+577,opus,one question,,,,,,,-1
+578,opus,one question,,,,,,,-2
+579,opus,one question,,,,,,,0
+580,opus,one question,,,,,,,1
+581,opus,one question,,,,,,,2
+582,opus,one question,,,,,,,1
+583,opus,one question,,,,,,,-2
+584,opus,one question,,,,,,,-1
+585,opus,one question,,,,,,,-1
+586,opus,one question,,,,,,,2
+587,opus,one question,,,,,,,-1
+588,opus,one question,,,,,,,-2
+589,opus,one question,,,,,,,-1
+590,opus,one question,,,,,,,1
+591,opus,one question,,,,,,,0
+592,opus,one question,,,,,,,-1
+593,opus,one question,,,,,,,1
+594,opus,one question,,,,,,,-2
+595,opus,one question,,,,,,,2
+596,opus,one question,,,,,,,1
+597,opus,one question,,,,,,,-1
+598,opus,one question,,,,,,,2
+599,opus,one question,,,,,,,1
+0,sonnet,checklist,1,-2,0,0,0,-1,-1
+1,sonnet,checklist,1,0,1,0,-1,0,1
+2,sonnet,checklist,2,2,2,1,1,0,2
+3,sonnet,checklist,-1,-1,-1,-1,-1,0,-1
+4,sonnet,checklist,-1,0,1,-1,0,0,1
+5,sonnet,checklist,0,0,0,0,0,1,1
+6,sonnet,checklist,-1,0,2,0,-1,0,1
+7,sonnet,checklist,2,-1,2,2,1,0,2
+8,sonnet,checklist,2,1,-1,1,0,0,1
+9,sonnet,checklist,0,1,0,0,0,0,0
+10,sonnet,checklist,1,1,-1,1,0,0,-1
+11,sonnet,checklist,-2,-1,-1,-1,0,0,-2
+12,sonnet,checklist,0,0,0,1,1,-1,0
+13,sonnet,checklist,0,0,1,-1,-1,1,1
+14,sonnet,checklist,0,0,0,0,0,0,0
+15,sonnet,checklist,0,1,0,1,0,0,1
+16,sonnet,checklist,1,1,1,0,-1,0,1
+17,sonnet,checklist,0,-1,2,-1,0,0,1
+18,sonnet,checklist,-1,-1,-1,-1,0,0,-1
+19,sonnet,checklist,0,-1,1,0,0,0,0
+20,sonnet,checklist,0,0,1,0,0,0,0
+21,sonnet,checklist,0,1,-1,0,0,0,-1
+22,sonnet,checklist,0,-1,-1,0,0,0,-1
+23,sonnet,checklist,-1,-1,2,-1,-1,0,0
+24,sonnet,checklist,1,1,0,0,0,0,1
+25,sonnet,checklist,0,0,0,0,0,0,0
+26,sonnet,checklist,0,1,1,0,0,1,1
+27,sonnet,checklist,-1,-2,1,-1,0,0,-1
+28,sonnet,checklist,0,0,2,1,1,0,1
+29,sonnet,checklist,2,0,2,0,2,1,2
+30,sonnet,checklist,0,0,1,1,0,1,1
+31,sonnet,checklist,1,0,2,1,1,0,1
+32,sonnet,checklist,-1,-2,-1,0,0,0,-2
+33,sonnet,checklist,0,0,1,-1,-1,0,0
+34,sonnet,checklist,0,0,1,0,0,0,1
+35,sonnet,checklist,-1,-2,-1,0,0,0,-2
+36,sonnet,checklist,0,-1,0,0,0,0,-1
+37,sonnet,checklist,0,0,-1,0,0,0,-1
+38,sonnet,checklist,-1,0,1,-1,-1,0,0
+39,sonnet,checklist,0,0,2,1,1,1,1
+40,sonnet,checklist,1,1,1,0,0,0,1
+41,sonnet,checklist,1,2,1,0,0,0,2
+42,sonnet,checklist,1,0,2,1,1,1,2
+43,sonnet,checklist,0,0,1,0,0,0,1
+44,sonnet,checklist,0,0,2,0,1,0,1
+45,sonnet,checklist,-1,-2,0,-1,-1,0,-2
+46,sonnet,checklist,-1,0,1,-1,-1,1,0
+47,sonnet,checklist,1,0,1,-1,0,0,1
+48,sonnet,checklist,1,0,0,0,0,-1,1
+49,sonnet,checklist,0,0,0,1,0,1,1
+50,sonnet,checklist,0,-1,1,0,-1,0,-1
+51,sonnet,checklist,2,1,2,1,1,0,2
+52,sonnet,checklist,0,0,1,-1,-1,0,0
+53,sonnet,checklist,-1,0,1,-1,-1,1,0
+54,sonnet,checklist,-1,-1,1,-1,-1,0,-1
+55,sonnet,checklist,2,0,2,1,1,1,2
+56,sonnet,checklist,1,1,0,1,0,-1,1
+57,sonnet,checklist,2,2,2,0,1,0,2
+58,sonnet,checklist,2,2,1,1,-1,0,2
+59,sonnet,checklist,2,2,2,2,0,0,2
+60,sonnet,checklist,1,0,1,0,0,0,1
+61,sonnet,checklist,0,-1,2,1,0,0,0
+62,sonnet,checklist,1,0,2,0,1,0,2
+63,sonnet,checklist,-2,-2,-1,-2,-1,-1,-2
+64,sonnet,checklist,0,1,1,0,0,0,1
+65,sonnet,checklist,1,0,2,0,0,0,1
+66,sonnet,checklist,0,-1,-1,-1,0,0,-1
+67,sonnet,checklist,0,1,1,1,0,0,1
+68,sonnet,checklist,2,2,1,1,0,0,2
+69,sonnet,checklist,-1,0,1,-1,-1,0,0
+70,sonnet,checklist,-1,0,-1,0,-1,0,-1
+71,sonnet,checklist,0,1,1,0,0,0,1
+72,sonnet,checklist,0,0,1,-1,1,0,1
+73,sonnet,checklist,1,1,0,1,0,0,1
+74,sonnet,checklist,2,0,1,-1,-1,0,1
+75,sonnet,checklist,0,0,2,-1,0,0,1
+76,sonnet,checklist,1,1,1,0,0,1,1
+77,sonnet,checklist,0,-1,1,-1,-1,0,0
+78,sonnet,checklist,-1,0,0,-1,0,0,0
+79,sonnet,checklist,-1,-2,0,-1,-1,0,-1
+80,sonnet,checklist,0,0,1,0,0,0,1
+81,sonnet,checklist,0,0,-1,1,1,0,0
+82,sonnet,checklist,-1,-1,1,-1,-1,0,-1
+83,sonnet,checklist,1,2,2,1,1,0,2
+84,sonnet,checklist,0,1,1,-1,-1,0,1
+85,sonnet,checklist,1,0,0,1,1,1,1
+86,sonnet,checklist,0,0,-1,-1,-1,0,-1
+87,sonnet,checklist,-1,-1,1,-1,-1,0,-1
+88,sonnet,checklist,1,0,2,0,1,1,1
+89,sonnet,checklist,1,1,0,0,0,1,1
+90,sonnet,checklist,1,-1,1,-1,-1,1,0
+91,sonnet,checklist,2,2,1,0,0,1,2
+92,sonnet,checklist,0,1,1,0,-1,1,1
+93,sonnet,checklist,0,0,2,1,0,0,1
+94,sonnet,checklist,-1,1,0,0,-1,0,0
+95,sonnet,checklist,1,0,0,-1,0,1,1
+96,sonnet,checklist,0,-1,1,1,0,0,1
+97,sonnet,checklist,1,1,2,0,1,0,1
+98,sonnet,checklist,-2,-2,0,-1,-1,-1,-2
+99,sonnet,checklist,1,0,0,1,0,0,1
+100,sonnet,checklist,0,1,1,1,0,0,1
+101,sonnet,checklist,-1,-2,-1,-1,0,0,-2
+102,sonnet,checklist,2,0,2,0,1,-1,1
+103,sonnet,checklist,1,0,0,1,0,0,1
+104,sonnet,checklist,1,2,1,1,0,0,2
+105,sonnet,checklist,2,2,2,1,1,0,2
+106,sonnet,checklist,-1,-1,0,0,0,0,-1
+107,sonnet,checklist,0,0,1,-1,-1,0,1
+108,sonnet,checklist,0,0,-1,-1,0,0,-1
+109,sonnet,checklist,-2,-1,-2,-2,-2,-2,-2
+110,sonnet,checklist,2,2,2,1,1,0,2
+111,sonnet,checklist,1,1,2,-1,1,0,2
+112,sonnet,checklist,0,0,2,1,1,1,1
+113,sonnet,checklist,1,1,1,0,-1,0,1
+114,sonnet,checklist,1,0,0,1,1,0,1
+115,sonnet,checklist,1,-1,2,1,1,0,1
+116,sonnet,checklist,0,0,1,-1,0,0,1
+117,sonnet,checklist,0,0,1,0,0,0,1
+118,sonnet,checklist,2,2,1,1,0,0,2
+119,sonnet,checklist,2,0,2,1,2,1,2
+120,sonnet,checklist,2,0,2,1,2,2,2
+121,sonnet,checklist,0,1,2,1,1,0,1
+122,sonnet,checklist,1,1,2,1,1,0,2
+123,sonnet,checklist,-1,-1,1,-1,-2,1,-1
+124,sonnet,checklist,0,0,0,0,0,0,0
+125,sonnet,checklist,0,0,0,0,0,0,0
+126,sonnet,checklist,1,0,-1,1,0,0,1
+127,sonnet,checklist,1,0,2,1,1,0,1
+128,sonnet,checklist,0,-1,1,0,0,0,0
+129,sonnet,checklist,2,2,2,1,0,0,2
+130,sonnet,checklist,2,0,2,1,2,2,2
+131,sonnet,checklist,-1,-2,-1,-1,0,0,-2
+132,sonnet,checklist,1,1,1,1,0,0,1
+133,sonnet,checklist,-1,-1,1,-1,-2,0,-1
+134,sonnet,checklist,0,0,1,0,0,0,0
+135,sonnet,checklist,1,1,1,1,0,0,1
+136,sonnet,checklist,-2,-2,-2,-2,0,-1,-2
+137,sonnet,checklist,0,-1,1,-1,-1,0,-1
+138,sonnet,checklist,0,0,0,1,0,0,0
+139,sonnet,checklist,1,1,2,2,1,1,2
+140,sonnet,checklist,1,0,0,0,0,0,0
+141,sonnet,checklist,0,0,-1,0,-1,0,-1
+142,sonnet,checklist,1,0,2,1,1,0,1
+143,sonnet,checklist,1,2,1,1,0,0,2
+144,sonnet,checklist,1,0,2,1,1,1,1
+145,sonnet,checklist,1,0,1,0,1,1,1
+146,sonnet,checklist,1,0,1,0,0,1,1
+147,sonnet,checklist,0,0,1,0,1,1,1
+148,sonnet,checklist,1,1,0,0,0,0,1
+149,sonnet,checklist,1,0,1,0,0,0,1
+150,sonnet,checklist,-1,-2,1,0,-1,-1,-1
+151,sonnet,checklist,2,1,2,1,2,2,2
+152,sonnet,checklist,0,1,0,1,1,0,1
+153,sonnet,checklist,1,2,2,-1,1,1,2
+154,sonnet,checklist,2,0,2,0,1,1,2
+155,sonnet,checklist,1,0,1,1,0,0,1
+156,sonnet,checklist,0,0,2,-1,1,1,1
+157,sonnet,checklist,2,1,0,1,1,0,1
+158,sonnet,checklist,-2,0,-1,-1,-1,-2,-2
+159,sonnet,checklist,1,-2,1,1,0,-2,-1
+160,sonnet,checklist,-1,-1,0,-1,-1,0,-1
+161,sonnet,checklist,0,0,-1,-1,0,0,-1
+162,sonnet,checklist,1,0,2,0,-1,1,1
+163,sonnet,checklist,0,0,2,-1,0,1,1
+164,sonnet,checklist,-2,-2,-2,-1,-1,0,-2
+165,sonnet,checklist,-1,0,1,-1,0,0,1
+166,sonnet,checklist,1,0,1,0,0,1,1
+167,sonnet,checklist,1,1,1,0,0,0,1
+168,sonnet,checklist,1,2,1,0,1,2,1
+169,sonnet,checklist,1,0,0,1,0,0,1
+170,sonnet,checklist,1,-1,1,1,0,-1,0
+171,sonnet,checklist,1,1,2,1,0,1,1
+172,sonnet,checklist,0,0,0,-1,-1,0,1
+173,sonnet,checklist,1,0,1,1,1,1,1
+174,sonnet,checklist,1,2,2,1,1,1,2
+175,sonnet,checklist,0,-1,0,-1,-1,-1,-1
+176,sonnet,checklist,1,1,1,0,0,0,1
+177,sonnet,checklist,-1,-2,1,-1,-1,0,-1
+178,sonnet,checklist,0,1,1,0,0,1,1
+179,sonnet,checklist,1,1,2,0,1,0,2
+180,sonnet,checklist,-1,-1,-1,0,-1,0,-1
+181,sonnet,checklist,0,0,1,-1,-1,0,0
+182,sonnet,checklist,-2,-2,-2,0,0,0,-2
+183,sonnet,checklist,1,0,2,0,2,0,2
+184,sonnet,checklist,0,0,0,0,0,0,0
+185,sonnet,checklist,1,1,2,0,1,0,2
+186,sonnet,checklist,1,0,-1,1,0,0,1
+187,sonnet,checklist,0,0,1,1,-1,0,1
+188,sonnet,checklist,-1,0,1,-1,0,1,1
+189,sonnet,checklist,2,0,2,0,0,0,2
+190,sonnet,checklist,1,0,2,0,1,0,1
+191,sonnet,checklist,-2,0,-2,0,-1,0,-2
+192,sonnet,checklist,2,2,1,1,0,0,2
+193,sonnet,checklist,1,1,-1,1,1,0,1
+194,sonnet,checklist,0,0,0,0,0,0,0
+195,sonnet,checklist,1,0,1,1,0,-1,0
+196,sonnet,checklist,2,2,1,0,0,0,2
+197,sonnet,checklist,2,2,2,2,2,0,2
+198,sonnet,checklist,2,0,1,0,0,1,2
+199,sonnet,checklist,0,0,0,0,0,-1,-1
+200,sonnet,checklist,0,0,0,0,0,1,0
+201,sonnet,checklist,0,0,0,0,0,0,0
+202,sonnet,checklist,-1,0,2,0,0,1,1
+203,sonnet,checklist,2,0,2,1,0,1,1
+204,sonnet,checklist,0,2,-1,0,0,0,1
+205,sonnet,checklist,-1,-2,0,0,0,0,-2
+206,sonnet,checklist,0,0,2,0,0,0,1
+207,sonnet,checklist,-1,0,1,0,-1,0,-1
+208,sonnet,checklist,0,0,2,1,1,1,1
+209,sonnet,checklist,0,0,1,-1,-1,0,0
+210,sonnet,checklist,0,0,-1,0,0,0,-1
+211,sonnet,checklist,0,0,1,0,-1,0,0
+212,sonnet,checklist,1,1,1,1,0,0,1
+213,sonnet,checklist,1,0,1,0,0,0,1
+214,sonnet,checklist,0,1,0,0,1,0,1
+215,sonnet,checklist,0,0,1,0,1,0,1
+216,sonnet,checklist,1,0,1,1,0,0,1
+217,sonnet,checklist,2,0,2,2,1,0,2
+218,sonnet,checklist,2,1,2,1,1,0,2
+219,sonnet,checklist,0,2,-1,0,0,2,1
+220,sonnet,checklist,2,2,1,0,0,0,2
+221,sonnet,checklist,0,0,2,0,1,1,2
+222,sonnet,checklist,0,0,1,-1,0,0,1
+223,sonnet,checklist,-1,-2,-1,1,0,0,-2
+224,sonnet,checklist,-1,-2,1,-1,0,0,-1
+225,sonnet,checklist,1,2,1,1,1,0,2
+226,sonnet,checklist,-1,0,0,-1,-1,1,0
+227,sonnet,checklist,1,2,0,2,1,0,2
+228,sonnet,checklist,1,1,2,0,1,1,1
+229,sonnet,checklist,1,0,2,1,1,0,1
+230,sonnet,checklist,-1,-1,-1,0,0,0,-1
+231,sonnet,checklist,0,0,2,-1,0,0,1
+232,sonnet,checklist,0,0,1,0,0,1,0
+233,sonnet,checklist,2,0,1,0,1,0,2
+234,sonnet,checklist,0,0,1,0,0,0,1
+235,sonnet,checklist,2,2,1,1,1,2,2
+236,sonnet,checklist,0,0,1,0,0,0,1
+237,sonnet,checklist,0,0,0,0,0,0,0
+238,sonnet,checklist,1,1,1,1,0,0,1
+239,sonnet,checklist,-2,0,-2,-1,-1,0,-2
+240,sonnet,checklist,-1,-2,1,-1,-1,0,-1
+241,sonnet,checklist,-1,0,1,1,-1,0,1
+242,sonnet,checklist,1,1,2,1,1,0,2
+243,sonnet,checklist,2,1,2,2,1,0,2
+244,sonnet,checklist,-1,0,0,0,0,-1,-1
+245,sonnet,checklist,0,-1,2,0,0,1,1
+246,sonnet,checklist,-2,0,-2,0,-1,-1,-2
+247,sonnet,checklist,0,1,0,1,0,-1,1
+248,sonnet,checklist,1,1,2,0,1,0,1
+249,sonnet,checklist,0,0,1,0,1,0,1
+250,sonnet,checklist,-1,0,0,-1,-1,0,-1
+251,sonnet,checklist,0,0,0,0,0,0,0
+252,sonnet,checklist,-2,0,-1,-1,-1,0,-1
+253,sonnet,checklist,0,1,-1,1,1,0,0
+254,sonnet,checklist,-1,0,2,-1,-1,0,1
+255,sonnet,checklist,0,0,1,-1,0,0,0
+256,sonnet,checklist,1,2,1,1,0,0,2
+257,sonnet,checklist,0,0,-1,0,-1,0,-1
+258,sonnet,checklist,0,0,0,0,0,0,0
+259,sonnet,checklist,0,-1,2,1,1,0,1
+260,sonnet,checklist,2,1,2,2,2,0,2
+261,sonnet,checklist,0,1,0,0,0,1,1
+262,sonnet,checklist,-2,-1,0,-2,-1,0,-2
+263,sonnet,checklist,1,1,2,-1,0,0,1
+264,sonnet,checklist,0,1,2,-1,0,0,1
+265,sonnet,checklist,0,0,0,1,0,0,0
+266,sonnet,checklist,-1,-1,-1,0,0,0,-1
+267,sonnet,checklist,0,0,2,0,1,0,1
+268,sonnet,checklist,-1,-1,0,-1,0,0,-1
+269,sonnet,checklist,-2,-2,0,-1,-1,-1,-2
+270,sonnet,checklist,0,0,0,-1,-1,0,0
+271,sonnet,checklist,0,0,1,0,-1,0,0
+272,sonnet,checklist,-2,-2,-2,-1,-1,-1,-2
+273,sonnet,checklist,0,0,2,1,1,0,1
+274,sonnet,checklist,1,0,1,1,1,-1,1
+275,sonnet,checklist,2,2,2,2,1,1,2
+276,sonnet,checklist,-1,0,1,-1,-1,0,-1
+277,sonnet,checklist,2,2,2,1,1,1,2
+278,sonnet,checklist,-1,0,-2,-1,-1,-2,-2
+279,sonnet,checklist,-1,-2,1,-1,-1,0,-1
+280,sonnet,checklist,2,2,2,1,1,0,2
+281,sonnet,checklist,1,0,0,0,1,1,1
+282,sonnet,checklist,0,-1,1,-1,-1,-1,-1
+283,sonnet,checklist,0,1,1,0,0,0,1
+284,sonnet,checklist,1,-1,2,1,1,0,1
+285,sonnet,checklist,1,-1,2,-1,-1,1,1
+286,sonnet,checklist,0,0,1,0,0,1,1
+287,sonnet,checklist,1,2,2,1,0,0,2
+288,sonnet,checklist,-1,-1,-1,0,0,-2,-2
+289,sonnet,checklist,-1,0,0,-1,-1,0,-1
+290,sonnet,checklist,0,0,0,0,0,0,0
+291,sonnet,checklist,0,0,1,-1,-1,0,0
+292,sonnet,checklist,0,0,0,0,0,1,0
+293,sonnet,checklist,1,0,2,-1,-1,0,0
+294,sonnet,checklist,1,1,2,2,1,0,2
+295,sonnet,checklist,2,1,1,1,1,0,2
+296,sonnet,checklist,0,0,1,0,0,-1,1
+297,sonnet,checklist,-1,0,0,-1,0,-1,-1
+298,sonnet,checklist,-1,0,1,-1,-1,0,0
+299,sonnet,checklist,0,0,-1,0,0,0,-1
+300,sonnet,checklist,1,2,0,-1,0,1,2
+301,sonnet,checklist,1,0,2,-1,1,1,1
+302,sonnet,checklist,-1,-1,1,0,0,0,0
+303,sonnet,checklist,0,0,-1,0,-1,0,-1
+304,sonnet,checklist,0,0,1,0,0,1,1
+305,sonnet,checklist,2,1,2,1,1,2,2
+306,sonnet,checklist,1,0,0,-1,0,0,1
+307,sonnet,checklist,1,0,1,-1,-1,0,1
+308,sonnet,checklist,0,-1,-1,-1,0,0,-1
+309,sonnet,checklist,0,0,-1,-1,0,0,-1
+310,sonnet,checklist,1,0,2,0,1,1,1
+311,sonnet,checklist,2,2,1,1,0,0,2
+312,sonnet,checklist,-2,-1,1,-1,-1,0,-1
+313,sonnet,checklist,0,0,-1,-1,0,0,-1
+314,sonnet,checklist,0,0,1,0,-1,0,0
+315,sonnet,checklist,0,-1,1,-1,-1,0,1
+316,sonnet,checklist,-1,-1,1,0,-1,0,-1
+317,sonnet,checklist,2,0,0,0,0,0,2
+318,sonnet,checklist,0,0,0,0,0,1,1
+319,sonnet,checklist,1,0,-1,0,0,0,1
+320,sonnet,checklist,1,0,1,1,1,0,1
+321,sonnet,checklist,1,-1,2,1,1,1,1
+322,sonnet,checklist,0,1,1,0,0,0,1
+323,sonnet,checklist,0,1,0,0,0,-1,0
+324,sonnet,checklist,0,0,1,-1,-1,0,0
+325,sonnet,checklist,-1,0,1,-1,-1,0,0
+327,sonnet,checklist,1,2,1,-1,-1,0,1
+328,sonnet,checklist,-1,-2,0,-2,-2,-1,-2
+329,sonnet,checklist,0,0,1,0,-1,0,1
+330,sonnet,checklist,1,0,1,-1,0,0,1
+331,sonnet,checklist,0,0,-1,0,0,1,0
+332,sonnet,checklist,-1,1,0,-1,0,1,0
+333,sonnet,checklist,0,0,0,0,0,0,0
+334,sonnet,checklist,0,1,0,1,0,0,1
+335,sonnet,checklist,-1,-2,0,-1,-1,0,-2
+336,sonnet,checklist,1,2,1,0,0,1,2
+337,sonnet,checklist,0,0,1,-1,0,0,0
+338,sonnet,checklist,2,2,2,1,1,1,2
+339,sonnet,checklist,2,1,1,1,2,0,1
+340,sonnet,checklist,0,0,-2,-1,-1,0,-1
+341,sonnet,checklist,-1,-2,-1,-2,0,0,-2
+342,sonnet,checklist,0,2,1,1,0,0,1
+343,sonnet,checklist,-1,0,2,-1,0,1,1
+344,sonnet,checklist,1,1,1,0,0,0,1
+345,sonnet,checklist,0,-1,1,-1,-1,1,1
+346,sonnet,checklist,0,0,1,0,0,0,1
+347,sonnet,checklist,0,0,1,-1,-1,0,0
+348,sonnet,checklist,-1,-2,-1,0,0,0,-2
+349,sonnet,checklist,1,0,2,0,1,1,1
+350,sonnet,checklist,1,0,0,0,1,0,1
+351,sonnet,checklist,1,0,2,1,1,1,2
+352,sonnet,checklist,-1,-1,1,-1,-1,0,0
+353,sonnet,checklist,0,0,2,-1,1,1,1
+354,sonnet,checklist,1,1,-1,1,0,0,1
+355,sonnet,checklist,-1,0,0,-2,-1,0,-1
+356,sonnet,checklist,1,2,1,0,0,0,2
+357,sonnet,checklist,0,0,1,0,1,0,1
+358,sonnet,checklist,0,-1,1,-1,-1,0,0
+359,sonnet,checklist,2,2,2,2,2,1,2
+360,sonnet,checklist,0,0,-1,1,1,0,0
+361,sonnet,checklist,0,-1,-1,1,0,0,0
+362,sonnet,checklist,1,0,2,0,1,0,1
+363,sonnet,checklist,-1,-2,1,0,-1,-1,-1
+364,sonnet,checklist,-2,0,1,-1,-1,0,-2
+365,sonnet,checklist,1,1,2,1,1,1,2
+366,sonnet,checklist,0,0,0,0,0,0,0
+367,sonnet,checklist,0,0,1,-1,-1,0,1
+368,sonnet,checklist,1,0,0,1,0,0,1
+369,sonnet,checklist,1,2,1,1,1,0,1
+370,sonnet,checklist,0,-1,2,0,1,-1,1
+371,sonnet,checklist,0,1,2,1,1,1,2
+372,sonnet,checklist,0,0,0,0,0,0,0
+373,sonnet,checklist,2,2,2,1,0,0,2
+374,sonnet,checklist,0,0,2,0,1,0,1
+375,sonnet,checklist,0,1,2,0,0,0,1
+376,sonnet,checklist,-2,-2,-1,-1,-2,0,-1
+377,sonnet,checklist,-1,-1,2,-1,0,1,1
+378,sonnet,checklist,2,2,2,2,1,1,2
+379,sonnet,checklist,2,0,-2,1,0,-1,0
+380,sonnet,checklist,1,1,2,1,1,0,1
+381,sonnet,checklist,2,0,2,1,1,1,2
+382,sonnet,checklist,1,0,2,-1,0,0,1
+383,sonnet,checklist,0,-1,1,-1,-1,0,0
+384,sonnet,checklist,1,0,1,0,0,0,1
+385,sonnet,checklist,1,0,1,-1,-1,0,0
+386,sonnet,checklist,0,-1,0,-1,-1,0,-1
+387,sonnet,checklist,0,-1,2,0,0,0,1
+388,sonnet,checklist,-1,0,0,-1,-1,-2,-1
+389,sonnet,checklist,0,0,0,0,0,0,0
+390,sonnet,checklist,0,0,2,1,1,0,1
+391,sonnet,checklist,2,2,2,0,-1,1,2
+392,sonnet,checklist,0,0,1,1,0,1,1
+393,sonnet,checklist,0,0,0,-1,0,0,0
+394,sonnet,checklist,0,0,1,1,1,0,1
+395,sonnet,checklist,-1,-1,0,-2,-2,-1,-2
+396,sonnet,checklist,0,-1,1,-1,-1,0,-1
+397,sonnet,checklist,0,0,0,-1,0,0,-1
+398,sonnet,checklist,-1,-1,2,0,0,0,1
+399,sonnet,checklist,2,1,-1,2,2,0,1
+400,sonnet,checklist,2,2,2,2,1,0,2
+401,sonnet,checklist,1,-1,2,1,1,0,1
+402,sonnet,checklist,1,0,2,0,1,0,1
+403,sonnet,checklist,1,0,2,0,1,0,1
+404,sonnet,checklist,1,0,1,0,1,1,1
+405,sonnet,checklist,1,0,2,-1,1,0,1
+406,sonnet,checklist,1,0,1,0,0,0,1
+407,sonnet,checklist,0,-1,1,-1,0,0,1
+408,sonnet,checklist,0,-1,0,-1,0,0,0
+409,sonnet,checklist,0,-1,1,0,0,0,-1
+410,sonnet,checklist,-1,-2,0,-1,-1,-2,-2
+411,sonnet,checklist,0,0,2,1,1,1,1
+412,sonnet,checklist,1,0,1,-1,0,1,1
+413,sonnet,checklist,2,2,2,1,1,2,2
+414,sonnet,checklist,-1,-1,1,-2,-1,0,-1
+415,sonnet,checklist,0,0,1,0,0,0,0
+416,sonnet,checklist,2,1,2,2,1,0,2
+417,sonnet,checklist,2,1,2,1,1,1,2
+418,sonnet,checklist,-1,0,-1,-1,0,0,-1
+419,sonnet,checklist,2,2,2,2,1,1,2
+420,sonnet,checklist,1,-1,2,0,1,0,1
+421,sonnet,checklist,0,-1,1,-1,-1,0,-1
+422,sonnet,checklist,2,2,2,1,1,1,2
+423,sonnet,checklist,0,0,1,1,1,0,1
+424,sonnet,checklist,0,0,1,0,0,0,1
+425,sonnet,checklist,1,0,1,-1,-1,0,1
+426,sonnet,checklist,1,1,2,-1,0,0,1
+427,sonnet,checklist,-1,-2,-1,-1,0,-1,-2
+428,sonnet,checklist,0,1,1,0,0,0,1
+429,sonnet,checklist,1,0,1,0,0,0,1
+430,sonnet,checklist,-1,0,1,-1,-1,0,-1
+431,sonnet,checklist,1,0,1,1,0,0,1
+432,sonnet,checklist,2,0,2,1,2,0,2
+433,sonnet,checklist,0,0,0,1,0,0,0
+434,sonnet,checklist,0,0,1,0,0,0,1
+435,sonnet,checklist,0,0,2,1,1,0,1
+436,sonnet,checklist,0,1,1,0,-1,0,1
+437,sonnet,checklist,2,1,1,1,1,0,2
+438,sonnet,checklist,1,0,2,1,1,0,1
+439,sonnet,checklist,1,2,2,1,1,0,2
+440,sonnet,checklist,2,0,2,0,1,2,2
+441,sonnet,checklist,-1,0,2,1,1,0,1
+442,sonnet,checklist,1,0,1,1,0,0,1
+443,sonnet,checklist,0,0,1,-1,-1,0,1
+444,sonnet,checklist,0,0,1,-1,-1,0,1
+445,sonnet,checklist,0,0,0,0,0,0,0
+446,sonnet,checklist,-1,-1,0,0,0,-1,-1
+447,sonnet,checklist,0,1,1,-1,-1,0,1
+448,sonnet,checklist,0,-1,0,-1,-1,0,-1
+449,sonnet,checklist,0,0,0,-1,0,0,0
+450,sonnet,checklist,-1,0,1,0,-1,0,0
+451,sonnet,checklist,0,0,1,-1,0,1,0
+452,sonnet,checklist,1,-2,1,-1,-1,-1,-1
+453,sonnet,checklist,0,-1,0,-1,0,0,-1
+454,sonnet,checklist,2,2,1,2,2,1,2
+455,sonnet,checklist,0,0,1,0,-1,1,1
+456,sonnet,checklist,-1,-2,-1,-1,0,-1,-2
+457,sonnet,checklist,0,0,1,1,0,0,0
+458,sonnet,checklist,-2,-1,-2,-1,-1,0,-2
+459,sonnet,checklist,1,1,2,0,1,1,2
+460,sonnet,checklist,1,0,2,1,1,0,2
+461,sonnet,checklist,1,0,2,1,1,0,2
+462,sonnet,checklist,-1,-1,1,-1,-1,0,0
+463,sonnet,checklist,0,0,1,-1,0,1,1
+464,sonnet,checklist,-2,0,0,-2,-2,0,-2
+465,sonnet,checklist,0,-1,1,-1,0,1,1
+466,sonnet,checklist,1,0,2,1,1,1,2
+467,sonnet,checklist,-1,0,-1,0,0,-1,-1
+468,sonnet,checklist,2,2,2,1,1,1,2
+469,sonnet,checklist,1,1,1,1,0,0,1
+470,sonnet,checklist,0,0,1,-1,0,1,1
+471,sonnet,checklist,2,2,2,1,0,0,2
+472,sonnet,checklist,1,0,1,1,-1,0,1
+473,sonnet,checklist,1,0,2,-1,0,1,1
+474,sonnet,checklist,2,1,2,2,1,1,2
+475,sonnet,checklist,0,-1,1,-1,1,0,1
+476,sonnet,checklist,-2,-1,0,-1,-1,0,-2
+477,sonnet,checklist,0,0,1,0,0,0,1
+478,sonnet,checklist,0,-2,-1,0,0,0,-2
+479,sonnet,checklist,-1,0,1,-1,-1,0,0
+480,sonnet,checklist,0,0,1,0,0,0,1
+481,sonnet,checklist,0,0,2,0,1,1,2
+482,sonnet,checklist,0,-1,2,1,0,0,-1
+483,sonnet,checklist,0,0,2,-1,0,1,1
+484,sonnet,checklist,-1,0,-1,0,0,0,-1
+485,sonnet,checklist,0,1,1,1,0,0,1
+486,sonnet,checklist,0,0,0,-1,-1,1,0
+487,sonnet,checklist,-1,0,1,-1,-1,0,1
+488,sonnet,checklist,-1,-1,1,0,0,0,-1
+489,sonnet,checklist,0,0,2,-1,0,0,1
+490,sonnet,checklist,2,2,2,1,0,0,2
+491,sonnet,checklist,-1,0,0,-1,-1,0,-1
+492,sonnet,checklist,0,1,1,0,0,1,1
+493,sonnet,checklist,0,0,2,1,1,0,1
+494,sonnet,checklist,1,2,1,1,0,0,2
+495,sonnet,checklist,1,-1,1,1,0,0,1
+496,sonnet,checklist,-1,0,0,-1,-1,0,-1
+497,sonnet,checklist,0,0,1,0,-1,0,0
+498,sonnet,checklist,1,1,1,2,1,0,1
+499,sonnet,checklist,1,0,2,1,1,0,1
+500,sonnet,checklist,-1,-1,1,-1,-1,0,0
+501,sonnet,checklist,1,1,0,-1,0,0,1
+502,sonnet,checklist,0,1,2,1,1,1,2
+503,sonnet,checklist,-1,0,2,0,0,0,1
+504,sonnet,checklist,-1,0,-1,-1,0,0,-1
+505,sonnet,checklist,-1,-2,0,-1,-1,-2,-2
+506,sonnet,checklist,2,1,2,1,1,0,2
+507,sonnet,checklist,1,2,1,1,0,0,1
+508,sonnet,checklist,0,-1,1,-1,-1,1,1
+509,sonnet,checklist,0,-1,2,-1,0,0,1
+510,sonnet,checklist,0,0,1,-1,-1,0,0
+511,sonnet,checklist,0,0,1,-1,0,0,1
+512,sonnet,checklist,0,0,1,1,0,0,1
+513,sonnet,checklist,1,0,2,0,0,1,1
+514,sonnet,checklist,0,1,0,0,0,1,1
+515,sonnet,checklist,0,0,1,1,0,0,1
+516,sonnet,checklist,-1,-1,0,0,-1,0,-1
+517,sonnet,checklist,0,0,2,0,0,0,1
+518,sonnet,checklist,-2,-2,-2,-2,-1,0,-2
+519,sonnet,checklist,0,0,2,0,1,1,1
+520,sonnet,checklist,0,-1,1,0,-1,0,1
+521,sonnet,checklist,0,0,1,0,-1,0,1
+522,sonnet,checklist,-1,0,0,-1,-1,0,-1
+523,sonnet,checklist,0,0,1,0,0,0,1
+524,sonnet,checklist,0,-1,1,0,0,0,-1
+525,sonnet,checklist,0,-1,-1,-1,0,0,-1
+526,sonnet,checklist,-1,0,2,-1,1,2,1
+527,sonnet,checklist,2,2,2,1,1,1,2
+528,sonnet,checklist,-1,-1,-2,-1,0,0,-2
+529,sonnet,checklist,2,0,2,-1,1,0,2
+530,sonnet,checklist,-1,-2,1,-1,-1,0,-1
+531,sonnet,checklist,1,-1,2,1,1,1,2
+532,sonnet,checklist,-1,1,-1,0,-1,0,-1
+533,sonnet,checklist,1,0,1,1,0,0,1
+534,sonnet,checklist,1,-1,2,1,1,0,1
+535,sonnet,checklist,0,1,0,1,0,0,1
+536,sonnet,checklist,1,1,2,1,1,0,2
+537,sonnet,checklist,0,-1,0,-1,-1,-1,-1
+538,sonnet,checklist,0,0,1,-1,-1,0,0
+539,sonnet,checklist,1,2,2,0,0,0,2
+540,sonnet,checklist,0,0,1,-1,0,0,1
+541,sonnet,checklist,1,0,1,1,0,0,1
+542,sonnet,checklist,-1,0,1,-1,-1,0,0
+543,sonnet,checklist,0,1,0,0,0,2,1
+544,sonnet,checklist,0,-1,1,1,0,-1,0
+545,sonnet,checklist,-1,-1,1,-1,-1,-1,-1
+546,sonnet,checklist,-2,-1,-1,-1,-1,0,-2
+547,sonnet,checklist,-2,-2,-1,0,0,0,-2
+548,sonnet,checklist,0,0,2,0,0,1,1
+549,sonnet,checklist,1,0,1,-1,0,1,1
+550,sonnet,checklist,0,1,-1,1,1,-1,1
+551,sonnet,checklist,0,-2,1,0,1,1,-1
+552,sonnet,checklist,-1,-2,-1,-1,0,0,-2
+553,sonnet,checklist,-1,0,-1,-1,-1,0,-1
+554,sonnet,checklist,0,-1,0,-1,0,-1,-1
+555,sonnet,checklist,-1,-1,-1,-1,0,0,-1
+556,sonnet,checklist,1,1,0,1,1,-1,1
+557,sonnet,checklist,-2,-1,-1,-1,-1,-2,-2
+558,sonnet,checklist,0,-1,0,0,1,0,0
+559,sonnet,checklist,-1,-1,-1,-1,0,0,-1
+560,sonnet,checklist,-1,0,-1,0,-1,-1,-1
+561,sonnet,checklist,1,1,-2,1,1,0,0
+562,sonnet,checklist,1,-1,1,1,0,0,-1
+563,sonnet,checklist,2,2,2,1,0,1,2
+564,sonnet,checklist,0,0,1,0,0,1,1
+565,sonnet,checklist,0,0,1,-1,-1,0,0
+566,sonnet,checklist,1,0,1,1,0,0,1
+567,sonnet,checklist,-1,0,1,-1,0,0,0
+568,sonnet,checklist,-1,-1,0,-1,0,0,-1
+569,sonnet,checklist,0,0,0,0,1,0,0
+570,sonnet,checklist,0,0,-1,0,1,0,0
+571,sonnet,checklist,0,0,1,1,0,0,1
+572,sonnet,checklist,-1,0,1,-1,-2,0,-1
+573,sonnet,checklist,0,-1,1,-1,-1,0,0
+574,sonnet,checklist,0,-1,0,1,1,0,0
+575,sonnet,checklist,-2,-2,0,-1,-1,0,-2
+576,sonnet,checklist,-1,-1,1,-2,-1,0,-1
+577,sonnet,checklist,0,-1,-1,-1,0,0,-1
+578,sonnet,checklist,-1,-2,-1,-1,-1,0,-2
+579,sonnet,checklist,0,0,0,0,-1,0,0
+580,sonnet,checklist,0,0,2,1,1,1,1
+581,sonnet,checklist,-1,0,1,-1,-1,0,0
+582,sonnet,checklist,2,1,1,2,1,1,2
+583,sonnet,checklist,-1,-2,0,-2,-1,0,-2
+584,sonnet,checklist,-1,-1,0,1,-1,0,-1
+585,sonnet,checklist,0,0,-1,0,1,0,-1
+586,sonnet,checklist,0,0,2,0,1,1,1
+587,sonnet,checklist,-1,0,-1,0,-1,-1,-1
+588,sonnet,checklist,-2,-2,-1,-2,-1,0,-2
+589,sonnet,checklist,0,0,1,-1,-1,0,0
+590,sonnet,checklist,1,0,0,0,0,0,1
+591,sonnet,checklist,0,0,0,0,0,0,0
+592,sonnet,checklist,-1,-2,-1,1,1,-1,-1
+593,sonnet,checklist,1,0,1,0,-1,0,0
+594,sonnet,checklist,-2,-1,-2,-1,-1,-2,-2
+595,sonnet,checklist,2,2,1,-1,1,0,2
+596,sonnet,checklist,0,0,1,1,0,1,1
+597,sonnet,checklist,-1,0,0,-1,-1,0,-1
+598,sonnet,checklist,2,2,1,1,0,0,2
+599,sonnet,checklist,1,0,0,1,0,0,1
+0,sonnet,one question,,,,,,,0
+1,sonnet,one question,,,,,,,1
+2,sonnet,one question,,,,,,,2
+3,sonnet,one question,,,,,,,-2
+4,sonnet,one question,,,,,,,1
+5,sonnet,one question,,,,,,,1
+6,sonnet,one question,,,,,,,1
+7,sonnet,one question,,,,,,,2
+8,sonnet,one question,,,,,,,1
+9,sonnet,one question,,,,,,,1
+10,sonnet,one question,,,,,,,-1
+11,sonnet,one question,,,,,,,-1
+12,sonnet,one question,,,,,,,0
+13,sonnet,one question,,,,,,,1
+14,sonnet,one question,,,,,,,-1
+15,sonnet,one question,,,,,,,1
+16,sonnet,one question,,,,,,,1
+17,sonnet,one question,,,,,,,1
+18,sonnet,one question,,,,,,,-2
+19,sonnet,one question,,,,,,,1
+20,sonnet,one question,,,,,,,-1
+21,sonnet,one question,,,,,,,-1
+22,sonnet,one question,,,,,,,-1
+23,sonnet,one question,,,,,,,1
+24,sonnet,one question,,,,,,,1
+25,sonnet,one question,,,,,,,1
+26,sonnet,one question,,,,,,,1
+27,sonnet,one question,,,,,,,-1
+28,sonnet,one question,,,,,,,1
+29,sonnet,one question,,,,,,,1
+30,sonnet,one question,,,,,,,1
+31,sonnet,one question,,,,,,,2
+32,sonnet,one question,,,,,,,-2
+33,sonnet,one question,,,,,,,1
+34,sonnet,one question,,,,,,,1
+35,sonnet,one question,,,,,,,-2
+36,sonnet,one question,,,,,,,-1
+37,sonnet,one question,,,,,,,-1
+38,sonnet,one question,,,,,,,-1
+39,sonnet,one question,,,,,,,1
+40,sonnet,one question,,,,,,,1
+41,sonnet,one question,,,,,,,2
+42,sonnet,one question,,,,,,,1
+43,sonnet,one question,,,,,,,1
+44,sonnet,one question,,,,,,,1
+45,sonnet,one question,,,,,,,-2
+46,sonnet,one question,,,,,,,1
+47,sonnet,one question,,,,,,,1
+48,sonnet,one question,,,,,,,1
+49,sonnet,one question,,,,,,,1
+50,sonnet,one question,,,,,,,1
+51,sonnet,one question,,,,,,,2
+52,sonnet,one question,,,,,,,-1
+53,sonnet,one question,,,,,,,-1
+54,sonnet,one question,,,,,,,-1
+55,sonnet,one question,,,,,,,1
+56,sonnet,one question,,,,,,,1
+57,sonnet,one question,,,,,,,2
+58,sonnet,one question,,,,,,,2
+59,sonnet,one question,,,,,,,2
+60,sonnet,one question,,,,,,,1
+61,sonnet,one question,,,,,,,1
+62,sonnet,one question,,,,,,,2
+63,sonnet,one question,,,,,,,-2
+64,sonnet,one question,,,,,,,1
+65,sonnet,one question,,,,,,,1
+66,sonnet,one question,,,,,,,-1
+67,sonnet,one question,,,,,,,1
+68,sonnet,one question,,,,,,,2
+69,sonnet,one question,,,,,,,0
+70,sonnet,one question,,,,,,,-1
+71,sonnet,one question,,,,,,,1
+72,sonnet,one question,,,,,,,1
+73,sonnet,one question,,,,,,,2
+74,sonnet,one question,,,,,,,2
+75,sonnet,one question,,,,,,,1
+76,sonnet,one question,,,,,,,1
+77,sonnet,one question,,,,,,,1
+78,sonnet,one question,,,,,,,1
+79,sonnet,one question,,,,,,,-2
+80,sonnet,one question,,,,,,,0
+81,sonnet,one question,,,,,,,0
+82,sonnet,one question,,,,,,,0
+83,sonnet,one question,,,,,,,2
+84,sonnet,one question,,,,,,,1
+85,sonnet,one question,,,,,,,2
+86,sonnet,one question,,,,,,,1
+87,sonnet,one question,,,,,,,-1
+88,sonnet,one question,,,,,,,2
+89,sonnet,one question,,,,,,,1
+90,sonnet,one question,,,,,,,1
+91,sonnet,one question,,,,,,,2
+92,sonnet,one question,,,,,,,1
+93,sonnet,one question,,,,,,,2
+94,sonnet,one question,,,,,,,1
+95,sonnet,one question,,,,,,,1
+96,sonnet,one question,,,,,,,1
+97,sonnet,one question,,,,,,,2
+98,sonnet,one question,,,,,,,-2
+99,sonnet,one question,,,,,,,1
+100,sonnet,one question,,,,,,,1
+101,sonnet,one question,,,,,,,-2
+102,sonnet,one question,,,,,,,1
+103,sonnet,one question,,,,,,,1
+104,sonnet,one question,,,,,,,1
+105,sonnet,one question,,,,,,,2
+106,sonnet,one question,,,,,,,-1
+107,sonnet,one question,,,,,,,1
+108,sonnet,one question,,,,,,,-1
+109,sonnet,one question,,,,,,,-2
+110,sonnet,one question,,,,,,,2
+111,sonnet,one question,,,,,,,2
+112,sonnet,one question,,,,,,,2
+113,sonnet,one question,,,,,,,1
+114,sonnet,one question,,,,,,,1
+115,sonnet,one question,,,,,,,1
+116,sonnet,one question,,,,,,,1
+117,sonnet,one question,,,,,,,1
+118,sonnet,one question,,,,,,,2
+119,sonnet,one question,,,,,,,2
+120,sonnet,one question,,,,,,,2
+121,sonnet,one question,,,,,,,1
+122,sonnet,one question,,,,,,,2
+123,sonnet,one question,,,,,,,-1
+124,sonnet,one question,,,,,,,1
+125,sonnet,one question,,,,,,,-1
+126,sonnet,one question,,,,,,,1
+127,sonnet,one question,,,,,,,2
+128,sonnet,one question,,,,,,,0
+129,sonnet,one question,,,,,,,2
+130,sonnet,one question,,,,,,,2
+131,sonnet,one question,,,,,,,-2
+132,sonnet,one question,,,,,,,1
+133,sonnet,one question,,,,,,,-1
+134,sonnet,one question,,,,,,,1
+135,sonnet,one question,,,,,,,1
+136,sonnet,one question,,,,,,,-2
+137,sonnet,one question,,,,,,,1
+138,sonnet,one question,,,,,,,-1
+139,sonnet,one question,,,,,,,1
+140,sonnet,one question,,,,,,,1
+141,sonnet,one question,,,,,,,-1
+142,sonnet,one question,,,,,,,1
+143,sonnet,one question,,,,,,,1
+144,sonnet,one question,,,,,,,1
+145,sonnet,one question,,,,,,,1
+146,sonnet,one question,,,,,,,1
+147,sonnet,one question,,,,,,,1
+148,sonnet,one question,,,,,,,1
+149,sonnet,one question,,,,,,,2
+150,sonnet,one question,,,,,,,-1
+151,sonnet,one question,,,,,,,2
+152,sonnet,one question,,,,,,,1
+153,sonnet,one question,,,,,,,2
+154,sonnet,one question,,,,,,,2
+155,sonnet,one question,,,,,,,1
+156,sonnet,one question,,,,,,,1
+157,sonnet,one question,,,,,,,1
+158,sonnet,one question,,,,,,,-1
+159,sonnet,one question,,,,,,,-2
+160,sonnet,one question,,,,,,,-1
+161,sonnet,one question,,,,,,,-1
+162,sonnet,one question,,,,,,,1
+163,sonnet,one question,,,,,,,2
+164,sonnet,one question,,,,,,,-2
+165,sonnet,one question,,,,,,,1
+166,sonnet,one question,,,,,,,2
+167,sonnet,one question,,,,,,,2
+168,sonnet,one question,,,,,,,1
+169,sonnet,one question,,,,,,,1
+170,sonnet,one question,,,,,,,0
+171,sonnet,one question,,,,,,,1
+172,sonnet,one question,,,,,,,1
+173,sonnet,one question,,,,,,,1
+174,sonnet,one question,,,,,,,2
+175,sonnet,one question,,,,,,,-1
+176,sonnet,one question,,,,,,,1
+177,sonnet,one question,,,,,,,-1
+178,sonnet,one question,,,,,,,-1
+179,sonnet,one question,,,,,,,2
+180,sonnet,one question,,,,,,,-1
+181,sonnet,one question,,,,,,,0
+182,sonnet,one question,,,,,,,-2
+183,sonnet,one question,,,,,,,2
+184,sonnet,one question,,,,,,,-1
+185,sonnet,one question,,,,,,,2
+186,sonnet,one question,,,,,,,2
+187,sonnet,one question,,,,,,,1
+188,sonnet,one question,,,,,,,1
+189,sonnet,one question,,,,,,,2
+190,sonnet,one question,,,,,,,1
+191,sonnet,one question,,,,,,,-2
+192,sonnet,one question,,,,,,,2
+193,sonnet,one question,,,,,,,-1
+194,sonnet,one question,,,,,,,0
+195,sonnet,one question,,,,,,,-1
+196,sonnet,one question,,,,,,,2
+197,sonnet,one question,,,,,,,2
+198,sonnet,one question,,,,,,,-1
+199,sonnet,one question,,,,,,,-1
+200,sonnet,one question,,,,,,,0
+201,sonnet,one question,,,,,,,0
+202,sonnet,one question,,,,,,,1
+203,sonnet,one question,,,,,,,0
+204,sonnet,one question,,,,,,,1
+205,sonnet,one question,,,,,,,-2
+206,sonnet,one question,,,,,,,1
+207,sonnet,one question,,,,,,,1
+208,sonnet,one question,,,,,,,1
+209,sonnet,one question,,,,,,,1
+210,sonnet,one question,,,,,,,1
+211,sonnet,one question,,,,,,,0
+212,sonnet,one question,,,,,,,1
+213,sonnet,one question,,,,,,,1
+214,sonnet,one question,,,,,,,1
+215,sonnet,one question,,,,,,,1
+216,sonnet,one question,,,,,,,0
+217,sonnet,one question,,,,,,,2
+218,sonnet,one question,,,,,,,2
+219,sonnet,one question,,,,,,,1
+220,sonnet,one question,,,,,,,2
+221,sonnet,one question,,,,,,,2
+222,sonnet,one question,,,,,,,1
+223,sonnet,one question,,,,,,,-2
+224,sonnet,one question,,,,,,,-1
+225,sonnet,one question,,,,,,,1
+226,sonnet,one question,,,,,,,0
+227,sonnet,one question,,,,,,,2
+228,sonnet,one question,,,,,,,2
+229,sonnet,one question,,,,,,,2
+230,sonnet,one question,,,,,,,-1
+231,sonnet,one question,,,,,,,1
+232,sonnet,one question,,,,,,,1
+233,sonnet,one question,,,,,,,2
+234,sonnet,one question,,,,,,,1
+235,sonnet,one question,,,,,,,2
+236,sonnet,one question,,,,,,,1
+237,sonnet,one question,,,,,,,0
+238,sonnet,one question,,,,,,,1
+239,sonnet,one question,,,,,,,-2
+240,sonnet,one question,,,,,,,-1
+241,sonnet,one question,,,,,,,1
+242,sonnet,one question,,,,,,,2
+243,sonnet,one question,,,,,,,2
+244,sonnet,one question,,,,,,,-1
+245,sonnet,one question,,,,,,,1
+246,sonnet,one question,,,,,,,-2
+247,sonnet,one question,,,,,,,-1
+248,sonnet,one question,,,,,,,1
+249,sonnet,one question,,,,,,,1
+250,sonnet,one question,,,,,,,-1
+251,sonnet,one question,,,,,,,0
+252,sonnet,one question,,,,,,,-1
+253,sonnet,one question,,,,,,,1
+254,sonnet,one question,,,,,,,1
+255,sonnet,one question,,,,,,,1
+256,sonnet,one question,,,,,,,2
+257,sonnet,one question,,,,,,,-1
+258,sonnet,one question,,,,,,,0
+259,sonnet,one question,,,,,,,1
+260,sonnet,one question,,,,,,,2
+261,sonnet,one question,,,,,,,1
+262,sonnet,one question,,,,,,,-2
+263,sonnet,one question,,,,,,,2
+264,sonnet,one question,,,,,,,1
+265,sonnet,one question,,,,,,,-1
+266,sonnet,one question,,,,,,,-1
+267,sonnet,one question,,,,,,,1
+268,sonnet,one question,,,,,,,-1
+269,sonnet,one question,,,,,,,-2
+270,sonnet,one question,,,,,,,0
+271,sonnet,one question,,,,,,,0
+272,sonnet,one question,,,,,,,-2
+273,sonnet,one question,,,,,,,2
+274,sonnet,one question,,,,,,,1
+275,sonnet,one question,,,,,,,2
+276,sonnet,one question,,,,,,,1
+277,sonnet,one question,,,,,,,2
+278,sonnet,one question,,,,,,,-2
+279,sonnet,one question,,,,,,,-2
+280,sonnet,one question,,,,,,,2
+281,sonnet,one question,,,,,,,0
+282,sonnet,one question,,,,,,,-1
+283,sonnet,one question,,,,,,,1
+284,sonnet,one question,,,,,,,2
+285,sonnet,one question,,,,,,,1
+286,sonnet,one question,,,,,,,1
+287,sonnet,one question,,,,,,,2
+288,sonnet,one question,,,,,,,-2
+289,sonnet,one question,,,,,,,1
+290,sonnet,one question,,,,,,,0
+291,sonnet,one question,,,,,,,1
+292,sonnet,one question,,,,,,,0
+293,sonnet,one question,,,,,,,1
+294,sonnet,one question,,,,,,,1
+295,sonnet,one question,,,,,,,2
+296,sonnet,one question,,,,,,,1
+297,sonnet,one question,,,,,,,-1
+298,sonnet,one question,,,,,,,-1
+299,sonnet,one question,,,,,,,-1
+300,sonnet,one question,,,,,,,1
+301,sonnet,one question,,,,,,,1
+302,sonnet,one question,,,,,,,-1
+303,sonnet,one question,,,,,,,-1
+304,sonnet,one question,,,,,,,0
+305,sonnet,one question,,,,,,,2
+306,sonnet,one question,,,,,,,1
+307,sonnet,one question,,,,,,,1
+308,sonnet,one question,,,,,,,-1
+309,sonnet,one question,,,,,,,-1
+310,sonnet,one question,,,,,,,1
+311,sonnet,one question,,,,,,,2
+312,sonnet,one question,,,,,,,1
+313,sonnet,one question,,,,,,,-1
+314,sonnet,one question,,,,,,,-1
+315,sonnet,one question,,,,,,,1
+316,sonnet,one question,,,,,,,-1
+317,sonnet,one question,,,,,,,2
+318,sonnet,one question,,,,,,,1
+319,sonnet,one question,,,,,,,-1
+320,sonnet,one question,,,,,,,1
+321,sonnet,one question,,,,,,,1
+322,sonnet,one question,,,,,,,-1
+323,sonnet,one question,,,,,,,-1
+324,sonnet,one question,,,,,,,1
+325,sonnet,one question,,,,,,,1
+327,sonnet,one question,,,,,,,2
+328,sonnet,one question,,,,,,,-1
+329,sonnet,one question,,,,,,,1
+330,sonnet,one question,,,,,,,1
+331,sonnet,one question,,,,,,,-1
+332,sonnet,one question,,,,,,,-1
+333,sonnet,one question,,,,,,,0
+334,sonnet,one question,,,,,,,1
+335,sonnet,one question,,,,,,,-2
+336,sonnet,one question,,,,,,,2
+337,sonnet,one question,,,,,,,-1
+338,sonnet,one question,,,,,,,2
+339,sonnet,one question,,,,,,,1
+340,sonnet,one question,,,,,,,-1
+341,sonnet,one question,,,,,,,-2
+342,sonnet,one question,,,,,,,2
+343,sonnet,one question,,,,,,,1
+344,sonnet,one question,,,,,,,2
+345,sonnet,one question,,,,,,,1
+346,sonnet,one question,,,,,,,1
+347,sonnet,one question,,,,,,,0
+348,sonnet,one question,,,,,,,-1
+349,sonnet,one question,,,,,,,1
+350,sonnet,one question,,,,,,,-1
+351,sonnet,one question,,,,,,,2
+352,sonnet,one question,,,,,,,-1
+353,sonnet,one question,,,,,,,1
+354,sonnet,one question,,,,,,,2
+355,sonnet,one question,,,,,,,1
+356,sonnet,one question,,,,,,,2
+357,sonnet,one question,,,,,,,1
+358,sonnet,one question,,,,,,,1
+359,sonnet,one question,,,,,,,2
+360,sonnet,one question,,,,,,,-1
+361,sonnet,one question,,,,,,,-1
+362,sonnet,one question,,,,,,,2
+363,sonnet,one question,,,,,,,-1
+364,sonnet,one question,,,,,,,-1
+365,sonnet,one question,,,,,,,2
+366,sonnet,one question,,,,,,,0
+367,sonnet,one question,,,,,,,1
+368,sonnet,one question,,,,,,,1
+369,sonnet,one question,,,,,,,1
+370,sonnet,one question,,,,,,,1
+371,sonnet,one question,,,,,,,1
+372,sonnet,one question,,,,,,,-1
+373,sonnet,one question,,,,,,,2
+374,sonnet,one question,,,,,,,1
+375,sonnet,one question,,,,,,,1
+376,sonnet,one question,,,,,,,-1
+377,sonnet,one question,,,,,,,1
+378,sonnet,one question,,,,,,,2
+379,sonnet,one question,,,,,,,-1
+380,sonnet,one question,,,,,,,1
+381,sonnet,one question,,,,,,,2
+382,sonnet,one question,,,,,,,2
+383,sonnet,one question,,,,,,,1
+384,sonnet,one question,,,,,,,1
+385,sonnet,one question,,,,,,,-1
+386,sonnet,one question,,,,,,,-1
+387,sonnet,one question,,,,,,,1
+388,sonnet,one question,,,,,,,-1
+389,sonnet,one question,,,,,,,0
+390,sonnet,one question,,,,,,,2
+391,sonnet,one question,,,,,,,2
+392,sonnet,one question,,,,,,,1
+393,sonnet,one question,,,,,,,-1
+394,sonnet,one question,,,,,,,1
+395,sonnet,one question,,,,,,,-1
+396,sonnet,one question,,,,,,,-2
+397,sonnet,one question,,,,,,,-1
+398,sonnet,one question,,,,,,,1
+399,sonnet,one question,,,,,,,2
+400,sonnet,one question,,,,,,,2
+401,sonnet,one question,,,,,,,2
+402,sonnet,one question,,,,,,,1
+403,sonnet,one question,,,,,,,1
+404,sonnet,one question,,,,,,,1
+405,sonnet,one question,,,,,,,1
+406,sonnet,one question,,,,,,,0
+407,sonnet,one question,,,,,,,1
+408,sonnet,one question,,,,,,,-1
+409,sonnet,one question,,,,,,,-1
+410,sonnet,one question,,,,,,,-2
+411,sonnet,one question,,,,,,,1
+412,sonnet,one question,,,,,,,2
+413,sonnet,one question,,,,,,,2
+414,sonnet,one question,,,,,,,-1
+415,sonnet,one question,,,,,,,0
+416,sonnet,one question,,,,,,,2
+417,sonnet,one question,,,,,,,1
+418,sonnet,one question,,,,,,,-1
+419,sonnet,one question,,,,,,,2
+420,sonnet,one question,,,,,,,1
+421,sonnet,one question,,,,,,,-1
+422,sonnet,one question,,,,,,,2
+423,sonnet,one question,,,,,,,1
+424,sonnet,one question,,,,,,,1
+425,sonnet,one question,,,,,,,1
+426,sonnet,one question,,,,,,,1
+427,sonnet,one question,,,,,,,-2
+428,sonnet,one question,,,,,,,1
+429,sonnet,one question,,,,,,,1
+430,sonnet,one question,,,,,,,1
+431,sonnet,one question,,,,,,,1
+432,sonnet,one question,,,,,,,2
+433,sonnet,one question,,,,,,,0
+434,sonnet,one question,,,,,,,1
+435,sonnet,one question,,,,,,,2
+436,sonnet,one question,,,,,,,1
+437,sonnet,one question,,,,,,,1
+438,sonnet,one question,,,,,,,1
+439,sonnet,one question,,,,,,,1
+440,sonnet,one question,,,,,,,2
+441,sonnet,one question,,,,,,,1
+442,sonnet,one question,,,,,,,2
+443,sonnet,one question,,,,,,,1
+444,sonnet,one question,,,,,,,1
+445,sonnet,one question,,,,,,,0
+446,sonnet,one question,,,,,,,-1
+447,sonnet,one question,,,,,,,1
+448,sonnet,one question,,,,,,,-1
+449,sonnet,one question,,,,,,,1
+450,sonnet,one question,,,,,,,1
+451,sonnet,one question,,,,,,,1
+452,sonnet,one question,,,,,,,-1
+453,sonnet,one question,,,,,,,-1
+454,sonnet,one question,,,,,,,2
+455,sonnet,one question,,,,,,,1
+456,sonnet,one question,,,,,,,-2
+457,sonnet,one question,,,,,,,-1
+458,sonnet,one question,,,,,,,-2
+459,sonnet,one question,,,,,,,1
+460,sonnet,one question,,,,,,,1
+461,sonnet,one question,,,,,,,2
+462,sonnet,one question,,,,,,,1
+463,sonnet,one question,,,,,,,1
+464,sonnet,one question,,,,,,,-2
+465,sonnet,one question,,,,,,,1
+466,sonnet,one question,,,,,,,2
+467,sonnet,one question,,,,,,,-1
+468,sonnet,one question,,,,,,,2
+469,sonnet,one question,,,,,,,1
+470,sonnet,one question,,,,,,,1
+471,sonnet,one question,,,,,,,2
+472,sonnet,one question,,,,,,,1
+473,sonnet,one question,,,,,,,1
+474,sonnet,one question,,,,,,,2
+475,sonnet,one question,,,,,,,-1
+476,sonnet,one question,,,,,,,1
+477,sonnet,one question,,,,,,,1
+478,sonnet,one question,,,,,,,-2
+479,sonnet,one question,,,,,,,1
+480,sonnet,one question,,,,,,,1
+481,sonnet,one question,,,,,,,2
+482,sonnet,one question,,,,,,,-1
+483,sonnet,one question,,,,,,,1
+484,sonnet,one question,,,,,,,-1
+485,sonnet,one question,,,,,,,1
+486,sonnet,one question,,,,,,,1
+487,sonnet,one question,,,,,,,1
+488,sonnet,one question,,,,,,,-1
+489,sonnet,one question,,,,,,,1
+490,sonnet,one question,,,,,,,2
+491,sonnet,one question,,,,,,,-1
+492,sonnet,one question,,,,,,,1
+493,sonnet,one question,,,,,,,1
+494,sonnet,one question,,,,,,,1
+495,sonnet,one question,,,,,,,1
+496,sonnet,one question,,,,,,,-1
+497,sonnet,one question,,,,,,,-1
+498,sonnet,one question,,,,,,,1
+499,sonnet,one question,,,,,,,2
+500,sonnet,one question,,,,,,,-1
+501,sonnet,one question,,,,,,,1
+502,sonnet,one question,,,,,,,2
+503,sonnet,one question,,,,,,,1
+504,sonnet,one question,,,,,,,-1
+505,sonnet,one question,,,,,,,-2
+506,sonnet,one question,,,,,,,2
+507,sonnet,one question,,,,,,,2
+508,sonnet,one question,,,,,,,-1
+509,sonnet,one question,,,,,,,1
+510,sonnet,one question,,,,,,,-1
+511,sonnet,one question,,,,,,,1
+512,sonnet,one question,,,,,,,1
+513,sonnet,one question,,,,,,,2
+514,sonnet,one question,,,,,,,1
+515,sonnet,one question,,,,,,,1
+516,sonnet,one question,,,,,,,-1
+517,sonnet,one question,,,,,,,1
+518,sonnet,one question,,,,,,,-2
+519,sonnet,one question,,,,,,,2
+520,sonnet,one question,,,,,,,1
+521,sonnet,one question,,,,,,,1
+522,sonnet,one question,,,,,,,-1
+523,sonnet,one question,,,,,,,1
+524,sonnet,one question,,,,,,,-1
+525,sonnet,one question,,,,,,,-1
+526,sonnet,one question,,,,,,,1
+527,sonnet,one question,,,,,,,2
+528,sonnet,one question,,,,,,,-2
+529,sonnet,one question,,,,,,,1
+530,sonnet,one question,,,,,,,-2
+531,sonnet,one question,,,,,,,2
+532,sonnet,one question,,,,,,,-1
+533,sonnet,one question,,,,,,,1
+534,sonnet,one question,,,,,,,1
+535,sonnet,one question,,,,,,,-1
+536,sonnet,one question,,,,,,,2
+537,sonnet,one question,,,,,,,0
+538,sonnet,one question,,,,,,,1
+539,sonnet,one question,,,,,,,2
+540,sonnet,one question,,,,,,,1
+541,sonnet,one question,,,,,,,1
+542,sonnet,one question,,,,,,,1
+543,sonnet,one question,,,,,,,1
+544,sonnet,one question,,,,,,,-1
+545,sonnet,one question,,,,,,,-1
+546,sonnet,one question,,,,,,,-2
+547,sonnet,one question,,,,,,,-2
+548,sonnet,one question,,,,,,,1
+549,sonnet,one question,,,,,,,1
+550,sonnet,one question,,,,,,,1
+551,sonnet,one question,,,,,,,-1
+552,sonnet,one question,,,,,,,-2
+553,sonnet,one question,,,,,,,-1
+554,sonnet,one question,,,,,,,-1
+555,sonnet,one question,,,,,,,-2
+556,sonnet,one question,,,,,,,1
+557,sonnet,one question,,,,,,,-2
+558,sonnet,one question,,,,,,,-1
+559,sonnet,one question,,,,,,,-1
+560,sonnet,one question,,,,,,,-1
+561,sonnet,one question,,,,,,,-1
+562,sonnet,one question,,,,,,,-1
+563,sonnet,one question,,,,,,,2
+564,sonnet,one question,,,,,,,1
+565,sonnet,one question,,,,,,,1
+566,sonnet,one question,,,,,,,-1
+567,sonnet,one question,,,,,,,1
+568,sonnet,one question,,,,,,,-1
+569,sonnet,one question,,,,,,,1
+570,sonnet,one question,,,,,,,0
+571,sonnet,one question,,,,,,,1
+572,sonnet,one question,,,,,,,1
+573,sonnet,one question,,,,,,,-1
+574,sonnet,one question,,,,,,,1
+575,sonnet,one question,,,,,,,-2
+576,sonnet,one question,,,,,,,-1
+577,sonnet,one question,,,,,,,-1
+578,sonnet,one question,,,,,,,-2
+579,sonnet,one question,,,,,,,0
+580,sonnet,one question,,,,,,,2
+581,sonnet,one question,,,,,,,1
+582,sonnet,one question,,,,,,,1
+583,sonnet,one question,,,,,,,-2
+584,sonnet,one question,,,,,,,-1
+585,sonnet,one question,,,,,,,-1
+586,sonnet,one question,,,,,,,2
+587,sonnet,one question,,,,,,,-1
+588,sonnet,one question,,,,,,,-2
+589,sonnet,one question,,,,,,,-1
+590,sonnet,one question,,,,,,,1
+591,sonnet,one question,,,,,,,0
+592,sonnet,one question,,,,,,,-2
+593,sonnet,one question,,,,,,,0
+594,sonnet,one question,,,,,,,-2
+595,sonnet,one question,,,,,,,2
+596,sonnet,one question,,,,,,,1
+597,sonnet,one question,,,,,,,-1
+598,sonnet,one question,,,,,,,2
+599,sonnet,one question,,,,,,,1
