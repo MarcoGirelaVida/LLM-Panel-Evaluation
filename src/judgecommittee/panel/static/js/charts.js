@@ -389,7 +389,7 @@ export function skillMap(width, { map, point, real, format, onpick, height = 420
   svg.append(surface)
   for (const r of real) {
     svg.append(tip(dot(x(r.x), y(r.y), COLOUR.pinned, 7), () => [h('b', {}, r.name), h('div', {}, `agree with people ${(100 * r.x).toFixed(1)}%, alike ${r.y.toFixed(2)}`)]))
-    svg.append(text(x(r.x) + 11, y(r.y) + 4.5, r.name, { class: 'strong', style: { 'paint-order': 'stroke', stroke: 'var(--panel)', 'stroke-width': '3px' } }))
+    svg.append(text(x(r.x) + 14, y(r.y) + 4.5, r.name, { class: 'strong', style: { 'paint-order': 'stroke', stroke: 'var(--panel)', 'stroke-width': '3px' } }))
   }
   svg.append(s('circle', { cx: x(point[0]), cy: y(point[1]), r: 10, fill: 'none', stroke: 'var(--panel)', 'stroke-width': 6, 'pointer-events': 'none' }),
     s('circle', { cx: x(point[0]), cy: y(point[1]), r: 10, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'pointer-events': 'none' }))

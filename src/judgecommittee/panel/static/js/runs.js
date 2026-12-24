@@ -85,7 +85,8 @@ function one(main, id) {
       } catch (e) { check.textContent = e.message }
       repeat.disabled = false
     } }, 'Repeat and check')
-    const changes = run.changes.length ? h('table', {}, h('thead', {}, h('tr', {}, ['Setting', 'In this run', 'Preregistered'].map(c => h('th', {}, c)))), h('tbody', {}, run.changes.map(c => h('tr', {}, h('td', {}, c.label), h('td', {}, h('b', {}, c.here)), h('td', { class: 'muted' }, c.there))))) : h('span', { class: 'badge prereg' }, 'Exactly the preregistered setup')
+    const changes = run.changes.length ? h('table', {}, h('thead', {}, h('tr', {}, ['Setting', 'In this run', 'Preregistered'].map(c => h('th', {}, c)))), h('tbody', {}, run.changes.map(c => h('tr', {}, h('td', {}, c.label), h('td', {}, h('b', {}, c.here)), h('td', { class: 'muted' }, c.there))))) : run.kind === 'lab' ? h('span', { class: 'badge prereg' }, 'Exactly the preregistered setup')
+      : h('p', {}, 'Starts from the preregistered setup and varies it, so the results are exploratory.')
     put(main, h('p', { class: 'small', style: { 'margin-bottom': '8px' } }, h('a', { href: '#/runs' }, '← All runs')),
       h('div', { class: 'head' }, h('div', {}, h('h1', {}, run.name, ' ', star(run, draw)), h('p', {}, `${when(run.created)} · code ${run.code}${run.draws ? ` · interval from ${run.draws.toLocaleString('en')} draws` : ''}${run.seconds ? ` · took ${seconds(run.seconds)}` : ''}`)),
         h('div', { class: 'actions' }, h('button', { class: 'main', onclick: () => openInLab(run) }, 'Open in Lab'), run.kind === 'lab' && repeat,
