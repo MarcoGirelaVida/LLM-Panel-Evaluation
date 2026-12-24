@@ -1,0 +1,160 @@
+{
+ "id": "20261224-144513-what-else-could-a-judge-tell-us",
+ "kind": "experiment",
+ "name": "What else could a judge tell us?",
+ "created": "2026-12-24T14:45:13+00:00",
+ "note": "",
+ "starred": false,
+ "code": "647c5d4",
+ "setup": {
+  "members": "best",
+  "k": 32,
+  "voting": "ridge",
+  "penalty": 100.0,
+  "length": false,
+  "extras": [],
+  "baseline": "best single",
+  "learn_from": "other chatbots",
+  "min_pairs": 400,
+  "question_types": [],
+  "leave_out": [],
+  "share": 100,
+  "noise": 0
+ },
+ "changes": [],
+ "experiment": "What else could a judge tell us?",
+ "arguments": {
+  "draws": 2000
+ },
+ "blocks": [
+  {
+   "type": "text",
+   "body": "GPT-4's vote and checklist, compared with the votes of 32 judges: +2.9%, 95% interval +0.5% to +5.2%. That is one of seven comparisons in the table, so read an interval that ends close to zero as “about as good”. All extra information on top of the 32 votes: +7.9%, 95% interval +6.1% to +9.8%. The checklist also costs more: it takes several more questions to GPT-4 for every pair."
+  },
+  {
+   "type": "bars",
+   "title": "What 100 human votes are worth",
+   "rows": [
+    {
+     "label": "GPT-4: its vote",
+     "role": "baseline",
+     "value": 127.37730878980491,
+     "low": 123.62463409682573,
+     "high": 131.24389740822627
+    },
+    {
+     "label": "GPT-4: vote and checklist",
+     "role": "baseline",
+     "value": 142.6314148754475,
+     "low": 138.08028541279978,
+     "high": 147.33254967248354
+    },
+    {
+     "label": "GPT-4: all extra information",
+     "role": "baseline",
+     "value": 147.24454984528234,
+     "low": 142.6351601943401,
+     "high": 152.00289626764945
+    },
+    {
+     "label": "32 judges: their votes",
+     "role": "committee",
+     "value": 138.6752149558978,
+     "low": 133.97123524873675,
+     "high": 143.54436015581774
+    },
+    {
+     "label": "32 judges and the opponent",
+     "role": "committee",
+     "value": 141.19394970582772,
+     "low": 136.57631995093573,
+     "high": 145.96770099453263
+    },
+    {
+     "label": "32 judges and the layout",
+     "role": "committee",
+     "value": 141.5109040669076,
+     "low": 136.64885327867276,
+     "high": 146.54594963190186
+    },
+    {
+     "label": "32 judges and the checklist",
+     "role": "committee",
+     "value": 146.90115541431996,
+     "low": 141.79940543248887,
+     "high": 152.18645943008883
+    },
+    {
+     "label": "32 judges: all extra information",
+     "role": "committee",
+     "value": 149.69605642016307,
+     "low": 144.59221862435007,
+     "high": 154.98005024714988
+    }
+   ],
+   "axis": "what 100 human votes are worth",
+   "start": 100,
+   "reference": [
+    200.0,
+    "twice the data"
+   ],
+   "note": ""
+  },
+  {
+   "type": "table",
+   "title": "Compared with the votes of all 32 judges",
+   "columns": [
+    "information",
+    "gain",
+    "low",
+    "high"
+   ],
+   "rows": [
+    [
+     "GPT-4: its vote",
+     0.9185297374899625,
+     0.8989975377252797,
+     0.9384863064121101
+    ],
+    [
+     "GPT-4: vote and checklist",
+     1.0285285292026256,
+     1.0054124781849911,
+     1.0521760554368942
+    ],
+    [
+     "GPT-4: all extra information",
+     1.06179427875493,
+     1.0369657629475326,
+     1.0872172743602384
+    ],
+    [
+     "32 judges and the opponent",
+     1.0181628328517895,
+     1.0111527529603435,
+     1.025221511948391
+    ],
+    [
+     "32 judges and the layout",
+     1.0204484205192084,
+     1.0111689455530481,
+     1.0298130530211358
+    ],
+    [
+     "32 judges and the checklist",
+     1.0593180292602267,
+     1.0436754694213233,
+     1.0751950390651233
+    ],
+    [
+     "32 judges: all extra information",
+     1.0794723229220897,
+     1.0608752596614661,
+     1.098395391298555
+    ]
+   ],
+   "note": ""
+  }
+ ],
+ "seconds": 47.63894963264465
+}

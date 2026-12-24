@@ -1,0 +1,137 @@
+{
+ "id": "20261224-144513-why-not-twice-the-data",
+ "kind": "experiment",
+ "name": "Why not twice the data?",
+ "created": "2026-12-24T14:45:13+00:00",
+ "note": "",
+ "starred": false,
+ "code": "647c5d4",
+ "setup": {
+  "members": "best",
+  "k": 32,
+  "voting": "ridge",
+  "penalty": 100.0,
+  "length": false,
+  "extras": [],
+  "baseline": "best single",
+  "learn_from": "other chatbots",
+  "min_pairs": 400,
+  "question_types": [],
+  "leave_out": [],
+  "share": 100,
+  "noise": 0
+ },
+ "changes": [],
+ "experiment": "Why not twice the data?",
+ "arguments": {},
+ "blocks": [
+  {
+   "type": "text",
+   "body": "All 32 judges together predict 28% of the variation of a human vote. Twice the data needs 50%. The best judge alone gives 21%, and with all extra information it is 33%."
+  },
+  {
+   "type": "split",
+   "title": "What one human vote is made of",
+   "note": "Shares of the variance of the human vote on the pairs of one chatbot.",
+   "mark": [
+    50,
+    "needed for twice the data"
+   ],
+   "parts": [
+    {
+     "label": "best single judge",
+     "value": 21.493081499297737
+    },
+    {
+     "label": "the other 31 judges",
+     "value": 6.395979259106333
+    },
+    {
+     "label": "extra information",
+     "value": 5.3089122601218435
+    },
+    {
+     "label": "not predicted: missed, or noise of one person",
+     "value": 66.80202698147409
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "body": "How much of the last part is noise? Our data has one vote per pair, so it can't tell. This is what different values would mean, if half of the answers win."
+  },
+  {
+   "type": "numbers",
+   "items": [
+    {
+     "label": "If two people agree on 70%",
+     "value": "167",
+     "note": "is the most that anybody can reach. 60% of a vote is noise"
+    },
+    {
+     "label": "If two people agree on 75%",
+     "value": "200",
+     "note": "is the most that anybody can reach. 50% of a vote is noise"
+    },
+    {
+     "label": "If two people agree on 80%",
+     "value": "250",
+     "note": "is the most that anybody can reach. 40% of a vote is noise"
+    },
+    {
+     "label": "If two people agree on 85%",
+     "value": "333",
+     "note": "is the most that anybody can reach. 30% of a vote is noise"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "body": "Is doubling a fair demand? A yes/no judge must agree with people on at least 83% of the pairs to double the data, and on more if one side wins most of the time. Our best judge agrees on 79%. In a published check where experts voted again on Arena pairs, the experts would not have doubled the data either:"
+  },
+  {
+   "type": "bars",
+   "title": "What 100 votes of the crowd are worth, with an expert or GPT-4 as the judge",
+   "rows": [
+    {
+     "label": "expert 1, pairs against GPT-3.5",
+     "role": "plain",
+     "value": 104.49866262000396
+    },
+    {
+     "label": "expert 2, pairs against GPT-3.5",
+     "role": "plain",
+     "value": 128.7726532837187
+    },
+    {
+     "label": "GPT-4, pairs against GPT-3.5",
+     "role": "baseline",
+     "value": 109.50883919401926
+    },
+    {
+     "label": "expert 1, pairs against Llama-2-13b",
+     "role": "plain",
+     "value": 100.55405219195886
+    },
+    {
+     "label": "expert 2, pairs against Llama-2-13b",
+     "role": "plain",
+     "value": 103.39041563548177
+    },
+    {
+     "label": "GPT-4, pairs against Llama-2-13b",
+     "role": "baseline",
+     "value": 106.05046994369722
+    }
+   ],
+   "axis": "what 100 human votes are worth",
+   "start": 100,
+   "reference": [
+    200.0,
+    "twice the data"
+   ],
+   "note": "From two tables in Chiang et al. (2024). 160 pairs per opponent, so every value is uncertain. All pairs grade GPT-4-Turbo, which wins about 80% of them."
+  }
+ ],
+ "seconds": 0.02761101722717285
+}

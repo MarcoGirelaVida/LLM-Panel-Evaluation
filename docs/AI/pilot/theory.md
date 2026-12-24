@@ -94,7 +94,7 @@ and 160 against Llama-2-13b. From their two tables:
 
 | Judge of the crowd's votes | against GPT-3.5 | against Llama-2-13b |
 |---|---|---|
-| Expert 1 | 1.05 | 1.01 |
+| Expert 1 | 1.04 | 1.01 |
 | Expert 2 | 1.29 | 1.03 |
 | GPT-4 | 1.10 | 1.06 |
 

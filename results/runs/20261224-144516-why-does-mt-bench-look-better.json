@@ -1,0 +1,152 @@
+{
+ "id": "20261224-144516-why-does-mt-bench-look-better",
+ "kind": "experiment",
+ "name": "Why does MT-Bench look better?",
+ "created": "2026-12-24T14:45:16+00:00",
+ "note": "",
+ "starred": false,
+ "code": "647c5d4",
+ "setup": {
+  "members": "best",
+  "k": 32,
+  "voting": "ridge",
+  "penalty": 100.0,
+  "length": false,
+  "extras": [],
+  "baseline": "best single",
+  "learn_from": "other chatbots",
+  "min_pairs": 400,
+  "question_types": [],
+  "leave_out": [],
+  "share": 100,
+  "noise": 0
+ },
+ "changes": [],
+ "experiment": "Why does MT-Bench look better?",
+ "arguments": {},
+ "blocks": [
+  {
+   "type": "text",
+   "body": "37% of the pairs are undecided and are dropped in the published numbers, which leaves the easier ones. With one expert per pair and no pair dropped, the average falls from 155 to 128."
+  },
+  {
+   "type": "bars",
+   "title": "GPT-4 as a judge, average over six chatbots",
+   "rows": [
+    {
+     "label": "majority of experts, undecided pairs dropped",
+     "role": "committee",
+     "value": 155.42338217358477,
+     "low": 134.28853868480525,
+     "high": 179.88450811111173
+    },
+    {
+     "label": "one expert, undecided pairs dropped",
+     "role": "committee",
+     "value": 143.9208578264509,
+     "low": 126.38229514840282,
+     "high": 163.89331506584264
+    },
+    {
+     "label": "majority, only GPT-4's undecided pairs kept",
+     "role": "committee",
+     "value": 136.13308693121297,
+     "low": 123.93053156557794,
+     "high": 149.53714087488484
+    },
+    {
+     "label": "one expert, only GPT-4's undecided pairs kept",
+     "role": "committee",
+     "value": 131.13789148648578,
+     "low": 119.91093509411532,
+     "high": 143.4159993000111
+    },
+    {
+     "label": "one expert, all pairs kept",
+     "role": "committee",
+     "value": 127.720931528604,
+     "low": 118.10163156576638,
+     "high": 138.12371712621473
+    },
+    {
+     "label": "best judge on our data",
+     "role": "baseline",
+     "value": 127.37730878980491,
+     "low": 122.86793697915539,
+     "high": 132.05217889583255
+    }
+   ],
+   "axis": "what 100 human votes are worth",
+   "start": 100,
+   "reference": [
+    200.0,
+    "twice the data"
+   ],
+   "note": "Our data has no undecided human votes, so compare it with “one expert, only GPT-4's undecided pairs kept”."
+  },
+  {
+   "type": "table",
+   "title": "Every chatbot (saving factor τ)",
+   "columns": [
+    "chatbot",
+    "majority of experts, undecided pairs dropped",
+    "one expert, undecided pairs dropped",
+    "majority, only GPT-4's undecided pairs kept",
+    "one expert, only GPT-4's undecided pairs kept",
+    "one expert, all pairs kept"
+   ],
+   "rows": [
+    [
+     "gpt-4",
+     1.0956272937994977,
+     1.077745772160378,
+     1.061834322740122,
+     1.0586826354579408,
+     1.079304321732401
+    ],
+    [
+     "claude-v1",
+     1.864027018251962,
+     1.6612502973109664,
+     1.5550065607727679,
+     1.4659732448691212,
+     1.3861933488790135
+    ],
+    [
+     "gpt-3.5-turbo",
+     1.5304444391691128,
+     1.442976061736534,
+     1.3771819192492023,
+     1.3349404969486987,
+     1.2834193095558726
+    ],
+    [
+     "vicuna-13b-v1.2",
+     1.800278961764478,
+     1.6522406663777427,
+     1.457207142174565,
+     1.4069562177478254,
+     1.3025895956093732
+    ],
+    [
+     "alpaca-13b",
+     1.927002865982122,
+     1.7579837397713007,
+     1.579652123208263,
+     1.5108747412918324,
+     1.425802543142261
+    ],
+    [
+     "llama-13b",
+     1.3,
+     1.1842509629643112,
+     1.2159595041463753,
+     1.1547989845508915,
+     1.2172202771931748
+    ]
+   ],
+   "note": ""
+  }
+ ],
+ "seconds": 1.1195530891418457
+}
