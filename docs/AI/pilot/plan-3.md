@@ -69,3 +69,14 @@ like "not clear".
 
 Nothing above changes after the first comparison with human votes. Everything is reported. The judge's answers are uploaded before the
 comparison.
+
+## What happened during the reading (written before the comparison)
+
+- 13 readers read the 1,500 pairs. All have a usable answer. Two answers had a quote that was not in the text or too short, so one more reader
+  read these two pairs again.
+- No pair was left out. One reader mentioned two pairs with doubtful requests (how to make a chemical, a script that blocks a program of
+  the computer) and judged them like the others. That is not the kind of text we meant above, so they stay in.
+- Opus chose the first shown answer in 49.8% of the pairs, the second in 48.2%, and "equal" in 2.0%. Its two answers are very
+  similar (correlation 0.95). In the second study, where the vote and the checklist came from different readers, they could differ more. So
+  comparison 2 may find less here.
+- The script (`scripts/run_modern_judge.py`) was tested with mixed-up human votes: every τ is about 1.00, and both main comparisons contain 1.
