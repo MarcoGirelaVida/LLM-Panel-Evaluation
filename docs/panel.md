@@ -23,7 +23,7 @@ sent or committed.
 The panel opens on **Start**, which needs no knowledge at all. You put a team together (some people, some AI judges), see how large a
 crowd the team is worth, and press "ask again" to watch how much luck is in a small poll. "Things to find out" gives you small missions.
 
-When you want to change the real study, go to the **Lab**. It opens in the **Simple** view with only the few switches that matter most. Below them a picture in five
+When you want to change the real study, go to the **Lab**. It opens in the **Simple** view with only the few switches that matter most. At the top, a picture in five
 steps shows what the computer does with your setup: *duels, practice, team, vote, result*. It changes with every switch. "All settings"
 shows the rest.
 

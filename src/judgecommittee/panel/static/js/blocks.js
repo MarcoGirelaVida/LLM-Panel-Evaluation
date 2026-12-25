@@ -15,7 +15,7 @@ const DRAW = {
   bars: b => chartCard({ title: b.title, note: b.note,
     draw: w => {
       const highs = b.rows.flatMap(r => [r.value, r.high]).filter(v => v != null), lows = b.rows.flatMap(r => [r.value, r.low]).filter(v => v != null)
-      return bars(w, { rows: b.rows, min: Math.min(b.start, ...lows), max: Math.max(...highs, b.reference?.[0] ?? -Infinity) * 1.01, dots: b.start !== 0, format: (v, axis) => axis ? number(v) : fine(v), reference: b.reference, axis: b.axis, label: b.title })
+      return bars(w, { rows: b.rows, min: Math.min(b.start, ...lows), max: Math.max(...highs, b.reference?.[0] ?? -Infinity) * 1.01, dots: b.start !== 0, format: (v, axis) => v == null ? '–' : Math.max(...highs) >= 100 ? v.toFixed(0) : axis ? number(v) : fine(v), reference: b.reference, axis: b.axis, label: b.title })
     }, data: () => ({ columns: ['', 'value', 'low', 'high'], rows: b.rows.map(r => [r.label, r.value, r.low ?? null, r.high ?? null]) }) }).node,
   lines: b => {
     const series = b.series.map((a, i) => ({ ...a, colour: a.colour || (a.role ? colourOf(a.role) : GROUP_COLOURS[i % 5]) }))
