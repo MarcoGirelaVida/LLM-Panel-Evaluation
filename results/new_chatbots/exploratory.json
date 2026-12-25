@@ -3,24 +3,24 @@
   "chatbots": 50,
   "worth": {
    "best judge, only who is better": {
-    "value": 1.0970426031114209,
-    "low": 1.0806048206116659,
-    "high": 1.1137304314080811
+    "value": 1.1257387469448727,
+    "low": 1.113780834202282,
+    "high": 1.1378250437220674
    },
    "committee, only who is better": {
-    "value": 1.1469794269639086,
-    "low": 1.1350904422796941,
-    "high": 1.1589929373700891
+    "value": 1.1666610913440518,
+    "low": 1.1539489106489178,
+    "high": 1.1795133125007127
    },
    "best judge, only who is better, length": {
-    "value": 1.0996159704727313,
-    "low": 1.0835702500120983,
-    "high": 1.1158992991042218
+    "value": 1.127266606692162,
+    "low": 1.1138332645541908,
+    "high": 1.1408619611229407
    },
    "committee, only who is better, length": {
-    "value": 1.1469617028254884,
-    "low": 1.1350628097536406,
-    "high": 1.158985332304096
+    "value": 1.1664982725738513,
+    "low": 1.1537822766146582,
+    "high": 1.1793544133042997
    },
    "best judge, one number": {
     "value": 1.1710781098489038,
@@ -70,9 +70,9 @@
   },
   "ratios": {
    "committee against best judge, only who is better": {
-    "value": 1.0455194936922754,
-    "low": 1.032475670397656,
-    "high": 1.0587281066579923
+    "value": 1.0363515464935693,
+    "low": 1.029241740917948,
+    "high": 1.0435104652496163
    },
    "best judge: all marks against one number": {
     "value": 1.0197092350135288,
@@ -85,14 +85,14 @@
     "high": 1.0155312018403397
    },
    "best judge: all marks against only who is better": {
-    "value": 1.0885257875567032,
-    "low": 1.0722473668879025,
-    "high": 1.105051340545576
+    "value": 1.0607782372028391,
+    "low": 1.0501418711656607,
+    "high": 1.0715223337149022
    },
    "best judge with all marks against committee, only who is better": {
-    "value": 1.041133899581872,
-    "low": 1.0331594049379524,
-    "high": 1.0491699457777806
+    "value": 1.0235698888006834,
+    "low": 1.0161574482228304,
+    "high": 1.031036400010422
    },
    "best judge: length added": {
     "value": 1.0037203985446175,
@@ -120,24 +120,24 @@
   "chatbots": 38,
   "worth": {
    "best judge, only who is better": {
-    "value": 1.1738042620860083,
-    "low": 1.1446294078317927,
-    "high": 1.2037227387868696
+    "value": 1.2027594476837042,
+    "low": 1.1761533791478593,
+    "high": 1.2299673789489212
    },
    "committee, only who is better": {
-    "value": 1.2444985773718698,
-    "low": 1.2200406864479125,
-    "high": 1.2694467703284502
+    "value": 1.2709857094860897,
+    "low": 1.2459174869142355,
+    "high": 1.296558311994426
    },
    "best judge, only who is better, length": {
-    "value": 1.179538812869981,
-    "low": 1.1507276953754622,
-    "high": 1.2090712830308337
+    "value": 1.204097088590852,
+    "low": 1.1757096258478434,
+    "high": 1.2331699655069428
    },
    "committee, only who is better, length": {
-    "value": 1.2442434422139141,
-    "low": 1.219774876432038,
-    "high": 1.2692028450535047
+    "value": 1.2708536124012597,
+    "low": 1.245765356599614,
+    "high": 1.2964471163026656
    },
    "best judge, one number": {
     "value": 1.2538534830111403,
@@ -187,9 +187,9 @@
   },
   "ratios": {
    "committee against best judge, only who is better": {
-    "value": 1.0602266643334795,
-    "low": 1.0379929698268855,
-    "high": 1.0829366021151072
+    "value": 1.0567247772892385,
+    "low": 1.039325343212668,
+    "high": 1.0744154967733688
    },
    "best judge: all marks against one number": {
     "value": 1.0243171546980268,
@@ -202,14 +202,14 @@
     "high": 1.0145412246441678
    },
    "best judge: all marks against only who is better": {
-    "value": 1.094171893569146,
-    "low": 1.070558143711755,
-    "high": 1.1183065018083096
+    "value": 1.0678308406552897,
+    "low": 1.046383347992871,
+    "high": 1.0897179379257012
    },
    "best judge with all marks against committee, only who is better": {
-    "value": 1.0320169548433367,
-    "low": 1.0196407818298328,
-    "high": 1.044543347092075
+    "value": 1.010509892078561,
+    "low": 0.9994811831513918,
+    "high": 1.0216602965640365
    },
    "best judge: length added": {
     "value": 1.002980942406389,
@@ -237,24 +237,24 @@
   "chatbots": 48,
   "worth": {
    "best judge, only who is better": {
-    "value": 1.0700155912090235,
-    "low": 1.0623060156890056,
-    "high": 1.077781118172242
+    "value": 1.0839504537226976,
+    "low": 1.075352287922462,
+    "high": 1.092617367649439
    },
    "committee, only who is better": {
-    "value": 1.0923221698971106,
-    "low": 1.0836960151264117,
-    "high": 1.1010169883383312
+    "value": 1.1014089313865472,
+    "low": 1.0922213530697717,
+    "high": 1.1106737940331788
    },
    "best judge, only who is better, length": {
-    "value": 1.081012631345938,
-    "low": 1.0728602842090094,
-    "high": 1.0892269257511358
+    "value": 1.0911239218658093,
+    "low": 1.0823231107211357,
+    "high": 1.0999962959994247
    },
    "committee, only who is better, length": {
-    "value": 1.0942449828924115,
-    "low": 1.085577091129482,
-    "high": 1.1029820842473892
+    "value": 1.101937673519361,
+    "low": 1.0927317456186354,
+    "high": 1.1112211585230563
    },
    "best judge, one number": {
     "value": 1.0798033559095441,
@@ -304,9 +304,9 @@
   },
   "ratios": {
    "committee against best judge, only who is better": {
-    "value": 1.0208469660361517,
-    "low": 1.0165320580884023,
-    "high": 1.0251801896193495
+    "value": 1.016106342871937,
+    "low": 1.012325227530775,
+    "high": 1.0199015809800065
    },
    "best judge: all marks against one number": {
     "value": 1.029864326879709,
@@ -319,14 +319,14 @@
     "high": 1.0197654914792165
    },
    "best judge: all marks against only who is better": {
-    "value": 1.0392848155041499,
-    "low": 1.0322823757742527,
-    "high": 1.046334755959935
+    "value": 1.0259241577666471,
+    "low": 1.0202644395510985,
+    "high": 1.031615272166398
    },
    "best judge with all marks against committee, only who is better": {
-    "value": 1.0180613256261029,
-    "low": 1.0110452687905773,
-    "high": 1.0251260697509503
+    "value": 1.0096621923124316,
+    "low": 1.0035653265874924,
+    "high": 1.015796097750365
    },
    "best judge: length added": {
     "value": 1.0096714233067692,
@@ -354,24 +354,24 @@
   "chatbots": 48,
   "worth": {
    "best judge, only who is better": {
-    "value": 1.097414011286427,
-    "low": 1.08647247379914,
-    "high": 1.1084657377066807
+    "value": 1.1152676447021213,
+    "low": 1.1036437852565317,
+    "high": 1.1270139296170658
    },
    "committee, only who is better": {
-    "value": 1.1282665581308935,
-    "low": 1.1160523485764227,
-    "high": 1.140614441446484
+    "value": 1.1384259410779072,
+    "low": 1.1258278839403375,
+    "high": 1.151164970957319
    },
    "best judge, only who is better, length": {
-    "value": 1.109997763402706,
-    "low": 1.0986483620382208,
-    "high": 1.1214644078413023
+    "value": 1.123326880799732,
+    "low": 1.11162296346093,
+    "high": 1.1351540248849903
    },
    "committee, only who is better, length": {
-    "value": 1.1297809787459372,
-    "low": 1.11761821463758,
-    "high": 1.142076107224182
+    "value": 1.138650227111411,
+    "low": 1.1260738570688564,
+    "high": 1.1513670542673728
    },
    "best judge, one number": {
     "value": 1.1058112868851564,
@@ -421,9 +421,9 @@
   },
   "ratios": {
    "committee against best judge, only who is better": {
-    "value": 1.028113862705562,
-    "low": 1.021904819755369,
-    "high": 1.0343606314924592
+    "value": 1.0207647881526873,
+    "low": 1.0153806516271116,
+    "high": 1.0261774744896854
    },
    "best judge: all marks against one number": {
     "value": 1.0399607216469937,
@@ -436,14 +436,14 @@
     "high": 1.0235634182482647
    },
    "best judge: all marks against only who is better": {
-    "value": 1.0479183718152165,
-    "low": 1.0395947194053687,
-    "high": 1.0563086686473055
+    "value": 1.0311428914640788,
+    "low": 1.02511269707644,
+    "high": 1.0372085582875352
    },
    "best judge with all marks against committee, only who is better": {
-    "value": 1.0192629530911463,
-    "low": 1.0108167945263304,
-    "high": 1.0277796858637598
+    "value": 1.0101669879602462,
+    "low": 1.0032918729770075,
+    "high": 1.0170892150624062
    },
    "best judge: length added": {
     "value": 1.0109215767525856,

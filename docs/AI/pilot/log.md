@@ -264,3 +264,16 @@ Plan, results and the checker's objections: `plan-7.md`. Data: marks of eight op
 - An arXiv number in our notes was wrong (another paper). Found when the paper was opened.
 
 **Not done.** No equal-cost comparison (the best judge asked eight times), and no judge from the closed models.
+
+
+## 25 Dec 2026, morning: the next question, checked and dropped
+
+**The question.** One judge that says more, or more judges that say little, for the same money? We had recommended it after study 7.
+
+**What was done.** First the literature: about 30 searches, more than 20 papers opened, the closest one (MAPLE) read in full. Then a look for data that had not suggested the idea. Then one more look at the numbers of study 7, to see where the surprise came from
+(`scripts/explore_one_mark.py`). No plan, no new study.
+
+**Why we stopped.** Others have compared both sides, with an answer that depends on the task. Our surprise was mostly "marks against yes or no". Nobody has to choose, because six marks cost one call. And we found no public data for a fair test. Details: `literature.md`, "Checked and dropped".
+
+**What went wrong.** "Committee, only who is better" in study 7 was not what the judges had said. The code took the sign of their average mark. That was found when a new script, written for another reason, gave 117 for a committee that should have been worth 115. With the real verdicts the
+lead of the one judge is 2.4% and 1.0%, not 4.1% and 1.8%. The separate check of study 7 was about its main results and did not catch it. Corrected in `plan-7.md`, `summary.md`, the figure and the panel. A test now compares the two saved files.

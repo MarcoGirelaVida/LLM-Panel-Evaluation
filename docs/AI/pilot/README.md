@@ -18,7 +18,7 @@ everything that was tried, including what failed, is in `log.md`, both next to t
 | 6 | What if judges give each chatbot a head start? | `plan-6.md` |
 | 7 | The first question again, with newer chatbots and judges (new data) | `plan-7.md` |
 
-**Is any of this new, and would anybody care?** See `literature.md`. For studies 1 to 6 it was written afterwards, which was the wrong order. For study 7 it came first.
+**Is any of this new, and would anybody care?** See `literature.md`. For studies 1 to 6 it was written afterwards, which was the wrong order. For study 7 it came first. A next question was checked the same way on 25 Dec and dropped before any study (one judge that says more, or more judges that say little?).
 
 ## Run it
 

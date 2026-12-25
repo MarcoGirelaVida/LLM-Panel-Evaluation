@@ -56,7 +56,19 @@ study are in `literature.md`.
 | Berti-Equille, arXiv 2611.04805 | Few labels: pick one, don't combine | 13 small models on exam questions, 20 labels |
 | Kim, arXiv 2605.16354 | Sample sizes with one judge | Formulas, no committee |
 | Hidden Measurement Error, arXiv 2604.11581 | Averaging judges and prompts helps against a single one | Searched for this comparison only |
-| Wang, Zhang & Choi, arXiv 2503.03064 | Marks beat verdicts for one judge | Not read in full |
+| Wang, Zhang & Choi, arXiv 2503.03064 | Marks beat verdicts for one judge | Full text searched, passages read |
+
+**Added for the question that was dropped** (one judge that says more, or more judges that say little; `literature.md`). MAPLE was read in full on 25 Dec 2026. In the others the full text was searched and the passages that matter were read.
+
+| Paper | What we use it for | What it says |
+|---|---|---|
+| Jinji, Atarashi, Takeuchi & Kashima, MAPLE, Findings of ACL 2026, doi 10.18653/v1/2026.findings-acl.1351 | Closest to the question | Essays: best judge with criteria 0.832, ten judges with one verdict 0.822 (our average of Table 3), both 0.838 |
+| Vaugrante & Hagendorff, arXiv 2610.05094 | Appendix D.5, Table 14 | Several models and a detailed prompt repair different errors |
+| Rahmani et al., JudgeBlender, arXiv 2412.13268 | Three prompts of one model against three models | About level, a little better with three models |
+| Subasic et al., Prompt Lottery, arXiv 2610.38076 | Section 5.1 | Reworded prompts of one model give more reliable verdicts than several models |
+| Farzi & Dietz, arXiv 2507.09488 | One small model with four criteria | Comes close to groups of models |
+| Hashemi et al., LLM-Rubric, arXiv 2501.00274 | One model, nine questions | Better than its single question. No committee |
+| Cao et al., JudgeProfile, arXiv 2609.36705 | Judges' marks for single qualities | Judges agree on them 88% of the time. No committee, and we found no open data |
 
 **Close, but not the same.** DIAL (arXiv 2609.31215), ANCHOR (2609.19599) and APTE (2612.10590) combine several judges with human
 votes for rankings. None reports what a committee is worth against its best judge, or compares it with twice the data. The

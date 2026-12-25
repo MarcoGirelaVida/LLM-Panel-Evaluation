@@ -37,7 +37,9 @@ from run_new_chatbots import LEVEL, MIN_DUELS, SAVED, SEED, SETS
 DRAWS = 1000
 MARKS = len(CRITERIA) + 1  # six marks and the verdict
 
-# What a judge tells us: only who is better / one number, as in the main comparison / all marks
+# What a judge tells us: only who is better (its own verdict, which can be a tie) / one number, as
+# in the main comparison / all marks. Until the morning of 25 Dec 2026 the first one was the sign of
+# the average mark. That is not what the judge said, and it is worth less.
 SAYS = {"only who is better": 1, "one number": 1, "all marks": MARKS}
 RATIOS = {
     "committee against best judge, only who is better": (
@@ -97,7 +99,7 @@ def explore(duels: Duels) -> dict[str, Any]:
         train = side == 0
         table = np.column_stack(
             [
-                np.sign(np.round(duels.gaps, 9)),
+                duels.answers[:, :, len(CRITERIA)],
                 one_number(duels, train),
                 everything(duels, train),
                 duels.log_length,

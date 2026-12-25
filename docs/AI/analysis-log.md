@@ -17,6 +17,17 @@ Course rule: record what was tried, what failed, and what AI tools got wrong and
 
 ---
 
+### 2026-12-25, morning: a next question, checked and dropped (pilot, branch `ai-pilot`)
+- **Who:** Claude Code (cloud), model Claude Opus 5.6
+- **Type:** exploratory
+- **Goal:** find out if "one judge that says more, or more judges that say little, at the same price" is worth a study
+- **What was done:** a full literature search before any plan (`docs/AI/pilot/literature.md`, "Checked and dropped"), and one more look at the data of study 7 (`scripts/explore_one_mark.py`)
+- **Result:** dropped. Others have compared both sides (closest: MAPLE, Findings of ACL 2026). If every member of the committee gives one mark for helpfulness instead of a yes or no, the lead of the single judge is gone in 2024 (−0.4%, 95% interval −0.9 to 0.1) and small in 2025 (0.8%, 0.1 to 1.4). File: `results/new_chatbots/one_mark.json`
+- **Dead ends / what failed:** no public data found for a fair test
+- **AI mistakes caught:** in the unplanned part of study 7, "only who is better" was the sign of the average mark and not the judge's own verdict. The lead of the single judge is 2.4% and 1.0%, not 4.1% and 1.8%. Noticed because a second script gave another number. The main results of study 7 don't change
+- **Deviation from the preregistration:** not part of it
+- **Next:** no further study with these judges. Study 1, limited by study 7, is the story
+
 ### 2026-12-25: the preregistered question on newer chatbots (pilot, branch `ai-pilot`)
 - **Who:** Claude Code (cloud), model Claude Opus 5.6; one separate agent of the same model as checker
 - **Type:** two main comparisons fixed in a plan before any judge was compared with a human vote in these data; the rest is exploratory
@@ -26,7 +37,7 @@ Course rule: record what was tried, what failed, and what AI tools got wrong and
 - **Dead ends / what failed:** "fewer judges" does not explain the small gain
 - **AI mistakes caught:** expected 2 to 6%; one interval at the wrong level (caught by the checker)
 - **Deviation from the preregistration:** not part of it (other data)
-- **Next:** one judge that says more against more judges that say little, at the same price. Needs a full literature search first
+- **Next:** one judge that says more against more judges that say little, at the same price. Needs a full literature search first (done, and dropped: see the entry above)
 
 ### 2026-12-25: three more studies of the pilot, checked against the literature (branch `ai-pilot`)
 - **Who:** Claude Code (cloud), model Claude Opus 5.6. Reader agents of the same model were the judge in study 5, three separate agents the checkers, one more played a beginner in the panel

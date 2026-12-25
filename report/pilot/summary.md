@@ -78,11 +78,12 @@ So one good judge of today and one good question beat the 32 old judges, for all
 If every judge may use all the marks that it gave, and not only their average, the gain is 2.6% (2.0 to 3.2) in 2024 and 1.5% (0.8 to 2.2) in 2025. For that you pay seven or eight judges instead of one.
 
 **Why less than in study 1?** Not because there are fewer judges: there, the best 8 already gave 7.4%. In study 1 a judge only said *who* is better. A committee of such judges also shows *how clear* the case is, because 30 votes to 2 is not 17 to 15. The new
-judges give marks, so one judge alone already shows that. This fits 2024 well and 2025 only a little.
+judges give marks, so one judge alone already shows that. This explains a good part of the difference for 2024 and almost nothing for 2025.
 
 ![What 100 votes are worth, by what we use of each judge](figures/new-chatbots.png)
 
-**The most useful line in this picture:** one judge that gives six marks is worth more than the whole committee if its members only say who is better (119 against 115, and 111 against 109). *We saw this afterwards, so it is an idea and not a finding.*
+**A small surprise in this picture:** one judge that gives six marks is worth a little more than the whole committee if its members only say who is better (119 against 117, and 111 against 110). But that is mostly because a mark says more than a yes or no: if every
+member gives one single mark, for helpfulness, the two are about level (119 against 120, and 111 against 110). *We saw all this afterwards, so it is an idea and not a finding.*
 
 The marks come from Bora Kargi and David Salinas (Conformal Elo, arXiv 2606.13221, CC BY 4.0). Details and the checker's objections: `docs/AI/pilot/plan-7.md`.
 
@@ -91,12 +92,18 @@ The marks come from Bora Kargi and David Salinas (Conformal Elo, arXiv 2606.1322
 **What is new in all this?** The question of studies 1 and 7, and the question of study 5. The methods are not. For studies 1 to 6 this check came too late, only after the studies. Details:
 `docs/AI/pilot/literature.md`.
 
-**What I would ask next.** *For the same money: one judge that says more, or more judges that say little?* Your own dataset can test it, because GPT-4 filled in a checklist there (143 for GPT-4 with its checklist, 139 for the 32 plain votes). A quick look found nobody who
-compares the two at the same price, but a real literature search has to come first.
+**The next question that I had recommended: checked and dropped.** *For the same money: one judge that says more, or more judges that say little?* This time the full search came first (about 30 searches, more than 20 papers opened), and it said stop. Others have compared the two, for
+student essays, search results and toxic texts. The answer depends on the task, and doing both often helps most. For essays, the best single judge with criteria puts 83.2% of the pairs in the right order, ten judges with one verdict each 82.2%, and both together 83.8% (MAPLE, ACL 2026). Nobody has to choose
+either, because six marks come in the same call as one. And I found no public data that could test it fairly. So I ran no new study.
+
+**What I would do instead.** Nothing more on judges with these data. Study 1, with study 7 as its limit, is a complete story for the project.
 
 **What it means for your project.** Study 1 holds for its 32 judges and its chatbots of 2023. "Committees save many human votes" would be too much to claim from it.
 
-*Corrected on 25 December:* an earlier version of this page recommended another question, whether old human votes help with a new, stronger chatbot, and said that nobody had tested it in order of time. Somebody has, and the answer
+*Corrected on the morning of 25 December:* the row "only who is better" of the picture above now uses what the judges really said. Before, it used the sign of their average mark, and the surprise looked almost twice as large (119 against 115, and 111 against 109). The main results of study 7 are
+the same as before.
+
+*Corrected earlier on 25 December:* an earlier version of this page recommended another question, whether old human votes help with a new, stronger chatbot, and said that nobody had tested it in order of time. Somebody has, and the answer
 is yes (Conformal Elo, arXiv 2606.13221, Appendix B.5).
 
 **How far to trust this**

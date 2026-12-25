@@ -2,6 +2,7 @@
 
 import json
 from dataclasses import replace
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -190,3 +191,15 @@ def test_interval_is_symmetric_on_the_log_scale():
     assert found["value"] == pytest.approx(np.exp(0.1))
     assert np.log(found["high"]) - 0.1 == pytest.approx(1.96 * 0.05, rel=0.03)
     assert found["value"] / found["low"] == pytest.approx(found["high"] / found["value"])
+
+
+def test_two_scripts_agree_about_what_the_judges_said():
+    """Once the verdict was the sign of the average mark here, and the judge's own word there."""
+    folder = Path(__file__).parents[1] / "results/new_chatbots"
+    first = json.loads((folder / "exploratory.json").read_text())
+    second = json.loads((folder / "one_mark.json").read_text())
+    for name, found in second.items():
+        shared = found["worth"].keys() & first[name]["worth"].keys()
+        assert len(shared) == 3
+        for rule in shared:
+            assert found["worth"][rule] == pytest.approx(first[name]["worth"][rule])

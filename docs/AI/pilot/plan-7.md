@@ -133,14 +133,22 @@ One thing was changed after the run: the harder test was first reported with a 9
 Our first thought was the number of judges: 8 instead of 32. That is not it. In the first study, the best 8 judges already gave 7.4%.
 
 A better explanation: **in the first study, a judge only said who is better.** Many plain votes together say more than one, because they also show how clear the case is: 30 to 2 is not 17 to 15. Here every judge gives marks, so one judge already shows how clear
-the case is. If we throw the marks away and keep only who is better, the gain grows again in 2024, but hardly in 2025:
+the case is. If we throw the marks away and keep only the judge's own verdict, the gain grows again in 2024, but not in 2025:
 
 | What we use of each judge | 2024: best judge, committee | Gain | 2025: best judge, committee | Gain |
 |---|---|---|---|---|
-| only who is better | 110, 115 | 4.6% (3.3 to 5.9) | 107, 109 | 2.1% (1.7 to 2.5) |
+| only who is better | 113, 117 | 3.6% (2.9 to 4.4) | 108, 110 | 1.6% (1.2 to 2.0) |
 | the average of its marks | 117, 118 | 0.9% | 108, 110 | 1.7% |
 | all six marks and who is better | 119, 122 | 2.6% | 111, 113 | 1.5% |
 
-(95% intervals.) Without ties, as in the first study, plain votes give 6.0% (3.8 to 8.3) in 2024 and 2.8% (2.2 to 3.4) in 2025. So this explains most of the difference for 2024 and little of it for 2025.
+(95% intervals.) Without ties, as in the first study, plain verdicts give 5.7% (3.9 to 7.4) in 2024 and 2.1% (1.5 to 2.6) in 2025. So this explains a good part of the difference for 2024 and almost nothing for 2025.
 
-What holds in both years: **one judge that gives six marks is worth more than the whole committee if its members only say who is better**, by 4.1% (3.3 to 4.9) and 1.8% (1.1 to 2.5). This was found after looking at the data. It needs a test of its own, on other data.
+What holds in both years: **one judge that gives six marks is worth more than the whole committee if its members only say who is better**, by 2.4% (1.6 to 3.1) and 1.0% (0.4 to 1.6). This was found after looking at the data.
+
+**But that comparison is unfair: marks on one side, yes or no on the other.** So we looked again (`scripts/explore_one_mark.py`, also not planned). Now every member of the committee gives one single mark, for helpfulness. The one judge with its six marks is then level with
+the committee in 2024 (−0.4%, −0.9 to 0.1) and barely ahead in 2025 (0.8%, 0.1 to 1.4). With one of the other five questions the committee is weaker, except for completeness in 2025. A mark says more than a yes or no, and that is most of the surprise.
+
+We first wanted to give this question a study of its own. The full literature search came first and said no: see "Checked and dropped" in `literature.md`.
+
+**Corrected on the morning of 25 Dec.** Until then, the row "only who is better" did not use what the judges had said, but the sign of their average mark. That is level in only 7 to 8% of the cases, while the judges' own verdict is level in 30 to 34%
+(a tie, or another winner when the two answers were swapped). The old row was 110, 115, 4.6% for 2024 and 107, 109, 2.1% for 2025, and the lead of the one judge was 4.1% and 1.8%. The two main comparisons and the harder test never used this row.

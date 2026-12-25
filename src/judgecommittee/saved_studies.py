@@ -270,6 +270,7 @@ def seventh_study(run: Run) -> list[Block]:
     with newer, open judges. Shows the saved results of scripts/run_new_chatbots.py. The
     plan is docs/AI/pilot/plan-7.md. The judges' marks come from Kargi and Salinas (2606.13221)."""
     result, more = _saved("new_chatbots/result.json"), _saved("new_chatbots/exploratory.json")
+    one_mark = _saved("new_chatbots/one_mark.json")
     old, new = result["lmarena100k"], result["lmarena140k"]
     hard_old, hard_new = (r["strict: six marks and the verdict"]["gain"] for r in (old, new))
     shown = [
@@ -284,20 +285,22 @@ def seventh_study(run: Run) -> list[Block]:
     names = {
         "best judge, only who is better": ("best judge says only who is better", "baseline"),
         "committee, only who is better": ("committee, each says only who is better", "committee"),
+        "committee, helpfulness": ("committee, each gives one mark for helpfulness", "committee"),
         "best judge, one number": ("best judge gives marks, we use the average", "baseline"),
         "committee, one number": ("committee gives marks, we use the averages", "committee"),
         "best judge, all marks": ("best judge gives marks, we use everything", "baseline"),
         "committee, all marks": ("committee gives marks, we use everything", "committee"),
     }
     for name, year in (("lmarena100k", "2024, 8 judges"), ("lmarena140k", "2025, 7 judges")):
-        rows = _worth(more[name]["worth"], names)
+        rows = _worth(more[name]["worth"] | one_mark[name]["worth"], names)
         shown.append(blocks.bars(f"What 100 human votes are worth ({year})", rows, WORTH, 100))
     return [
         *shown,
         blocks.text(
-            "Looked up afterwards, not planned: one judge that gives six marks is worth more than "
-            "the whole committee if its members only say who is better. So before you pay for more "
-            "judges, ask the best one for more than a yes or no."
+            "Looked up afterwards, not planned: a mark from 1 to 10 says more than a yes or no. "
+            "One judge that gives six marks is about as good as the whole committee if each member "
+            "gives only one mark. Best is a committee that gives all its marks, but it costs seven "
+            "or eight times as much as one judge."
         ),
     ]
 

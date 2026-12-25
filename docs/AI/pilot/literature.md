@@ -3,6 +3,8 @@
 Written on 25 Dec 2026, after studies 4 to 6 were finished. That order was wrong: this check should have come first, and from now on
 it does. **Corrected later that night, after a wrong claim of ours: see "What is left to do".** For each study: who has done it, who has answered something close, and would anybody care about the answer?
 
+**Added on the morning of 25 Dec:** the next question that we had recommended is checked and dropped, and one number of study 7 is corrected. See "Checked and dropped" near the end.
+
 **In one line:** studies 1, 5 and 7 ask something that we found nowhere else, study 4 explains why a popular trick gives so little here,
 study 6 repeats a known idea, and studies 2 and 3 are small steps with one open doubt.
 
@@ -82,17 +84,51 @@ its three dates lie within one month. That is not enough for a study of its own,
 *How we missed it.* The tool that reads web pages stopped after 100,000 characters, and this paper is almost twice as long. We had read "random splits" in the main text and taken it
 for everything. After that we searched the full text of the 14 closest papers for the claims in this file that rest on them. One more passage had been missed (see "Committees" above). The other claims that we checked hold.
 
-1. **One judge that says more, or more judges that say little, for the same money?** *(our recommendation now)*. Study 7 found by accident that one judge with six marks is worth more than a committee of seven or eight that only
-   says who is better. Preference Dissection points the same way: GPT-4's vote with its checklist is worth 143, the votes of all 32 judges 139. That marks beat plain verdicts for a *single* judge is known
-   ([Wang, Zhang & Choi](https://doi.org/10.48550/arXiv.2503.03064), not read in full; [Sahoo et al.](https://doi.org/10.48550/arXiv.2506.02945)). We did not find a comparison with a committee at the same price, but this was a **quick look only**
-   (three web searches and one on OpenAlex). The full search has to come before a plan.
-2. **A clean test of a strong judge** on votes that are younger than the judge. It settles the doubt of study 3. The 140K votes can't do it, because they are older than today's judges.
-3. **How often do judges read past the click?** A short check of published satisfaction data sets. Cheap, and a clear warning for others.
+1. **A clean test of a strong judge** on votes that are younger than the judge. It settles the doubt of study 3. The 140K votes can't do it, because they are older than today's judges.
+2. **How often do judges read past the click?** A short check of published satisfaction data sets. Cheap, and a clear warning for others.
 
 *Done on 25 Dec: the question of study 1 on newer chatbots.* That was number 1 on this list. See `plan-7.md`.
 
-Not worth more effort: more judges of the same kind, choosing pairs for a plain average, a better head start.
+*Checked on 25 Dec and dropped: one judge that says more, or more judges that say little?* See the next section.
 
-**Coverage.** About 40 searches (web, OpenAlex, the papers that cite Dorner et al. and Conformal Elo) on 25 Dec 2026. Most papers came to us as automatic summaries. For the 14 closest ones
+Not worth more effort: more judges of the same kind, choosing pairs for a plain average, a better head start. **For the project itself, study 1 with study 7 as its limit is enough.**
+
+## Checked and dropped: one judge that says more, or more judges that say little?
+
+This was our recommendation after study 7. On the morning of 25 Dec we did the full search before any plan, and stopped there. No new study was run.
+
+**The question in an example.** Three teachers each say only "essay A is better". One teacher gives six marks, for clarity, arguments and so on. Whom should you believe?
+
+**Others have compared the two.** The answer depends on the task. Doing both helps most in the first two papers, but not in the last one.
+
+| Paper | Task | One judge that says more | Several judges that say less | Both |
+|---|---|---|---|---|
+| [MAPLE](https://doi.org/10.18653/v1/2026.findings-acl.1351), ACL 2026 | Student essays | **0.832** (best judge, 4 to 6 criteria) | 0.822 (ten judges, one verdict each) | 0.838 |
+| [Vaugrante & Hagendorff](https://doi.org/10.48550/arXiv.2610.05094), Appendix D.5 | Sentiment, toxicity | One detailed prompt: 32% less error per level on toxicity | Three models: 2.7% less (21% on sentiment). They lower the *average* bias more than three scales or three prompts of one model do | "complements rather than alternatives" |
+| [JudgeBlender](https://doi.org/10.48550/arXiv.2412.13268) | Search results | Three prompts, one model: 0.244 | Three models: **0.262** (level on a second measure) | – |
+| [Prompt Lottery](https://doi.org/10.48550/arXiv.2610.38076), Section 5.1 | Several | Reworded prompts of one model: **more reliable** (figures only) | Several models | tested, less reliable than reworded prompts |
+
+(MAPLE: how often two essays are put in the right order. The 0.822 is our average of its Table 3, and which judge is best was only known afterwards. JudgeBlender: agreement with people, kappa.) Two more fit:
+[four criteria for one small model](https://doi.org/10.48550/arXiv.2507.09488) come close to groups of models in a public contest, and in
+[JudgeMoE](https://doi.org/10.48550/arXiv.2610.07109) marks with their probabilities help a committee more than bare marks do (0.310 against 0.263, both together 0.367).
+
+No paper that we found has exactly our version: weights learned from people, chatbots that were left out, and the result in human votes. That gap is real but small, for three reasons.
+
+1. **Our surprise was mostly an unfair comparison.** One judge gave *marks*, the committee gave *yes or no*. If each member may give one single mark, for helpfulness, the lead is gone in 2024 (−0.4%, 95% interval −0.9 to 0.1) and tiny in 2025
+   (0.8%, 0.1 to 1.4). Helpfulness was the best of the six questions in 2024 and the second best in 2025, and we picked it after looking. That marks say more than a yes or no is known.
+2. **Nobody has to choose.** Six marks come in the same call as one. So a committee can give them all too, and then it is ahead again, by 2.6% and 1.5% (study 7), for seven or eight times the price.
+3. **We found no data for a fair test.** The idea came from the LMArena duels, so it needs others: several judges, marks for each criterion, and people's votes. The public sets that we found are too small or miss one of the three. With about 660 answers the
+   interval would be around ±4% (our rough estimate), and the effect is 1 to 2%.
+
+**One number of ours was wrong here.** In study 7 we wrote that one judge with six marks beats a committee that only says who is better by 4.1% and 1.8%. The "who is better" was not what the judges had said: we had taken the sign of their average mark. That is level in only 7 to 8% of
+the cases, while the judges' own verdict is level in 30 to 34% (a tie, or another winner when the two answers were swapped). With their own verdicts the lead is **2.4%** (1.6 to 3.1) and **1.0%** (0.4 to 1.6). The two main results of study 7 don't use this number. Details in `plan-7.md`.
+
+*How we searched:* about 30 searches (web, Consensus, OpenAlex, and the papers that cite MAPLE), more than 20 papers opened. MAPLE was read in full. In the others we searched the full text and read the passages that matter. Also searched, with nothing on this
+comparison: [LLM-Rubric](https://doi.org/10.48550/arXiv.2501.00274), [JudgeProfile](https://doi.org/10.48550/arXiv.2609.36705), [Auto-Prompt Ensemble](https://doi.org/10.48550/arXiv.2510.06538), [Ask Which, Not How Good](https://doi.org/10.48550/arXiv.2609.27787),
+[Decision Models vs. LLMs](https://doi.org/10.48550/arXiv.2609.29769), [LLM-as-a-jury](https://doi.org/10.48550/arXiv.2602.16610), [Not All Criteria Matter](https://doi.org/10.48550/arXiv.2610.19915) and [MatrixReward](https://doi.org/10.48550/arXiv.2610.00389).
+
+## How far to trust this file
+
+**Coverage.** Not counting the section above: about 40 searches (web, OpenAlex, the papers that cite Dorner et al. and Conformal Elo) on 25 Dec 2026. Most papers came to us as automatic summaries. For the 14 closest ones
 we then searched the full text by keyword and read the passages that matter, but not every page. "Not found" is not "does not exist", as this file shows, and preprints of the
 last weeks may be missing.
