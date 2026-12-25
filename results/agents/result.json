@@ -1,97 +1,97 @@
 {
-  "sessions": 1504,
-  "people": 1489,
+  "sessions": 1494,
+  "people": 1479,
   "agents": 32,
-  "share of yes": 0.8311,
+  "share of yes": 0.834,
   "main": {
     "1. the judge on top of the free numbers": {
-      "value": 1.0639,
-      "low": 1.027,
-      "high": 1.102
+      "value": 1.054,
+      "low": 1.0188,
+      "high": 1.0903
     },
     "2. listen to the person instead of the agent": {
-      "value": 1.0359,
-      "low": 1.0097,
-      "high": 1.0628
+      "value": 1.0165,
+      "low": 0.9933,
+      "high": 1.0402
     }
   },
   "description": {
     "the agent's report on top of the person's words": {
-      "value": 0.9963,
-      "low": 0.9784,
-      "high": 1.0145
+      "value": 1.0019,
+      "low": 0.9843,
+      "high": 1.0198
     },
     "the person's words on top of the agent's report": {
-      "value": 1.0321,
-      "low": 1.0131,
-      "high": 1.0514
+      "value": 1.0184,
+      "low": 1.0007,
+      "high": 1.0365
     },
     "person instead of agent, both with free numbers": {
-      "value": 1.0359,
-      "low": 1.0128,
-      "high": 1.0595
+      "value": 1.0198,
+      "low": 0.9998,
+      "high": 1.0402
     },
     "ask 'will they say yes' instead of 'is it done'": {
-      "value": 1.0174,
-      "low": 1.0095,
-      "high": 1.0254
+      "value": 1.0154,
+      "low": 1.0077,
+      "high": 1.0232
     },
     "three readings instead of one": {
-      "value": 1.009,
-      "low": 0.9959,
-      "high": 1.0222
+      "value": 1.0057,
+      "low": 0.9951,
+      "high": 1.0165
     }
   },
   "τ": {
     "free numbers": {
-      "value": 1.0004,
-      "low": 0.9922,
-      "high": 1.0086
+      "value": 1.0002,
+      "low": 0.992,
+      "high": 1.0085
     },
     "only the person": {
-      "value": 1.072,
-      "low": 1.0398,
-      "high": 1.1052
+      "value": 1.0549,
+      "low": 1.0277,
+      "high": 1.0828
     },
     "only the agent": {
-      "value": 1.0348,
-      "low": 1.0135,
-      "high": 1.0566
+      "value": 1.0378,
+      "low": 1.0155,
+      "high": 1.0605
     },
     "person and agent": {
-      "value": 1.068,
-      "low": 1.0374,
-      "high": 1.0995
+      "value": 1.0569,
+      "low": 1.0281,
+      "high": 1.0865
     },
     "only the person, with free numbers": {
-      "value": 1.0703,
-      "low": 1.0367,
-      "high": 1.105
+      "value": 1.0541,
+      "low": 1.0254,
+      "high": 1.0837
     },
     "only the agent, with free numbers": {
-      "value": 1.0333,
-      "low": 1.0115,
-      "high": 1.0555
+      "value": 1.0336,
+      "low": 1.0109,
+      "high": 1.0568
     },
     "person and agent, with free numbers": {
-      "value": 1.0642,
-      "low": 1.0332,
-      "high": 1.0962
+      "value": 1.0542,
+      "low": 1.0246,
+      "high": 1.0847
     },
     "person and agent, one question: done": {
-      "value": 1.0376,
-      "low": 1.0153,
-      "high": 1.0604
+      "value": 1.0272,
+      "low": 1.008,
+      "high": 1.0467
     },
     "person and agent, one question: yes": {
-      "value": 1.0557,
-      "low": 1.028,
-      "high": 1.0841
+      "value": 1.043,
+      "low": 1.0184,
+      "high": 1.0682
     },
     "all three readings": {
-      "value": 1.0776,
-      "low": 1.0423,
-      "high": 1.1141
+      "value": 1.0629,
+      "low": 1.0316,
+      "high": 1.0953
     }
   }
 }

@@ -115,7 +115,7 @@ def chatbots(votes: Votes, rng: np.random.Generator) -> tuple[dict[str, object],
 def agents(rng: np.random.Generator) -> tuple[dict[str, object], pd.DataFrame]:
     """The same for the 32 agents: 47 people and the judge read the same sessions.
 
-    The truth is what people said in the other sessions of the agent.
+    The truth is what people said in the sessions of the agent that we did not draw.
     """
     table, yes = run_agents.load()
     group = pd.factorize(table["model"], sort=True)[0]
@@ -123,15 +123,16 @@ def agents(rng: np.random.Generator) -> tuple[dict[str, object], pd.DataFrame]:
     x = np.column_stack([np.ones(len(x)), (x - x.mean(axis=0)) / x.std(axis=0)])
     known = pd.read_csv(ROOT / "results/agents/by_agent.csv").sort_values("agent")
     truth = known["yes in other sessions"].to_numpy()
-    noise = truth * (1 - truth) / (known["all answers"].to_numpy() - 47)
+    noise = known["noise of the other answers"].to_numpy()
     p = np.zeros(len(yes))
     for g in range(len(truth)):
         b = logistic(x[group != g], yes[group != g], np.ones((group != g).sum()))
         p[group == g] = expit(x[group == g] @ b)
     count = np.bincount(group)
     guess, people = np.bincount(group, p) / count, np.bincount(group, yes) / count
-    spread = np.array([p[group == g].var(ddof=1) / 47 for g in range(len(truth))])
-    miss_noise = np.array([(yes - p)[group == g].var(ddof=1) / 47 for g in range(len(truth))])
+    spread = np.array([p[group == g].var(ddof=1) / count[g] for g in range(len(truth))])
+    miss_noise = np.array([(yes - p)[group == g].var(ddof=1) / count[g] for g in range(len(truth))])
+    own_noise = people * (1 - people) / (count - 1)
     rows = []
     for g in range(len(truth)):
         rest = np.arange(len(truth)) != g
@@ -139,6 +140,8 @@ def agents(rng: np.random.Generator) -> tuple[dict[str, object], pd.DataFrame]:
         left = max(left, SMALLEST)
         trust = left / (left + miss_noise[g])
         middle = float(truth[rest].mean())
+        apart = max(float(((people - truth.mean()) ** 2)[rest].mean() - own_noise[rest].mean()), 0)
+        pull = apart / (apart + own_noise[g])
         slope, less = stretched(guess[rest], truth[rest], (noise + spread)[rest], middle)
         far = middle + slope * (guess[g] - middle)
         rows.append(
@@ -147,7 +150,7 @@ def agents(rng: np.random.Generator) -> tuple[dict[str, object], pd.DataFrame]:
                 "people in other sessions": truth[g],
                 "47 people": people[g],
                 "judge alone": guess[g],
-                "judge and 47 people": guess[g] + people[g] - guess[g],
+                "47 people, pulled to the average agent": middle + pull * (people[g] - middle),
                 "head start": guess[g] + trust * (people[g] - guess[g]),
                 "the average agent": middle,
                 "judge alone, stretched": far,
@@ -156,7 +159,6 @@ def agents(rng: np.random.Generator) -> tuple[dict[str, object], pd.DataFrame]:
             }
         )
     found = pd.DataFrame(rows)
-    one_vote = truth * (1 - truth)
     kinds = [
         "47 people",
         "judge alone",
@@ -165,10 +167,14 @@ def agents(rng: np.random.Generator) -> tuple[dict[str, object], pd.DataFrame]:
         "judge alone, stretched",
     ]
     return {
-        "worth, in human answers": {
-            k: worth(one_vote, (found[k].to_numpy() - truth) ** 2 - noise, rng) for k in kinds
-        }
-    }, found.drop(columns="judge and 47 people")
+        "mean squared distance from the truth": {
+            k: round(float(((found[k].to_numpy() - truth) ** 2).mean()), 6) for k in kinds
+        },
+        "of this, noise of the truth": round(float(noise.mean()), 6),
+        "agents for which this is closer than 47 people": {
+            k: int((abs(found[k] - truth) < abs(people - truth)).sum()) for k in kinds[1:]
+        },
+    }, found
 
 
 def main() -> None:

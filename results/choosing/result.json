@@ -6,9 +6,9 @@
       "high": 1.0309
     },
     "2. agents": {
-      "value": 1.0416,
-      "low": 1.0195,
-      "high": 1.0642
+      "value": 1.0401,
+      "low": 1.018,
+      "high": 1.0628
     }
   },
   "τ": {
@@ -23,21 +23,21 @@
       "high": 1.4749
     },
     "agents, by chance": {
-      "value": 1.0673,
-      "low": 1.0339,
-      "high": 1.1018
+      "value": 1.0536,
+      "low": 1.0251,
+      "high": 1.0829
     },
     "agents, chosen": {
-      "value": 1.1117,
-      "low": 1.0619,
-      "high": 1.1638
+      "value": 1.0959,
+      "low": 1.0507,
+      "high": 1.1431
     }
   },
   "agents": {
-    "promised": 1.11819,
-    "error by chance": 0.0006,
-    "interval by chance": 0.939,
-    "error chosen": 0.00057,
-    "interval chosen": 0.9375
+    "promised": 1.10331,
+    "error by chance": 0.00057,
+    "interval by chance": 0.945,
+    "error chosen": 0.00056,
+    "interval chosen": 0.9345
   }
 }

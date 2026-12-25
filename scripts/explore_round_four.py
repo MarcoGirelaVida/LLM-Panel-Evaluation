@@ -47,8 +47,8 @@ def right_order(score: Array, yes: Array, group: NDArray[np.int64], weights: Arr
 def order_of_agents(rows: pd.DataFrame, rng: np.random.Generator) -> dict[str, object]:
     """Who sorts the 32 agents better, 47 people or the judge that read the same 47 sessions?
 
-    Both are compared with what people said in all other sessions of the agent. The intervals come
-    from drawing the 32 agents again.
+    Both are compared with what people said in the sessions that we did not draw. The intervals
+    come from drawing the 32 agents again.
     """
     truth = rows["yes in other sessions"].to_numpy()
     witnesses = {
@@ -90,6 +90,7 @@ def agents() -> tuple[dict[str, object], pd.DataFrame]:
     ]
     spoken = pd.concat(parts).set_index("session_id").loc[table["session_id"], "languages"]
     english = np.array([len(x) > 0 and x[0] == "en" for x in spoken])
+    clicked_at_once = (table["click"] == table["node_id"]).to_numpy()
     messages = np.expm1(table["messages"].to_numpy()).round().astype(int)
     slices: dict[str, NDArray[np.bool_]] = {
         "all": messages > 0,
@@ -98,6 +99,8 @@ def agents() -> tuple[dict[str, object], pd.DataFrame]:
         "6 messages or more": messages > 5,
         "English": english,
         "other languages": ~english,
+        "text not changed by the repair": clicked_at_once,
+        "text cut at an earlier click": ~clicked_at_once,
     }
 
     def look(w: Array) -> dict[tuple[str, str, str], float]:
@@ -141,16 +144,23 @@ def agents() -> tuple[dict[str, object], pd.DataFrame]:
         pd.read_parquet(f, columns=["session_id", "model"])
         for f in sorted((ARENA / "sessions").glob("*.parquet"))
     )
-    share = everyone.merge(models, on="session_id").groupby("model")["score"].agg(["mean", "size"])
+    drawn = pd.read_csv(ROOT / "results/agents/sessions.csv")["session_id"]
+    others = everyone[~everyone["session_id"].isin(drawn)].merge(models, on="session_id")
+    others["mean"] = others.groupby("model")["score"].transform("mean")
+    others["off"] = others["score"] - others["mean"]
+    share = others.groupby("model")["score"].agg(["mean", "size"])
+    # The answers within one session are alike, so the noise is counted per session.
+    per_session = others.groupby(["model", "session_id"])["off"].sum() ** 2
+    noise = per_session.groupby("model").sum() / share["size"] ** 2
     judged = table.assign(yes=yes).groupby("model")
     rows = pd.DataFrame(
         {
             "company": judged["model_organization"].first(),
             "yes in the sample": judged["yes"].mean(),
-            "yes in all sessions": share["mean"],
-            "all answers": share["size"],
-            "yes in other sessions": (share["mean"] * share["size"] - judged["yes"].sum())
-            / (share["size"] - judged["yes"].size()),
+            "sessions read": judged["yes"].size(),
+            "yes in other sessions": share["mean"],
+            "other answers": share["size"],
+            "noise of the other answers": noise,
             **{f"judge, {h}": judged[f"{h} yes"].mean() / 100 for h in ("person", "agent", "both")},
         }
     )
@@ -168,7 +178,7 @@ def agents() -> tuple[dict[str, object], pd.DataFrame]:
     names = ("judge", "people", "judge more than people")
     result: dict[str, object] = {
         "slices": by_slice,
-        "order of the 32 agents, correlation with all other sessions": order_of_agents(rows, rng),
+        "order of the 32 agents, correlation with sessions not drawn": order_of_agents(rows, rng),
         "agents of Anthropic minus others": {
             name: [round(v, 4), *middle(favours[:, i])]
             for i, (name, v) in enumerate(zip(names, favour(ones), strict=True))
@@ -180,7 +190,7 @@ def agents() -> tuple[dict[str, object], pd.DataFrame]:
             },
         },
     }
-    return result, rows.round(4)
+    return result, rows.round(6)
 
 
 def choosing() -> dict[str, object]:
@@ -251,7 +261,7 @@ def main() -> None:
         text = json.dumps(result, indent=1, ensure_ascii=False)
         print(text)
         (ROOT / "results" / folder / "exploratory.json").write_text(text + "\n")
-    print(rows.sort_values("yes in all sessions").head(3).to_string())
+    print(rows.sort_values("yes in other sessions").head(3).to_string())
     rows.to_csv(ROOT / "results/agents/by_agent.csv", index_label="agent")
 
 

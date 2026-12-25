@@ -1,347 +1,445 @@
 {
  "slices": {
   "all": {
-   "sessions": 1504,
-   "share of yes": 0.8311,
+   "sessions": 1494,
+   "share of yes": 0.834,
    "free numbers, τ": [
-    1.0004,
+    1.0002,
     1.0,
-    1.0107
+    1.0102
    ],
    "free numbers, right order": [
-    0.5201,
-    0.4388,
-    0.5739
+    0.5205,
+    0.4421,
+    0.5749
    ],
    "only the person, τ": [
-    1.072,
-    1.0433,
-    1.1044
+    1.0549,
+    1.0308,
+    1.0835
    ],
    "only the person, right order": [
-    0.6828,
-    0.6439,
-    0.72
+    0.6679,
+    0.6299,
+    0.709
    ],
    "only the agent, τ": [
-    1.0348,
-    1.0145,
-    1.0554
+    1.0378,
+    1.0175,
+    1.0616
    ],
    "only the agent, right order": [
-    0.6486,
-    0.6048,
-    0.6864
+    0.659,
+    0.6149,
+    0.6978
    ],
    "person and agent, τ": [
-    1.068,
-    1.039,
-    1.0978
+    1.0569,
+    1.03,
+    1.0891
    ],
    "person and agent, right order": [
-    0.6906,
-    0.6513,
-    0.7261
+    0.6814,
+    0.6396,
+    0.7197
    ],
    "person instead of agent, τ ratio": [
-    1.0359,
-    1.0124,
-    1.0581
+    1.0165,
+    0.997,
+    1.0369
    ]
   },
   "1 message": {
-   "sessions": 163,
-   "share of yes": 0.8589,
+   "sessions": 307,
+   "share of yes": 0.8111,
    "free numbers, τ": [
-    1.0001,
+    1.004,
     1.0,
-    1.0901
+    1.0568
    ],
    "free numbers, right order": [
-    0.6154,
-    0.2772,
-    0.7832
+    0.534,
+    0.3458,
+    0.6573
    ],
    "only the person, τ": [
-    1.0908,
-    1.0088,
-    1.263
+    1.0197,
+    1.0006,
+    1.0705
    ],
    "only the person, right order": [
-    0.7231,
-    0.5185,
-    0.8704
+    0.5887,
+    0.4643,
+    0.703
    ],
    "only the agent, τ": [
-    1.018,
-    1.0001,
-    1.136
+    1.0104,
+    1.0,
+    1.0538
    ],
    "only the agent, right order": [
-    0.6538,
-    0.4347,
-    0.8315
+    0.5773,
+    0.4474,
+    0.7025
    ],
    "person and agent, τ": [
-    1.038,
-    1.0002,
-    1.1864
+    1.0262,
+    1.0006,
+    1.0867
    ],
    "person and agent, right order": [
-    0.6308,
-    0.4341,
-    0.8121
+    0.6485,
+    0.5201,
+    0.7579
    ],
    "person instead of agent, τ ratio": [
-    1.0716,
-    0.9858,
-    1.186
+    1.0091,
+    0.9797,
+    1.046
    ]
   },
   "2 to 5 messages": {
-   "sessions": 777,
-   "share of yes": 0.8327,
+   "sessions": 745,
+   "share of yes": 0.8362,
    "free numbers, τ": [
-    1.0021,
-    1.0,
-    1.0151
-   ],
-   "free numbers, right order": [
-    0.5338,
-    0.4337,
-    0.5972
-   ],
-   "only the person, τ": [
-    1.0565,
-    1.0253,
-    1.1003
-   ],
-   "only the person, right order": [
-    0.6713,
-    0.6128,
-    0.7291
-   ],
-   "only the agent, τ": [
-    1.0436,
-    1.0155,
-    1.0794
-   ],
-   "only the agent, right order": [
-    0.6672,
-    0.5992,
-    0.7203
-   ],
-   "person and agent, τ": [
-    1.0679,
-    1.03,
-    1.1162
-   ],
-   "person and agent, right order": [
-    0.6882,
-    0.6296,
-    0.7462
-   ],
-   "person instead of agent, τ ratio": [
-    1.0124,
-    0.9837,
-    1.0449
-   ]
-  },
-  "6 messages or more": {
-   "sessions": 564,
-   "share of yes": 0.8209,
-   "free numbers, τ": [
-    1.0,
-    1.0,
-    1.0188
-   ],
-   "free numbers, right order": [
-    0.4871,
-    0.3906,
-    0.5802
-   ],
-   "only the person, τ": [
-    1.1022,
-    1.0492,
-    1.175
-   ],
-   "only the person, right order": [
-    0.7096,
-    0.6336,
-    0.7816
-   ],
-   "only the agent, τ": [
-    1.0318,
-    1.0072,
-    1.0728
-   ],
-   "only the agent, right order": [
-    0.6464,
-    0.5637,
-    0.7103
-   ],
-   "person and agent, τ": [
-    1.0868,
-    1.0406,
-    1.1487
-   ],
-   "person and agent, right order": [
-    0.7035,
-    0.6356,
-    0.7694
-   ],
-   "person instead of agent, τ ratio": [
-    1.0683,
-    1.0269,
-    1.1178
-   ]
-  },
-  "English": {
-   "sessions": 795,
-   "share of yes": 0.839,
-   "free numbers, τ": [
-    1.0001,
-    1.0,
-    1.015
-   ],
-   "free numbers, right order": [
-    0.4959,
-    0.4071,
-    0.5743
-   ],
-   "only the person, τ": [
-    1.0696,
-    1.0322,
-    1.1163
-   ],
-   "only the person, right order": [
-    0.6844,
-    0.6163,
-    0.7369
-   ],
-   "only the agent, τ": [
-    1.0277,
-    1.0067,
-    1.0579
-   ],
-   "only the agent, right order": [
-    0.6369,
-    0.5757,
-    0.6957
-   ],
-   "person and agent, τ": [
-    1.0587,
-    1.0251,
-    1.1021
-   ],
-   "person and agent, right order": [
-    0.6864,
-    0.6283,
-    0.741
-   ],
-   "person instead of agent, τ ratio": [
-    1.0408,
-    1.0125,
-    1.0734
-   ]
-  },
-  "other languages": {
-   "sessions": 709,
-   "share of yes": 0.8223,
-   "free numbers, τ": [
-    1.0017,
+    1.0008,
     1.0,
     1.0196
    ],
    "free numbers, right order": [
-    0.5377,
-    0.4311,
-    0.608
+    0.5197,
+    0.4057,
+    0.5979
    ],
    "only the person, τ": [
-    1.0791,
-    1.0401,
-    1.1285
+    1.0513,
+    1.0178,
+    1.0962
    ],
    "only the person, right order": [
-    0.6836,
-    0.6248,
-    0.7437
+    0.6648,
+    0.5969,
+    0.7251
    ],
    "only the agent, τ": [
-    1.0527,
-    1.0212,
-    1.0948
+    1.0432,
+    1.0132,
+    1.0839
    ],
    "only the agent, right order": [
-    0.6603,
-    0.6007,
-    0.7255
+    0.662,
+    0.6003,
+    0.7226
    ],
    "person and agent, τ": [
-    1.0851,
-    1.0414,
-    1.142
+    1.0493,
+    1.0171,
+    1.0955
    ],
    "person and agent, right order": [
-    0.7046,
-    0.644,
-    0.7636
+    0.6581,
+    0.5929,
+    0.7222
    ],
    "person instead of agent, τ ratio": [
-    1.025,
-    0.9899,
-    1.0602
+    1.0078,
+    0.9789,
+    1.0385
+   ]
+  },
+  "6 messages or more": {
+   "sessions": 442,
+   "share of yes": 0.8462,
+   "free numbers, τ": [
+    1.0002,
+    1.0,
+    1.025
+   ],
+   "free numbers, right order": [
+    0.486,
+    0.3735,
+    0.6019
+   ],
+   "only the person, τ": [
+    1.107,
+    1.0442,
+    1.1966
+   ],
+   "only the person, right order": [
+    0.7316,
+    0.6422,
+    0.8152
+   ],
+   "only the agent, τ": [
+    1.0602,
+    1.0213,
+    1.1243
+   ],
+   "only the agent, right order": [
+    0.7001,
+    0.6079,
+    0.7799
+   ],
+   "person and agent, τ": [
+    1.1159,
+    1.052,
+    1.2119
+   ],
+   "person and agent, right order": [
+    0.7384,
+    0.6484,
+    0.817
+   ],
+   "person instead of agent, τ ratio": [
+    1.0441,
+    0.9978,
+    1.1027
+   ]
+  },
+  "English": {
+   "sessions": 792,
+   "share of yes": 0.8422,
+   "free numbers, τ": [
+    1.0006,
+    1.0,
+    1.014
+   ],
+   "free numbers, right order": [
+    0.5335,
+    0.4351,
+    0.6115
+   ],
+   "only the person, τ": [
+    1.0545,
+    1.0207,
+    1.0995
+   ],
+   "only the person, right order": [
+    0.6526,
+    0.5891,
+    0.7201
+   ],
+   "only the agent, τ": [
+    1.0298,
+    1.0088,
+    1.062
+   ],
+   "only the agent, right order": [
+    0.6423,
+    0.5802,
+    0.7013
+   ],
+   "person and agent, τ": [
+    1.0552,
+    1.0212,
+    1.0999
+   ],
+   "person and agent, right order": [
+    0.6973,
+    0.6346,
+    0.7546
+   ],
+   "person instead of agent, τ ratio": [
+    1.024,
+    1.0009,
+    1.0501
+   ]
+  },
+  "other languages": {
+   "sessions": 702,
+   "share of yes": 0.8248,
+   "free numbers, τ": [
+    1.0002,
+    1.0,
+    1.0175
+   ],
+   "free numbers, right order": [
+    0.5367,
+    0.4189,
+    0.6053
+   ],
+   "only the person, τ": [
+    1.0582,
+    1.0245,
+    1.1039
+   ],
+   "only the person, right order": [
+    0.6812,
+    0.6185,
+    0.7427
+   ],
+   "only the agent, τ": [
+    1.0496,
+    1.0182,
+    1.0953
+   ],
+   "only the agent, right order": [
+    0.6673,
+    0.5993,
+    0.7302
+   ],
+   "person and agent, τ": [
+    1.0603,
+    1.0223,
+    1.1118
+   ],
+   "person and agent, right order": [
+    0.6727,
+    0.602,
+    0.7352
+   ],
+   "person instead of agent, τ ratio": [
+    1.0082,
+    0.9758,
+    1.043
+   ]
+  },
+  "text not changed by the repair": {
+   "sessions": 885,
+   "share of yes": 0.9006,
+   "free numbers, τ": [
+    1.0012,
+    1.0,
+    1.0163
+   ],
+   "free numbers, right order": [
+    0.5459,
+    0.4166,
+    0.6278
+   ],
+   "only the person, τ": [
+    1.0593,
+    1.0247,
+    1.1048
+   ],
+   "only the person, right order": [
+    0.7096,
+    0.6398,
+    0.7815
+   ],
+   "only the agent, τ": [
+    1.0379,
+    1.0134,
+    1.0701
+   ],
+   "only the agent, right order": [
+    0.7028,
+    0.6333,
+    0.7661
+   ],
+   "person and agent, τ": [
+    1.0661,
+    1.0298,
+    1.1173
+   ],
+   "person and agent, right order": [
+    0.7369,
+    0.6725,
+    0.8037
+   ],
+   "person instead of agent, τ ratio": [
+    1.0206,
+    0.9945,
+    1.0498
+   ]
+  },
+  "text cut at an earlier click": {
+   "sessions": 609,
+   "share of yes": 0.7373,
+   "free numbers, τ": [
+    1.0013,
+    1.0,
+    1.0323
+   ],
+   "free numbers, right order": [
+    0.4863,
+    0.398,
+    0.5688
+   ],
+   "only the person, τ": [
+    1.0552,
+    1.0195,
+    1.1028
+   ],
+   "only the person, right order": [
+    0.6409,
+    0.5811,
+    0.6987
+   ],
+   "only the agent, τ": [
+    1.02,
+    1.0016,
+    1.0526
+   ],
+   "only the agent, right order": [
+    0.5999,
+    0.5318,
+    0.6585
+   ],
+   "person and agent, τ": [
+    1.0424,
+    1.0115,
+    1.0846
+   ],
+   "person and agent, right order": [
+    0.6306,
+    0.5567,
+    0.6873
+   ],
+   "person instead of agent, τ ratio": [
+    1.0345,
+    1.0035,
+    1.0671
    ]
   }
  },
- "order of the 32 agents, correlation with all other sessions": {
+ "order of the 32 agents, correlation with sessions not drawn": {
   "47 people": [
-   0.327,
-   -0.0071,
-   0.5849
+   0.324,
+   -0.0433,
+   0.6011
   ],
   "judge, person": [
-   0.705,
-   0.5337,
-   0.8334
+   0.684,
+   0.5173,
+   0.8149
   ],
   "judge, agent": [
-   0.646,
-   0.4452,
-   0.7981
+   0.639,
+   0.4618,
+   0.7987
   ],
   "judge, both": [
-   0.695,
-   0.5012,
-   0.8375
+   0.682,
+   0.5069,
+   0.828
   ],
   "judge, both, minus 47 people": [
-   0.368,
-   0.0303,
-   0.7488
+   0.358,
+   0.0304,
+   0.7572
   ]
  },
  "agents of Anthropic minus others": {
   "judge": [
-   0.0467,
-   0.0248,
-   0.0673
+   0.0316,
+   0.0089,
+   0.0544
   ],
   "people": [
-   0.0653,
-   0.0125,
-   0.1117
+   0.0621,
+   0.0117,
+   0.1091
   ],
   "judge more than people": [
-   -0.0187,
-   -0.068,
-   0.036
+   -0.0305,
+   -0.0834,
+   0.0259
   ]
  },
  "average": {
-  "people": 0.8311,
-  "judge, person": 64.96,
-  "judge, both": 69.35
+  "people": 0.834,
+  "judge, person": 65.8,
+  "judge, both": 70.47
  }
 }
