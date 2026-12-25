@@ -1,0 +1,23 @@
+{
+ "best judge, by chance": 1.2738,
+ "committee, by chance": 1.3868,
+ "committee, chosen": 1.4184,
+ "promised by the judges": 1.518,
+ "limit τ² / (4b(1 - b))": 2.3137,
+ "hidden votes: error by chance / chosen": 1.0513,
+ "hidden votes: 95% intervals that contain the truth": {
+  "by chance": 0.9358,
+  "chosen": 0.9389
+ },
+ "share of pairs, by how sure the committee is": {
+  "50% to 60%": 0.094,
+  "60% to 70%": 0.074,
+  "70% to 80%": 0.124,
+  "80% to 90%": 0.68,
+  "90% to 101%": 0.029
+ },
+ "Opus with two questions on 1,500 pairs": {
+  "by chance": 1.5994,
+  "chosen": 1.6855
+ }
+}

@@ -1,0 +1,43 @@
+{
+  "main": {
+    "1. the committee chooses": {
+      "value": 1.0228,
+      "low": 1.0148,
+      "high": 1.0309
+    },
+    "2. agents": {
+      "value": 1.0416,
+      "low": 1.0195,
+      "high": 1.0642
+    }
+  },
+  "τ": {
+    "committee, by chance": {
+      "value": 1.3868,
+      "low": 1.3396,
+      "high": 1.4356
+    },
+    "committee, chosen": {
+      "value": 1.4184,
+      "low": 1.3641,
+      "high": 1.4749
+    },
+    "agents, by chance": {
+      "value": 1.0673,
+      "low": 1.0339,
+      "high": 1.1018
+    },
+    "agents, chosen": {
+      "value": 1.1117,
+      "low": 1.0619,
+      "high": 1.1638
+    }
+  },
+  "agents": {
+    "promised": 1.11819,
+    "error by chance": 0.0006,
+    "interval by chance": 0.939,
+    "error chosen": 0.00057,
+    "interval chosen": 0.9375
+  }
+}
