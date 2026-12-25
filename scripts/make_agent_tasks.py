@@ -119,7 +119,7 @@ def main() -> None:
             if not drawn["left_out"][i]
         ]
         (private / f"{hears}.json").write_text(json.dumps(items))
-        print(hears, sum(len(text) for _, text in items), "characters")
+        print(hears, sum(len(str(text)) for _, text in items), "characters")
     (private / "tasks.json").write_text(
         json.dumps({hears: TASK.format(what=WHAT[hears]) for hears in HEARS}, indent=2)
     )

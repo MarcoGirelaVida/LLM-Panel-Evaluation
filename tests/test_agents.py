@@ -31,9 +31,11 @@ def test_a_session_ends_with_the_answered_turn():
 def test_every_reading_shows_only_its_part():
     session = until(SESSION, "n3")
     person, agent, both = (item(session, hears) for hears in ("person", "agent", "both"))
-    assert "it is empty" in person and "now it works" not in person
-    assert "it is empty" not in agent and "now it works" in agent and "make a table" in agent
-    assert "it is empty" in both and "now it works" in both
+    empty = ["it is empty" in text for text in (person, agent, both)]
+    works = ["now it works" in text for text in (person, agent, both)]
+    assert empty == [True, False, True]
+    assert works == [False, True, True]
+    assert "make a table" in agent
     assert "thank you" not in person + agent + both
 
 

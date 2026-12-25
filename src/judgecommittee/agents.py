@@ -16,9 +16,12 @@ from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 
 from judgecommittee.estimators import Array
 from judgecommittee.modern_judge import weighted_ridge
+
+Groups = NDArray[np.int64]  # the number of the agent of every session, from 0
 
 PENALTY = 20.0  # as in the second and the third study
 FIRST, OTHERS, KEPT, REPORT = (500, 200), (300, 100), 5, (800, 800)  # characters, see `person_said`
@@ -92,14 +95,14 @@ def item(session: Session, hears: str) -> str:
     return said if hears == "person" else f"{said}\n\n{report}"
 
 
-def within(values: Array, group: Array, weights: Array) -> Array:
-    """Take away the (weighted) average of each group. `group` holds numbers from 0."""
+def within(values: Array, group: Groups, weights: Array) -> Array:
+    """Take away the (weighted) average of each group."""
     total = np.bincount(group, weights)
     mean = np.bincount(group, weights * values) / np.where(total > 0, total, 1)
     return np.asarray(values - mean[group])
 
 
-def predictions(columns: Array, human: Array, group: Array, weights: Array) -> Array:
+def predictions(columns: Array, human: Array, group: Groups, weights: Array) -> Array:
     """A score for every session, with weights learned from the sessions of the other agents.
 
     The score and the human answers have average 0 within each agent.
@@ -115,7 +118,7 @@ def predictions(columns: Array, human: Array, group: Array, weights: Array) -> A
     return score
 
 
-def saving(score: Array, human: Array, group: Array, weights: Array) -> float:
+def saving(score: Array, human: Array, group: Groups, weights: Array) -> float:
     """τ = 1 / (1 - ρ²), where ρ is the correlation within the agents."""
     s, y = within(score, group, weights), within(human, group, weights)
     spread = (weights @ s**2) * (weights @ y**2)
@@ -126,7 +129,7 @@ def savings(
     table: Mapping[str, Array],
     setups: Mapping[str, Sequence[str]],
     human: Array,
-    group: Array,
+    group: Groups,
     weights: Array,
 ) -> dict[str, float]:
     """log τ for every setup (a list of columns of the table)."""

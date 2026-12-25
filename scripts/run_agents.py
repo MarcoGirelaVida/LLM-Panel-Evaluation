@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
-from judgecommittee.agents import savings
+from judgecommittee.agents import Groups, savings
 from judgecommittee.estimators import Array
 from judgecommittee.evaluate import bootstrap_weights
 
@@ -97,7 +97,7 @@ def made_up(table: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
 
 
 def some_draws(
-    table: pd.DataFrame, human: Array, group: Array, task: tuple[int, int]
+    table: pd.DataFrame, human: Array, group: Groups, task: tuple[int, int]
 ) -> list[dict[str, float]]:
     """Bootstrap samples of whole people. Everything is learned again in each sample."""
     rng = np.random.default_rng([SEED, task[0]])
@@ -117,12 +117,12 @@ def main(option: str) -> None:
     if option == "--rehearsal":
         rng = np.random.default_rng(0)
         table = made_up(pd.read_csv(SAVED / "sessions.csv"), rng)
-        human = (table["truth"] + rng.normal(size=len(table)) > -1.35).to_numpy(dtype=float)
+        human = np.asarray(table["truth"] + rng.normal(size=len(table)) > -1.35, dtype=np.float64)
     else:
         table, human = load()
     if option == "--shuffled":
         human = np.random.default_rng(0).permutation(human)
-    group = pd.factorize(table["model"], sort=True)[0]
+    group = pd.factorize(table["model"], sort=True)[0].astype(np.int64)
     columns = {c: table[c].to_numpy(dtype=float) for parts in SETUPS.values() for c in parts}
     log = savings(columns, SETUPS, human, group, np.ones(len(human)))
     parts = 40
