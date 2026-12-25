@@ -43,6 +43,21 @@ study are in `literature.md`.
 | Kargi & Salinas, arXiv 2606.13221 | Study 6 is not new, and our next question was not either | Honest intervals on 55 chatbots, a test in order of time (Appendix B.5), a committee against the average judge (E.2). These parts were read as text |
 | Li et al. (JudgeFolio), arXiv 2612.10937 | Close to study 1 | Learned weights for 30 judges beat the best single judge in right labels. Not measured in human votes |
 
+**Added for the seventh study** (`plan-7.md`). Read in full by the main agent on 25 Dec 2026, if nothing else is said.
+
+| Paper | What we use it for | What it says |
+|---|---|---|
+| Kargi & Salinas, arXiv 2606.13221 | The data of study 7: `kbora/SoftElo` on Hugging Face, CC BY 4.0 | Marks of eight open judges on LMArena duels. Its committee is an average and is compared with the average judge |
+| Tang, Chiang & Angelopoulos 2025 (Arena Explorer) | Where the 100K and 140K duels come from | Only cited, as the data card asks |
+| JudgeMoE, arXiv 2610.07109 | Close to study 7 | Learned weights for six small judges: +0.039 rank correlation over the best one, 12 of 16 test sets |
+| SkillAggregation, arXiv 2410.10215 | Close to study 7 | Weights without labels. No gain over the best judge on Arena. Searched for this comparison only |
+| Swapping the Judge, arXiv 2611.04090 | Close to study 7 | A majority of five loses to the best judge on 4,000 duels of LMArena 140K |
+| When Majority Vote Hurts, arXiv 2612.11523 | Close to study 7 | A majority trails the best judge on records of AI agents |
+| Berti-Equille, arXiv 2611.04805 | Few labels: pick one, don't combine | 13 small models on exam questions, 20 labels |
+| Kim, arXiv 2605.16354 | Sample sizes with one judge | Formulas, no committee |
+| Hidden Measurement Error, arXiv 2604.11581 | Averaging judges and prompts helps against a single one | Searched for this comparison only |
+| Wang, Zhang & Choi, arXiv 2503.03064 | Marks beat verdicts for one judge | Not read in full |
+
 **Close, but not the same.** DIAL (arXiv 2609.31215), ANCHOR (2609.19599) and APTE (2612.10590) combine several judges with human
 votes for rankings. None reports what a committee is worth against its best judge, or compares it with twice the data. The
 supplements of ANCHOR and APTE are not public, so they were not read.

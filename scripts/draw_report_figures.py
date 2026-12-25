@@ -1,4 +1,4 @@
-"""The figures of the three draft reports, drawn from saved results.
+"""The figures of the three draft reports and of the summary, drawn from saved results.
 
     python scripts/draw_report_figures.py
 
@@ -324,6 +324,50 @@ def draw_ideas() -> Figure:
     return fig
 
 
+def draw_new_chatbots() -> Figure:
+    """The seventh study: what a judge says matters more than how many judges there are."""
+    saved = json.loads((ROOT / "results/new_chatbots/exploratory.json").read_text())
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 2.1), layout="constrained", sharey=True)
+    says = {
+        "only who is better": "only who is better",
+        "one number": "the average of six marks",
+        "all marks": "all six marks and\nwho is better",
+    }
+    for ax, (name, title) in zip(
+        axes,
+        {
+            "lmarena100k": "Duels of 2024, 8 judges",
+            "lmarena140k": "Duels of 2025, 7 judges",
+        }.items(),
+        strict=True,
+    ):
+        for row, said in enumerate(reversed(says)):
+            for who, up in (("committee", 0.14), ("best judge", -0.14)):
+                entry = saved[name]["worth"][f"{who}, {said}"]
+                value, low, high = (100 * entry[part] for part in ("value", "low", "high"))
+                point(ax, row + up, value, low, high, who, 5)
+        ax.set_title(title, loc="left")
+        ax.set_xlim(104, 126)
+        ax.set_ylim(-0.5, 2.5)
+        ax.set_xlabel("What 100 human votes are worth")
+        ax.tick_params(axis="y", length=0)
+        ax.spines["left"].set_visible(False)
+        ax.grid(axis="x", color=LIGHT, linewidth=0.6)
+        ax.set_axisbelow(True)
+    axes[0].set_yticks(range(3), list(reversed(says.values())))
+    axes[0].set_ylabel("What we use of each judge")
+    handles = [
+        plt.Line2D([], [], color=COMMITTEE, marker="o", markersize=5, linewidth=1.1),
+        plt.Line2D(
+            [], [], color=BEST_JUDGE, marker="D", mfc="white", markersize=4.4, linewidth=1.1
+        ),
+    ]
+    fig.legend(
+        handles, ["all judges together", "the best judge alone"], loc="outside upper right", ncols=2
+    )
+    return fig
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     with plt.rc_context(STYLE):
@@ -332,6 +376,7 @@ def main() -> None:
             "reasons": draw_reasons,
             "followup": draw_followup,
             "ideas": draw_ideas,
+            "new-chatbots": draw_new_chatbots,
         }
         for name, draw in figures.items():
             fig = draw()

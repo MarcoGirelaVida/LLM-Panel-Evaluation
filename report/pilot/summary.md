@@ -17,7 +17,7 @@ better than the best judge alone?
 | Twice the data | 200 | nobody gets there |
 
 Each vote is worth 8.9% more with the committee than with the best judge (interval 5.9 to 12.0). By the rule in the README, the
-hypothesis holds. The committee is ahead for all 16 chatbots.
+hypothesis holds. The committee is ahead for all 16 chatbots. **But on newer chatbots, with newer judges, the lead shrinks to 1 to 3%** (study 7, below).
 
 **Why not more?**
 
@@ -63,11 +63,38 @@ So one good judge of today and one good question beat the 32 old judges, for all
 **A mistake that is worth remembering.** In study 5 the first result looked clear (+3.6%). But in 609 sessions the judge had read what the person wrote *after* clicking
 "done" or "not done". A checking agent noticed it. Cut at the click, the clear result was gone.
 
-**What is new in all this?** The question of study 1, and the question of study 5. The methods are not. This check came too late, only after the studies. Details:
+## Your question again, on newer chatbots (25 December, night)
+
+**Study 7: 37,000 duels from 2024 and 2025, 98 chatbots, eight open judges of today.** Does the committee still beat its best judge? This time the literature came first: 14 papers, and none had answered it.
+
+**Yes, but by very little.**
+
+| Duels of | 100 votes with the best judge | with the committee | Each vote is worth more by |
+|---|---|---|---|
+| 2023 (study 1) | 127 | 139 | 8.9% (5.9 to 12.0) |
+| 2024 | 117 | 118 | 0.9% (0.6 to 1.3) |
+| 2025 | 108 | 110 | 1.7% (1.0 to 2.5) |
+
+If every judge may use all the marks that it gave, and not only their average, the gain is 2.6% (2.0 to 3.2) in 2024 and 1.5% (0.8 to 2.2) in 2025. For that you pay seven or eight judges instead of one.
+
+**Why less than in study 1?** Not because there are fewer judges: there, the best 8 already gave 7.4%. In study 1 a judge only said *who* is better. A committee of such judges also shows *how clear* the case is, because 30 votes to 2 is not 17 to 15. The new
+judges give marks, so one judge alone already shows that. This fits 2024 well and 2025 only a little.
+
+![What 100 votes are worth, by what we use of each judge](figures/new-chatbots.png)
+
+**The most useful line in this picture:** one judge that gives six marks is worth more than the whole committee if its members only say who is better (119 against 115, and 111 against 109). *We saw this afterwards, so it is an idea and not a finding.*
+
+The marks come from Bora Kargi and David Salinas (Conformal Elo, arXiv 2606.13221, CC BY 4.0). Details and the checker's objections: `docs/AI/pilot/plan-7.md`.
+
+## Taking stock
+
+**What is new in all this?** The question of studies 1 and 7, and the question of study 5. The methods are not. For studies 1 to 6 this check came too late, only after the studies. Details:
 `docs/AI/pilot/literature.md`.
 
-**What I would ask next.** *Does the committee still beat its best judge on newer chatbots and with newer judges?* This is your own question on fresh data. One paper compared a committee of eight
-only with the *average* judge, and says that this does not show that it beats every single one. Its judges' scores are public, with 55 chatbots and the human votes.
+**What I would ask next.** *For the same money: one judge that says more, or more judges that say little?* Your own dataset can test it, because GPT-4 filled in a checklist there (143 for GPT-4 with its checklist, 139 for the 32 plain votes). A quick look found nobody who
+compares the two at the same price, but a real literature search has to come first.
+
+**What it means for your project.** Study 1 holds for its 32 judges and its chatbots of 2023. "Committees save many human votes" would be too much to claim from it.
 
 *Corrected on 25 December:* an earlier version of this page recommended another question, whether old human votes help with a new, stronger chatbot, and said that nobody had tested it in order of time. Somebody has, and the answer
 is yes (Conformal Elo, arXiv 2606.13221, Appendix B.5).
@@ -77,8 +104,9 @@ is yes (Conformal Elo, arXiv 2606.13221, Appendix B.5).
 - For every study, another AI computed the main numbers again with its own code and got the same. A published result was reproduced to three
   decimals.
 - The method is not new (BACON, 2026, does something very similar for essays). New is the question: committee against best judge, on human preferences.
+- Study 7: the judges are all open models and newer than the votes, so they may have seen some of them in training.
 - Studies 1, 3, 4 and 6 use one dataset, in which pairs without a clear winner were removed.
-- Claude Opus planned studies 2 to 6, was a judge in three of them, and wrote about them. Read it with that in mind.
+- Claude Opus planned studies 2 to 7, was a judge in three of them, and wrote about them. Read it with that in mind.
 - No person has checked it yet. Good places to start: `log.md`, `committees.py`, `evaluate.py`.
 
 **If you redo it.** This dataset has now been fully looked at. Your report has to say that a pilot came first, and which choices you made after seeing

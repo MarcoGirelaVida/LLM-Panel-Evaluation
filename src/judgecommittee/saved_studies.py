@@ -1,6 +1,6 @@
-"""Studies 2 to 6 on the panel's Experiments page. They only show results that scripts have saved.
+"""Studies 2 to 7 on the panel's Experiments page. They only show results that scripts have saved.
 
-Each study had a written plan before its first comparison (docs/AI/pilot/plan-2.md to plan-6.md).
+Each study had a written plan before its first comparison (docs/AI/pilot/plan-2.md to plan-7.md).
 """
 
 from __future__ import annotations
@@ -260,6 +260,44 @@ def sixth_study(run: Run) -> list[Block]:
         blocks.text(
             "Not new: PAS (2502.14166), Conformal Elo (2606.13221) and ANCHOR (2609.19599) do this "
             "better. The study only shows what their extra assumption buys and costs here."
+        ),
+    ]
+
+
+@experiment("Saved: the first question again, with newer chatbots", uses_setup=False, minutes=0.01)
+def seventh_study(run: Run) -> list[Block]:
+    """The seventh study: committee against best judge once more, on 37,000 duels from 2024 and 2025
+    with newer, open judges. Shows the saved results of scripts/run_new_chatbots.py. The
+    plan is docs/AI/pilot/plan-7.md. The judges' marks come from Kargi and Salinas (2606.13221)."""
+    result, more = _saved("new_chatbots/result.json"), _saved("new_chatbots/exploratory.json")
+    old, new = result["lmarena100k"], result["lmarena140k"]
+    hard_old, hard_new = (r["strict: six marks and the verdict"]["gain"] for r in (old, new))
+    shown = [
+        blocks.text(
+            "The committee still wins, but by very little. Duels of 2024: "
+            f"{in_words_97(old['main'])} per human vote. Duels of 2025: "
+            f"{in_words_97(new['main'])}. In the first study it was 8.9%. If every judge may use "
+            f"all that it said, the gain is {in_words_97(hard_old)} and "
+            f"{in_words_97(hard_new)}."
+        )
+    ]
+    names = {
+        "best judge, only who is better": ("best judge says only who is better", "baseline"),
+        "committee, only who is better": ("committee, each says only who is better", "committee"),
+        "best judge, one number": ("best judge gives marks, we use the average", "baseline"),
+        "committee, one number": ("committee gives marks, we use the averages", "committee"),
+        "best judge, all marks": ("best judge gives marks, we use everything", "baseline"),
+        "committee, all marks": ("committee gives marks, we use everything", "committee"),
+    }
+    for name, year in (("lmarena100k", "2024, 8 judges"), ("lmarena140k", "2025, 7 judges")):
+        rows = _worth(more[name]["worth"], names)
+        shown.append(blocks.bars(f"What 100 human votes are worth ({year})", rows, WORTH, 100))
+    return [
+        *shown,
+        blocks.text(
+            "Looked up afterwards, not planned: one judge that gives six marks is worth more than "
+            "the whole committee if its members only say who is better. So before you pay for more "
+            "judges, ask the best one for more than a yes or no."
         ),
     ]
 

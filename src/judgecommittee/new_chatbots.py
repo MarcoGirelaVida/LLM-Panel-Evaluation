@@ -24,8 +24,9 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable, Collection, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -53,24 +54,27 @@ class Duels:
     human: Array  # +1, 0 (tie) or -1
     answers: Array  # duels × judges × 7: the gap in each of the six marks, and the verdict
     judge_names: tuple[str, ...]
+    log_length: Array  # log(length of the first answer / length of the second). Needs no judge
 
     def __len__(self) -> int:
         return len(self.human)
 
-    def rows(self, keep: NDArray[np.bool_]) -> Duels:
+    def rows(self, keep: NDArray[Any]) -> Duels:
+        """Some of the duels: by a mask, or by their numbers (which can repeat)."""
         return Duels(
             self.model_1[keep],
             self.model_2[keep],
             self.human[keep],
             self.answers[keep],
             self.judge_names,
+            self.log_length[keep],
         )
 
     def of_judges(self, names: Collection[str]) -> Duels:
         """The same duels, seen by fewer judges."""
         chosen = [i for i, name in enumerate(self.judge_names) if name in names]
         kept = tuple(self.judge_names[i] for i in chosen)
-        return Duels(self.model_1, self.model_2, self.human, self.answers[:, chosen], kept)
+        return replace(self, answers=self.answers[:, chosen], judge_names=kept)
 
     @property
     def gaps(self) -> Array:
@@ -103,7 +107,7 @@ def load_duels(name: str, folder: Path = RAW / "softelo", leave_out: Collection[
 
 def to_duels(tables: Sequence[pd.DataFrame]) -> Duels:
     """One table per judge -> the duels that all of them scored."""
-    human, answers, judges = [], [], []
+    human, answers, lengths, judges = [], [], [], []
     for table in tables:
         t = table.set_index("battle_id").sort_index()
         marks = [
@@ -117,6 +121,7 @@ def to_duels(tables: Sequence[pd.DataFrame]) -> Duels:
         said = np.column_stack([marks[0] - marks[1], verdict])
         answers.append(pd.DataFrame(said, index=t.index)[good])
         human.append(t.loc[good, ["model_a", "model_b", "human_pref"]])
+        lengths.append(t.loc[good, ["len_a", "len_b"]])
         judges.append(str(t["judge"].iloc[0]))
     shared = human[0].index
     for h in human[1:]:
@@ -124,12 +129,14 @@ def to_duels(tables: Sequence[pd.DataFrame]) -> Duels:
     first = human[0].loc[shared]
     if any(not h.loc[shared].equals(first) for h in human):
         raise ValueError("the judges' files disagree about the chatbots or the human vote")
+    size = pd.concat(lengths).groupby(level=0).first().loc[shared]  # two files lack the lengths
     return Duels(
         first["model_a"].to_numpy(dtype=np.str_),
         first["model_b"].to_numpy(dtype=np.str_),
         1 - 2 * first["human_pref"].to_numpy(dtype=np.float64),
         np.stack([a.loc[shared].to_numpy() for a in answers], axis=1),
         tuple(judges),
+        np.asarray(np.log((size["len_a"] + 1) / (size["len_b"] + 1)), dtype=np.float64),
     )
 
 
@@ -379,4 +386,4 @@ def made_up(duels: Duels, say: Array, strength: float, rng: np.random.Generator)
     belief = strength * (gaps / gaps.std(axis=0)) @ say
     wins = rng.random(len(duels)) < 1 / (1 + np.exp(-belief))
     human = np.where(rng.random(len(duels)) < 1 / 3, 0.0, np.where(wins, 1.0, -1.0))
-    return Duels(duels.model_1, duels.model_2, human, duels.answers, duels.judge_names)
+    return replace(duels, human=human)

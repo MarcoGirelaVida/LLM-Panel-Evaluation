@@ -51,7 +51,7 @@ This is exploratory: the preregistered committee only uses votes.
 **One judge of today.** You can also switch on the two answers of Claude Opus 5.6 from the third study: which answer is better, and which
 gives more of what the person needs. Opus read only 1,500 of the 5,240 pairs, so the panel then grades on these pairs. For a fair comparison,
 the committee without Opus has to be graded on them too: switch on "Grade on the pairs that Claude Opus 5.6 read". The
-committee is then worth 135, not 139. The page "Experiments" shows the saved results of studies 2 to 6 (their names start with "Saved").
+committee is then worth 135, not 139. The page "Experiments" shows the saved results of studies 2 to 7 (their names start with "Saved").
 
 ## Preregistered or exploratory
 
@@ -88,7 +88,7 @@ extras.py        information besides the votes: GPT-4's checklist, layout, oppon
 experiments.py   sweeps, and what an experiment is
 studies.py       exploratory studies: why does the committee stop where it stops?
 theory.py        the formulas behind "What if"
-saved_studies.py  the results of studies 2 to 6 as experiments
+saved_studies.py  the results of studies 2 to 7 as experiments
 panel/server.py  answers the page's questions
 panel/polls.py   the made-up polls of the Start page
 panel/static/    the page: plain JavaScript, no build step. start.js is the game, story.js the five-step

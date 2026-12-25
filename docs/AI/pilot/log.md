@@ -245,3 +245,22 @@ judges' names, a short "–" while a result is being computed, and research word
 **A next question, checked and dropped (25 Dec, later that night).** We had recommended to test whether old human votes help with a new, stronger chatbot. The rule is now to check the literature before anything runs, and
 this time it worked: Appendix B.5 of Conformal Elo has the same test on the same data, and the answer is yes. No experiment was run. Our earlier claim that nobody had done it was wrong, because the
 reading tool had cut the paper after 100,000 characters. From now on, a claim that something is new needs a search of the full text of the closest papers, with their appendices. Corrected in `literature.md`, `summary.md` and `ideas.tex`.
+
+
+## 25 Dec 2026, late night: study 7, the first question again on newer chatbots
+
+Plan, results and the checker's objections: `plan-7.md`. Data: marks of eight open judges on LMArena duels, published by Kargi & Salinas (CC BY 4.0).
+
+**Order of work.** First the data (only counts, file checks and how far the judges agree with each other), then ten papers in full, then code and a rehearsal on made-up votes, then the plan, committed as a95e448. Only then the human votes.
+
+**Result.** The committee beats the best judge in both years, but each vote is worth only 0.9% (2024) and 1.7% (2025) more, or 2.6% and 1.5% if every judge may use all its marks. In study 1 it was 8.9%.
+
+**What went wrong or was changed**
+
+- We had expected 2 to 6%. Both main results are below that.
+- The harder test was first reported with a 95% interval next to 97.5% for the main test. The checker noticed. At 97.5% the lower end for 2024 is 2.0% and no longer clearly above our line.
+- Our first explanation for the small gain (8 judges instead of 32) was wrong: in study 1 the best 8 judges already give 7.4%. The second one (judges that give marks need less help than judges that only vote) fits 2024 and hardly 2025.
+- The run for the follow-up stopped once: two of the fifteen files have no answer lengths. They are now taken from the other files.
+- An arXiv number in our notes was wrong (another paper). Found when the paper was opened.
+
+**Not done.** No equal-cost comparison (the best judge asked eight times), and no judge from the closed models.

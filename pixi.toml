@@ -52,7 +52,7 @@ choose-pairs = "python scripts/run_choosing.py"
 agents-tasks = "python scripts/make_agent_tasks.py"
 agents = "python scripts/run_agents.py && python scripts/explore_round_four.py"
 head-start = "python scripts/run_head_start.py && python scripts/explore_head_start.py"
-new-chatbots = "python scripts/run_new_chatbots.py"
+new-chatbots = "python scripts/run_new_chatbots.py && python scripts/explore_new_chatbots.py"
 robustness = "python scripts/run_robustness.py"
 repeat-runs = "python scripts/repeat_saved_runs.py"
 # Everything that the three draft reports read: their numbers, tables and figures.

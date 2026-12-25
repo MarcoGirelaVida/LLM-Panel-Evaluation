@@ -16,8 +16,9 @@ everything that was tried, including what failed, is in `log.md`, both next to t
 | 4 | What if the judges choose the pairs that people vote on? | `plan-4.md` |
 | 5 | Should a judge of AI agents listen to the person or to the agent? (new data) | `plan-5.md` |
 | 6 | What if judges give each chatbot a head start? | `plan-6.md` |
+| 7 | The first question again, with newer chatbots and judges (new data) | `plan-7.md` |
 
-**Is any of this new, and would anybody care?** See `literature.md`. It was written after the studies, which was the wrong order.
+**Is any of this new, and would anybody care?** See `literature.md`. For studies 1 to 6 it was written afterwards, which was the wrong order. For study 7 it came first.
 
 ## Run it
 
@@ -38,6 +39,7 @@ pixi run modern-judge    # study 3, from the saved answers of Claude Opus
 pixi run choose-pairs    # study 4
 pixi run agents          # study 5, from the saved answers of Claude Opus
 pixi run head-start      # study 6
+pixi run new-chatbots    # study 7
 pixi run report-files    # the numbers, tables and figures of the three draft reports
 ```
 
@@ -47,6 +49,7 @@ The data files go into `data/raw/` and are never committed:
 |---|---|
 | `preference_dissection.parquet` | `GAIR/preference-dissection` on Hugging Face (accept the terms first) |
 | `mtbench_human.parquet`, `mtbench_gpt4_pair.parquet` | `lmsys/mt_bench_human_judgments` on Hugging Face |
+| `softelo/*.parquet` | `kbora/SoftElo` on Hugging Face, by Bora Kargi and David Salinas, CC BY 4.0. The numbers in `results/new_chatbots/` are computed from it |
 
 To build the PDFs, run a LaTeX program on `report/pilot/report.tex`, `followup.tex` and `ideas.tex` from inside that folder. We used `pdflatex` and `bibtex`.
 
@@ -55,7 +58,7 @@ To build the PDFs, run a LaTeX program on `report/pilot/report.tex`, `followup.t
 | File | What it is |
 |---|---|
 | `literature.md` | Each study against the literature: new or not, worth it or not, and what to ask next |
-| `plan.md`, `plan-2.md` to `plan-6.md` | The rules of the six studies, each written before its comparison, with dated corrections |
+| `plan.md`, `plan-2.md` to `plan-7.md` | The rules of the seven studies, each written before its comparison, with dated corrections |
 | `log.md` | Everything that was tried, what failed, and what the AI got wrong |
 | `theory.md` | Short proofs, for example why a yes/no judge needs 82.8% agreement |
 | `references.md` | What each cited paper says, and how close others came to our question |
@@ -73,6 +76,7 @@ To build the PDFs, run a LaTeX program on `report/pilot/report.tex`, `followup.t
 | `extras.py` | Checklist, layout and opponent as extra information |
 | `more_questions.py`, `modern_judge.py` | Studies 2 and 3 |
 | `choosing.py`, `agents.py`, `headstart.py` | Studies 4, 5 and 6 |
+| `new_chatbots.py` | Study 7: ties, marks instead of votes, and many bootstrap samples at once |
 | `experiments.py`, `studies.py`, `saved_studies.py` | The experiments of the panel |
 | `theory.py` | The formulas of `theory.md` |
 | `simulate.py` | Made-up votes with a known structure |

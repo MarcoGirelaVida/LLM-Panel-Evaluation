@@ -1,0 +1,31 @@
+kind,name,tau,set
+one judge,DeepSeek-V3.2,1.10015,lmarena100k
+one judge,Gemma4-26B-A4B,1.13171,lmarena100k
+one judge,Gemma4-E4B,1.07062,lmarena100k
+one judge,GPT-OSS-120B,1.13732,lmarena100k
+one judge,GPT-OSS-20B,1.10468,lmarena100k
+one judge,Llama-3.3-70B,1.07636,lmarena100k
+one judge,Qwen3-32B,1.1157,lmarena100k
+one judge,Qwen3.5-27B,1.17108,lmarena100k
+best judges together,1,1.17108,lmarena100k
+best judges together,2,1.17689,lmarena100k
+best judges together,3,1.17824,lmarena100k
+best judges together,4,1.17977,lmarena100k
+best judges together,5,1.17961,lmarena100k
+best judges together,6,1.1795,lmarena100k
+best judges together,7,1.17994,lmarena100k
+best judges together,8,1.18188,lmarena100k
+one judge,DeepSeek-V3.2,1.07209,lmarena140k
+one judge,Gemma4-26B-A4B,1.07245,lmarena140k
+one judge,Gemma4-E4B,1.05833,lmarena140k
+one judge,GPT-OSS-120B,1.07018,lmarena140k
+one judge,GPT-OSS-20B,1.06737,lmarena140k
+one judge,Llama-3.3-70B,1.05987,lmarena140k
+one judge,Qwen3.5-27B,1.0798,lmarena140k
+best judges together,1,1.0798,lmarena140k
+best judges together,2,1.08992,lmarena140k
+best judges together,3,1.09177,lmarena140k
+best judges together,4,1.09395,lmarena140k
+best judges together,5,1.09576,lmarena140k
+best judges together,6,1.09557,lmarena140k
+best judges together,7,1.09846,lmarena140k

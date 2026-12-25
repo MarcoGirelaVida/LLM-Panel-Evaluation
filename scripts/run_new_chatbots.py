@@ -91,7 +91,10 @@ def one_set(name: str) -> tuple[dict[str, Any], pd.DataFrame, pd.DataFrame]:
         "chatbots drawn again instead of duels": interval(np.append(each.mean(), again), LEVEL),
         "average against best judge": interval(gain(logs, "plain average", "best judge"), LEVEL),
         "committee against average": interval(gain(logs, "committee", "plain average"), LEVEL),
-        "strict: six marks and the verdict": {"gain": main_gain(strict), "worth": worth(strict)},
+        "strict: six marks and the verdict": {
+            "gain": main_gain(strict, MAIN_LEVEL),
+            "worth": worth(strict),
+        },
         "without ties": main_gain(
             compare(
                 decided,

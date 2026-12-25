@@ -96,3 +96,51 @@ counts, and why we fixed the line of 1.02 above.
 ## Rules
 
 Nothing above changes after the first run on real votes. Everything is reported.
+
+## Results, 25 Dec 2026 (written after the run and a separate check)
+
+*Numbers marked with ° were computed by the separate checker only. That code is not in the repository.*
+
+| | Best judge | Committee | Each vote is worth more by | Harder test (all marks) |
+|---|---|---|---|---|
+| 2024 | 117 | 118 | **0.9%** (97.5% interval: 0.6 to 1.3) | 119 against 122, **2.6%** (2.0 to 3.2) |
+| 2025 | 108 | 110 | **1.7%** (1.0 to 2.5) | 111 against 113, **1.5%** (0.8 to 2.2) |
+
+- **2024:** the committee wins, but by our own line of 2% too little to matter. The harder test disagrees with the second half of this sentence: there the gain is about 2.6%, and its interval starts right at our line.
+- **2025:** the committee wins, and both intervals contain 2%, so we can't say if it matters.
+- Our guess of 2 to 6% was too high for both main comparisons. The 8.9% of the first study do not come back.
+
+**The descriptions**
+
+- The best judge is Qwen3.5-27B for every chatbot in both years (in the harder test of 2025 it is Gemma4-26B°).
+- A plain average *loses* against the best judge in 2024 (−1.0%, 95% interval −1.5 to −0.4) and wins in 2025 (+1.5%, 0.8 to 2.2). Learned weights beat the plain average by 1.9% and 0.3%.
+- With weights from 2024, the committee still beats the best judge on 2025 (+1.1%, 0.9 to 1.2), but it is then no better than the plain average (109.1 against 109.4).
+- With only the same 100 votes to learn from: committee 113 and 106, best judge 112 and 105, plain average 113 and 107. These have no intervals.
+- Without ties the gains are 1.9% and 2.4%. Without Qwen3.5-27B they are 1.8% and 2.0%. Both checks also change which duels and chatbots are graded.
+
+**What the checker added.** It got the same numbers to four decimals with its own code, before it saw ours, and found no leak. Its objections, most important first:
+
+1. *One number holds the best judge back.* One judge with all its marks beats the main committee, by 1.0% and 1.2%. That is why the harder test belongs in the same sentence.
+2. *A free number does part of the work.* If the best judge also knows which answer is longer, the committee's lead shrinks to 0.6% (0.2 to 0.9) and 0.8% (0.4 to 1.2).
+3. *Failures.* Qwen3.5-27B gave no marks on about a fifth of the duels, and our set leaves them out. If they count as "no opinion", the committee gains 2.6% and 2.4%°. A spare judge for these duels would do most of that°.
+4. *Costs.* A committee costs seven or eight times as much. We did not test what the best judge is worth if one asks it eight times.
+5. If the chatbots, including the opponents, are drawn again, the main interval for 2024 just touches zero (−0.0 to 1.9%°).
+
+One thing was changed after the run: the harder test was first reported with a 95% interval and now has 97.5%, like the main test.
+
+## Why is the gain so much smaller? (not planned, looked up afterwards)
+
+Our first thought was the number of judges: 8 instead of 32. That is not it. In the first study, the best 8 judges already gave 7.4%.
+
+A better explanation: **in the first study, a judge only said who is better.** Many plain votes together say more than one, because they also show how clear the case is: 30 to 2 is not 17 to 15. Here every judge gives marks, so one judge already shows how clear
+the case is. If we throw the marks away and keep only who is better, the gain grows again in 2024, but hardly in 2025:
+
+| What we use of each judge | 2024: best judge, committee | Gain | 2025: best judge, committee | Gain |
+|---|---|---|---|---|
+| only who is better | 110, 115 | 4.6% (3.3 to 5.9) | 107, 109 | 2.1% (1.7 to 2.5) |
+| the average of its marks | 117, 118 | 0.9% | 108, 110 | 1.7% |
+| all six marks and who is better | 119, 122 | 2.6% | 111, 113 | 1.5% |
+
+(95% intervals.) Without ties, as in the first study, plain votes give 6.0% (3.8 to 8.3) in 2024 and 2.8% (2.2 to 3.4) in 2025. So this explains most of the difference for 2024 and little of it for 2025.
+
+What holds in both years: **one judge that gives six marks is worth more than the whole committee if its members only say who is better**, by 4.1% (3.3 to 4.9) and 1.8% (1.1 to 2.5). This was found after looking at the data. It needs a test of its own, on other data.

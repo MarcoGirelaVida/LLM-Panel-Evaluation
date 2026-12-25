@@ -1,6 +1,7 @@
 """The seventh study: ties, scores, and nothing learned from the graded chatbot."""
 
 import json
+from dataclasses import replace
 
 import numpy as np
 import pandas as pd
@@ -37,7 +38,7 @@ def invent(n=1500, noise=(1.0, 2.0, 4.0), seed=0, bots=BOTS) -> Duels:
     answers = np.concatenate([marks, np.sign(judge)[:, :, None]], axis=2)
     names = np.array(bots)[pairs]
     judges = tuple(f"judge {j}" for j in range(len(noise)))
-    return Duels(names[:, 0], names[:, 1], human, answers, judges)
+    return Duels(names[:, 0], names[:, 1], human, answers, judges, rng.normal(size=n))
 
 
 def once(duels: Duels):
@@ -83,13 +84,7 @@ def test_a_bootstrap_sample_is_the_same_as_repeating_the_duels():
     assert (times[0] == 1).all()
     quick = compare(duels, BOTS, everything, times)
     rows = np.repeat(np.arange(len(duels)), times[2].astype(int))
-    again = Duels(
-        duels.model_1[rows],
-        duels.model_2[rows],
-        duels.human[rows],
-        duels.answers[rows],
-        duels.judge_names,
-    )
+    again = duels.rows(rows)
     np.testing.assert_allclose(quick[2], compare(again, BOTS, everything, once(again))[0])
 
 
@@ -99,14 +94,21 @@ def test_votes_about_the_graded_chatbot_do_not_change_its_weights(columns):
     duels = invent()
     own = duels.side("a") != 0
     human = np.where(own, -duels.human, duels.human)
-    turned = Duels(duels.model_1, duels.model_2, human, duels.answers, duels.judge_names)
+    turned = replace(duels, human=human)
     before = compare(duels, ["a"], columns, once(duels))
     np.testing.assert_allclose(before, compare(turned, ["a"], columns, once(turned)))
 
 
 def test_it_does_not_matter_which_answer_comes_first():
     duels = invent()
-    swapped = Duels(duels.model_2, duels.model_1, -duels.human, -duels.answers, duels.judge_names)
+    swapped = Duels(
+        duels.model_2,
+        duels.model_1,
+        -duels.human,
+        -duels.answers,
+        duels.judge_names,
+        -duels.log_length,
+    )
     for columns in (one_number, everything):
         np.testing.assert_allclose(
             compare(duels, BOTS, columns, once(duels)),
@@ -136,15 +138,18 @@ def test_the_file_format_and_its_directions():
                 "scores_b": [json.dumps(dict.fromkeys(CRITERIA, s)) for s in scores_b],
                 "human_pref": [0.0, 0.5, 1.0],  # the first wins, a tie, the second wins
                 "judge_pref": pref,
+                "len_a": [99, 0, 9],
+                "len_b": [9, 0, 99],
                 "parse_error": [i in wrong for i in rows],
             }
         )
 
     one = table("one", [9, 5, 2], [4, 5, 8], [0.0, 0.5, 1.0])
     two = table("two", [7, 5, 6], [6, 5, 5], [0.0, 0.5, 0.0]).iloc[::-1]
-    duels = to_duels([one, two])
+    duels = to_duels([one.assign(len_a=np.nan, len_b=np.nan), two])
     assert duels.human.tolist() == [1, 0, -1]
     assert duels.gaps.tolist() == [[5, 1], [0, 0], [-6, 1]]
+    assert np.sign(duels.log_length).tolist() == [1, 0, -1]
     assert duels.answers[:, :, -1].tolist() == [[1, 1], [0, 0], [-1, 1]]
     assert len(to_duels([one, table("two", [7, 5, 6], [6, 5, 5], [0, 0.5, 0], wrong=[1])])) == 2
     with pytest.raises(ValueError, match="disagree"):
@@ -165,11 +170,11 @@ def test_old_weights_come_only_from_the_old_duels():
     old, new = invent(seed=1, bots=["p", "q", "r", "a"]), invent(seed=2)
     first = with_old_weights(old, new, ["b"], once(new))
     human = np.where(new.side("b") == 0, 1.0, new.human)  # other new votes play no part
-    changed = Duels(new.model_1, new.model_2, human, new.answers, new.judge_names)
+    changed = replace(new, human=human)
     np.testing.assert_allclose(first, with_old_weights(old, changed, ["b"], once(new)))
     shared = old.side("a") != 0  # and neither do old votes about a chatbot that is in both sets
     human = np.where(shared, 1.0, old.human)
-    changed = Duels(old.model_1, old.model_2, human, old.answers, old.judge_names)
+    changed = replace(old, human=human)
     np.testing.assert_allclose(first, with_old_weights(changed, new, ["b"], once(new)))
 
 

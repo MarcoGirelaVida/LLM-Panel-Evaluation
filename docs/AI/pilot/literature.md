@@ -3,7 +3,7 @@
 Written on 25 Dec 2026, after studies 4 to 6 were finished. That order was wrong: this check should have come first, and from now on
 it does. **Corrected later that night, after a wrong claim of ours: see "What is left to do".** For each study: who has done it, who has answered something close, and would anybody care about the answer?
 
-**In one line:** studies 1 and 5 ask something that we found nowhere else, study 4 explains why a popular trick gives so little here,
+**In one line:** studies 1, 5 and 7 ask something that we found nowhere else, study 4 explains why a popular trick gives so little here,
 study 6 repeats a known idea, and studies 2 and 3 are small steps with one open doubt.
 
 | Study | Is it new? | Would the field care? | Verdict |
@@ -14,6 +14,7 @@ study 6 repeats a known idea, and studies 2 and 3 are small steps with one open 
 | 4. Let the judges choose the pairs for people | The method no. Why it gives so little: not found elsewhere, but it is close to textbook | Yes, as a warning | Keep the explanation, drop the hope |
 | 5. Whom should a judge listen to, the person or the AI agent? | Not found elsewhere | Yes, but our answer is "can't tell" | Keep, with its by-product below |
 | 6. A head start from the judges | No. Two papers do it better | Yes, that is why it exists already | Drop as a contribution |
+| 7. Study 1 again, on newer chatbots and judges | The comparison yes, as far as we found. The data and the method no | Yes. Seven more judges add only 1 to 3% | **Keep. It limits what study 1 may claim** |
 
 ## What others have found
 
@@ -30,6 +31,14 @@ Two more come close, and we had missed the first. [Conformal Elo](https://doi.or
 an error of 15.9 Elo against 18.5. Its two best judges alone reach 13.6 and 14.4 in the main table, so a plain average does not seem to beat the best judge (the two tables use slightly different tests). That fits our
 result for the majority vote. [JudgeFolio](https://doi.org/10.48550/arXiv.2612.10937) learns weights for 30 judges and beats the best single judge, but it scores how often the panel
 hits the right label, not how many human votes it saves.
+
+**Before study 7** we read ten papers in full, with their appendices, and searched four more for this comparison. None says what learned weights are worth against the best judge on Arena chatbots that were left out, in human votes. What they do say points both ways:
+
+- For a committee: [JudgeMoE](https://doi.org/10.48550/arXiv.2610.07109) beats the best of six small judges on 12 of 16 test sets, but hardly on Arena votes. [JudgeFolio](https://doi.org/10.48550/arXiv.2612.10937) wins in accuracy if one looks at the median, but mostly not at the mean.
+- Against it: [SkillAggregation](https://doi.org/10.48550/arXiv.2410.10215) is level with its best judge on 34,297 Arena items (70.7% against 70.8% right). [Swapping the Judge](https://doi.org/10.48550/arXiv.2611.04090) and
+  [When Majority Vote Hurts](https://doi.org/10.48550/arXiv.2612.11523) see a majority lose to the best judge. With 20 labels, [picking one agent](https://doi.org/10.48550/arXiv.2611.04805) beats every way of combining them on three of four exams.
+- With another meaning or baseline: [BACON](https://doi.org/10.48550/arXiv.2607.16239) and [Hidden Measurement Error](https://doi.org/10.48550/arXiv.2604.11581) compare with the average or a single run of a judge,
+  [How Many Humans Are 32 LLM Judges Worth?](https://doi.org/10.48550/arXiv.2609.21277) counts how many raters a panel replaces.
 
 **Asking better questions (studies 2 and 3).** The closest is
 [Human-Residual Steering](https://doi.org/10.48550/arXiv.2610.37868): it changes the inside of a judge with human ratings and then
@@ -73,15 +82,17 @@ its three dates lie within one month. That is not enough for a study of its own,
 *How we missed it.* The tool that reads web pages stopped after 100,000 characters, and this paper is almost twice as long. We had read "random splits" in the main text and taken it
 for everything. After that we searched the full text of the 14 closest papers for the claims in this file that rest on them. One more passage had been missed (see "Committees" above). The other claims that we checked hold.
 
-1. **The question of study 1 on newer chatbots** *(our recommendation now)*. Conformal Elo leaves it open in its own words: its committee test "does not establish superiority over
-   every individual judge", and it only averages the judges, without learned weights. Its judges' scores are
-   [public](https://huggingface.co/datasets/kbora/SoftElo): eight open judges, 55 chatbots, about 18,000 duels that all eight have judged, with the human vote. It would show whether
-   139 against 127 is special to 32 judges and chatbots of 2023. We have not opened these data yet.
+1. **One judge that says more, or more judges that say little, for the same money?** *(our recommendation now)*. Study 7 found by accident that one judge with six marks is worth more than a committee of seven or eight that only
+   says who is better. Preference Dissection points the same way: GPT-4's vote with its checklist is worth 143, the votes of all 32 judges 139. That marks beat plain verdicts for a *single* judge is known
+   ([Wang, Zhang & Choi](https://doi.org/10.48550/arXiv.2503.03064), not read in full; [Sahoo et al.](https://doi.org/10.48550/arXiv.2506.02945)). We did not find a comparison with a committee at the same price, but this was a **quick look only**
+   (three web searches and one on OpenAlex). The full search has to come before a plan.
 2. **A clean test of a strong judge** on votes that are younger than the judge. It settles the doubt of study 3. The 140K votes can't do it, because they are older than today's judges.
 3. **How often do judges read past the click?** A short check of published satisfaction data sets. Cheap, and a clear warning for others.
 
+*Done on 25 Dec: the question of study 1 on newer chatbots.* That was number 1 on this list. See `plan-7.md`.
+
 Not worth more effort: more judges of the same kind, choosing pairs for a plain average, a better head start.
 
-**Coverage.** About 35 searches (web, OpenAlex, the papers that cite Dorner et al. and Conformal Elo) on 25 Dec 2026. Most papers came to us as automatic summaries. For the 14 closest ones
+**Coverage.** About 40 searches (web, OpenAlex, the papers that cite Dorner et al. and Conformal Elo) on 25 Dec 2026. Most papers came to us as automatic summaries. For the 14 closest ones
 we then searched the full text by keyword and read the passages that matter, but not every page. "Not found" is not "does not exist", as this file shows, and preprints of the
 last weeks may be missing.

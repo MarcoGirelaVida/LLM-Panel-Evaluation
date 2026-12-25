@@ -17,6 +17,17 @@ Course rule: record what was tried, what failed, and what AI tools got wrong and
 
 ---
 
+### 2026-12-25: the preregistered question on newer chatbots (pilot, branch `ai-pilot`)
+- **Who:** Claude Code (cloud), model Claude Opus 5.6; one separate agent of the same model as checker
+- **Type:** two main comparisons fixed in a plan before any judge was compared with a human vote in these data; the rest is exploratory
+- **Goal:** does the committee still beat its best judge with chatbots of 2024 and 2025 and newer judges?
+- **What was done:** `docs/AI/pilot/plan-7.md`, `src/judgecommittee/new_chatbots.py`, `scripts/run_new_chatbots.py`, `scripts/explore_new_chatbots.py`. Data: judges' marks by Kargi & Salinas (`kbora/SoftElo`, CC BY 4.0)
+- **Result:** yes, but by little: +0.9% per vote in 2024 (97.5% interval 0.6 to 1.3), +1.7% in 2025 (1.0 to 2.5). With all marks of every judge +2.6% (2.0 to 3.2) and +1.5% (0.8 to 2.2). Files in `results/new_chatbots/`
+- **Dead ends / what failed:** "fewer judges" does not explain the small gain
+- **AI mistakes caught:** expected 2 to 6%; one interval at the wrong level (caught by the checker)
+- **Deviation from the preregistration:** not part of it (other data)
+- **Next:** one judge that says more against more judges that say little, at the same price. Needs a full literature search first
+
 ### 2026-12-25: three more studies of the pilot, checked against the literature (branch `ai-pilot`)
 - **Who:** Claude Code (cloud), model Claude Opus 5.6. Reader agents of the same model were the judge in study 5, three separate agents the checkers, one more played a beginner in the panel
 - **Type:** three new questions, each with a plan and its main comparisons fixed first; the rest is exploratory
