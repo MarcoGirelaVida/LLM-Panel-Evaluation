@@ -38,6 +38,7 @@ from judgecommittee.extras import extra_information
 from judgecommittee.judges import describe
 from judgecommittee.panel.jobs import Job, Jobs
 from judgecommittee.panel.pairs import SHOW, PairReader
+from judgecommittee.panel.polls import poll_chatbot
 from judgecommittee.panel.store import CODE, ROOT, Store, log_entry
 from judgecommittee.setup import GROUPS, PREREGISTERED, Setup, controls
 from judgecommittee.simulate import World, as_file_table, make_votes
@@ -217,6 +218,8 @@ def create_app(table: pd.DataFrame, runs_folder: Path, demo: bool = False) -> Fa
     @app.get("/api/state")
     def state() -> Json:
         votes = engine.data.votes
+        everything = np.column_stack([votes.judges, engine.data.longer])
+        agreement = (everything == votes.human[:, None]).mean(axis=0)
         types, counts = np.unique(engine.data.question_type, return_counts=True)
         chatbots, pairs = np.unique(
             np.concatenate([votes.model_1, votes.model_2]), return_counts=True
@@ -230,7 +233,10 @@ def create_app(table: pd.DataFrame, runs_folder: Path, demo: bool = False) -> Fa
                 "groups": GROUPS,
                 "controls": controls(),
                 "preregistered": asdict(PREREGISTERED),
-                "judges": [asdict(describe(v)) for v in engine.voters],
+                "judges": [
+                    asdict(describe(v)) | {"agreement": a}
+                    for v, a in zip(engine.voters, agreement, strict=True)
+                ],
                 "chatbots": [{"name": n, "pairs": p} for n, p in zip(chatbots, pairs, strict=True)],
                 "question_types": [
                     {"name": n, "pairs": p} for n, p in zip(types, counts, strict=True)
@@ -248,6 +254,13 @@ def create_app(table: pd.DataFrame, runs_folder: Path, demo: bool = False) -> Fa
                 "show": SHOW,
             }
         )
+        return result
+
+    # --- Start --------------------------------------------------------------------------------
+
+    @app.post("/api/polls")
+    def some_polls(setup: Json = Body(), chatbot: str = Body(), people: int = Body()) -> Json:
+        result: Json = clean(poll_chatbot(engine, read(setup), chatbot, people))
         return result
 
     # --- Lab ----------------------------------------------------------------------------------

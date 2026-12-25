@@ -6,8 +6,10 @@ import { chartCard } from './card.js'
 import { ask, change as changeText, choice, copy, h, icon, plus, put, toast, unit, worth, worthFine, worthName } from './ui.js'
 import { change, describeSetup, differences, evaluate, goTo, info, inWords, keyOf, lab, link, listen, pin, redo, remember, reset, setup, step, undo } from './state.js'
 import { setupPanel } from './setup.js'
+import { story } from './story.js'
 
 const QUICK_DRAWS = 400
+const baselineName = () => setup().baseline === 'one judge' ? setup().baseline_judge : inWords('baseline', setup().baseline)
 const format = v => worth(v), fine = v => worthFine(v)
 const axisWorth = v => unit.votes ? String(Math.round(100 * v)) : v.toFixed(2)
 const twice = () => [2, unit.votes ? 'twice the data: 200' : 'twice the data: τ = 2']
@@ -24,18 +26,18 @@ export function verdictBox(result, waiting) {
   }
   const range = `95% interval ${plus(gain.low)} to ${plus(gain.high)}`
   const [name, sign, text] = {
-    better: ['Better than the baseline. ', 'yes', `Each human vote is worth ${plus(gain.value).slice(1)} more (${range}).`],
+    better: ['Better than the baseline. ', 'yes', `Each human vote is worth ${plus(gain.value).slice(1)} more (${range}). Luck alone hardly explains this.`],
     worse: ['Worse than the baseline. ', 'no', `Difference ${plus(gain.value)} (${range}).`],
-    unclear: ['No clear difference. ', 'unclear', `${plus(gain.value)}, but the ${range} includes zero.`],
+    unclear: ['No clear difference. ', 'unclear', `${plus(gain.value)}, but the ${range} includes zero. It could be luck.`],
   }[verdict]
   return h('div', { class: `verdict ${verdict}` }, icon(sign), h('div', {}, h('b', {}, name), text, ' ', count))
 }
 
 /** Bars for people only, baseline, committee and the pinned result. */
-export function heroBars(width, result, pinned) {
+export function heroBars(width, result, pinned, against = 'Baseline') {
   const range = part => ({ value: part.value, low: part.low, high: part.high })
   const rows = [
-    { label: 'People only', value: 1, role: 'plain' }, { label: 'Baseline', role: 'baseline', ...range(result.baseline) },
+    { label: 'People only', value: 1, role: 'plain' }, { label: against, role: 'baseline', ...range(result.baseline) },
     { label: 'Your committee', role: 'committee', strong: true, ...range(result.committee) },
     pinned && { label: 'Pinned', role: 'pinned', ...range(pinned.committee), note: pinned.name },
   ].filter(Boolean)
@@ -56,13 +58,13 @@ export const chatbotTable = result => ({
 
 export function page(main) {
   let result = null, round = 0, problem = null, order = 'saving', tab = localStorage.getItem('lab-tab') || 'weights'
-  const panel = setupPanel()
+  const panel = setupPanel(), picture = story(panel.show)
   const notice = h('div', { class: 'notice' }), headline = h('div', { class: 'hero' }), verdict = h('div', {})
   const trail = h('div', { class: 'trail' }), trailCard = h('section', { class: 'card' }, h('header', { class: 'card-head' }, h('div', {}, h('h2', {}, 'What your changes did'), h('p', {}, 'Every change with its effect. Click one to go back to it.'))), trail)
   const problemBox = h('div', { class: 'problem', hidden: true })
 
   const heroCard = chartCard({ title: 'What 100 human votes are worth', name: 'worth', plain: true,
-    draw: w => result && heroBars(w, result, lab.pinned && { ...lab.pinned.result, name: lab.pinned.name }),
+    draw: w => result && heroBars(w, result, lab.pinned && { ...lab.pinned.result, name: lab.pinned.name }, baselineName()),
     data: () => ({ columns: ['', 'τ', 'low', 'high'], rows: [['committee', ...triple(result.committee)], ['baseline', ...triple(result.baseline)], ['gain', ...triple(result.gain)]] }) })
   const seatsCard = chartCard({ title: 'The committee', note: 'Click a seat to add or remove a judge. A fuller seat has more weight.', name: 'committee',
     legend: () => [['member', COLOUR.committee], ['best single judge', COLOUR.baseline, 'ring']],
@@ -77,14 +79,14 @@ export function page(main) {
   const insideCard = h('section', { class: 'card' })
 
   main.append(h('div', { class: 'head' },
-    h('div', {}, h('h1', {}, 'Lab'), h('p', {}, 'Change anything on the left and see at once how much the committee of judges saves.')),
+    h('div', {}, h('h1', {}, 'Lab'), h('p', {}, 'Change anything on the left. The picture shows what you are doing, the number what it brings.')),
     h('div', { class: 'actions' },
       h('button', { class: 'icon', title: 'Undo (Ctrl+Z)', 'aria-label': 'Undo', onclick: undo }, icon('undo')),
       h('button', { class: 'icon', title: 'Redo (Ctrl+Y)', 'aria-label': 'Redo', onclick: redo }, icon('redo')),
       h('button', { title: 'Copy a link to this setup', onclick: () => copy(location.origin + location.pathname + link(setup()), 'Link copied. It opens this setup in the panel.') }, icon('link'), 'Link'),
       h('button', { title: 'Keep this result on screen to compare with (P)', onclick: () => pinNow() }, icon('pin'), 'Pin'),
       h('button', { class: 'main', title: 'Compute the precise interval and save the run (S)', onclick: () => saveNow() }, icon('save'), 'Save run'))),
-  notice, h('div', { class: 'lab' }, panel.node, h('div', { class: 'stack' }, problemBox, h('div', { class: 'stack results' },
+  notice, picture.node, h('div', { class: 'lab' }, panel.node, h('div', { class: 'stack' }, problemBox, h('div', { class: 'stack results' },
     h('div', { class: 'grid lab-top' }, h('section', { class: 'card' }, headline, heroCard.node, verdict), seatsCard.node),
     trailCard, chatbotsCard.node, insideCard))))
 
@@ -168,12 +170,14 @@ export function page(main) {
       problem?.includes('enough pairs') && h('button', { style: { 'margin-left': '8px' }, onclick: () => change({ min_pairs: 30 }) }, 'Set it to 30'))
     main.querySelector('.results').classList.toggle('stale', !!problem)
     heroCard.node.classList.remove('stale')
+    picture.node.hidden = !result
     if (!result) return
     put(headline, h('b', { class: 'num' }, problem ? '–' : worth(result.committee.value)), h('span', {}, problem ? 'No result for this setup. Below you still see the one before it.' : [
-      unit.votes ? '100 human votes are worth this many with your committee. ' : 'is the saving factor τ of your committee. ',
-      `With the baseline: ${worth(result.baseline.value)}.`,
+      unit.votes ? 'With your committee, 100 human votes are as good as this many without it. ' : 'is the saving factor τ of your committee. ',
+      `The baseline (${baselineName().toLowerCase()}) reaches ${worth(result.baseline.value)}.`,
       result.learned_from && ` The weights come from ${Math.round(result.learned_from).toLocaleString('en')} other human votes.`]))
     put(verdict, problem ? '' : verdictBox(result, waiting))
+    if (!problem) picture.draw(setup(), result)
     heroCard.update(); seatsCard.update(); chatbotsCard.update()
     drawTrail(); drawInside()
   }
@@ -185,7 +189,7 @@ export function page(main) {
       h('span', {}, 'Differs from the preregistration in ', different.map((n, i) => [i ? ', ' : '', h('b', {}, info.control[n].label.toLowerCase())]), '.'),
       h('button', { class: 'quiet', onclick: reset, title: 'Shortcut: R' }, 'Back to the preregistration'),
       tried > 5 && h('span', { class: 'muted' }, `You have tried ${tried} setups. The best of many looks better than it is.`),
-    ] : [h('span', { class: 'badge prereg' }, icon('yes'), 'Preregistered setup'), h('span', { class: 'muted' }, 'The README fixes the idea. The details, such as at least 400 pairs per chatbot, were fixed in the pilot log before the main analysis.')]).flat())
+    ] : [h('span', { class: 'badge prereg' }, icon('yes'), 'Preregistered setup'), h('span', { class: 'muted', title: 'The README fixes the idea. The details, such as at least 400 pairs per chatbot, were fixed in the pilot log before the main analysis.' }, 'The plan that was written down before anybody saw the results.')]).flat())
     notice.querySelectorAll('svg').forEach(n => { n.style.width = n.style.height = '16px' })
   }
 

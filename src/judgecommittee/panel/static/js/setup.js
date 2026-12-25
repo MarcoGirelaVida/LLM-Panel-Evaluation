@@ -1,7 +1,7 @@
 // Draws the controls of the setup. Everything comes from the descriptions in setup.py, so a new
 // setting shows up here without any change to this file.
 
-import { h, put } from './ui.js'
+import { choice, h, put } from './ui.js'
 import { change, differences, info, inWords, setup, visible } from './state.js'
 
 const toSlider = (c, v) => c.scale === 'log' ? Math.log10(v) : v
@@ -46,15 +46,23 @@ export function control(c, value, onchange) {
   return null
 }
 
+/** The same control in everyday words, for the simple view. */
+const simpler = c => ({ ...c, label: c.simple || c.label, options: c.options && Object.fromEntries(Object.entries(c.options).map(([key, [name, help]]) => [key, [c.simple_options?.[key] || name, help]])) })
+
 /** The left column of the Lab. */
 export function setupPanel() {
+  let view = localStorage.getItem('setup-view') || 'simple'
   const node = h('aside', { class: 'card setup', 'aria-label': 'Setup' })
   const open = new Set(JSON.parse(localStorage.getItem('open-chips') || '[]'))
   let dragging = false
   node.addEventListener('pointerdown', e => { dragging = e.target.type === 'range' })
   addEventListener('pointerup', () => { if (dragging) { dragging = false; draw() } })
 
+  /** The change in the words of the button, for the trail below. */
+  const words = (c, v) => c.options && !Array.isArray(v) ? c.options[v][0] : `${c.label}${c.label.endsWith('?') ? '' : ':'} ${inWords(c.name, v)}`
+
   function row(c, values, different) {
+    const set = v => change({ [c.name]: v }, c.simple && view === 'simple' ? words(c, v) : undefined)
     const value = values[c.name], isNew = different.includes(c.name)
     const back = isNew && h('button', {
       class: 'changed', title: `Back to the preregistered value: ${inWords(c.name, info.preregistered[c.name])}`,
@@ -62,7 +70,7 @@ export function setupPanel() {
     }, 'changed ↺')
     if (c.control === 'toggle') {
       return h('div', { class: 'setting' }, h('label', { class: 'switch' },
-        h('input', { type: 'checkbox', checked: value, onchange: e => change({ [c.name]: e.target.checked }) }), c.label), h('p', { class: 'hint' }, c.help), back)
+        h('input', { type: 'checkbox', checked: value, onchange: e => set(e.target.checked) }), c.label), h('p', { class: 'hint' }, c.help), back)
     }
     if (c.control === 'judges') {
       return h('div', { class: 'setting' }, h('div', { class: 'top' }, c.label, h('output', {}, `${value.length} of ${info.llms.length}`)))
@@ -73,14 +81,14 @@ export function setupPanel() {
         details.open ? open.add(c.name) : open.delete(c.name)
         localStorage.setItem('open-chips', JSON.stringify([...open]))
       } }, h('summary', {}, h('span', { class: 'top', style: { display: 'inline-flex' } }, c.label, h('output', { class: 'muted', style: { 'font-weight': 500 } }, inWords(c.name, value)), back)),
-      h('p', { class: 'hint', style: { margin: '4px 0 8px' } }, c.help), control(c, value, v => change({ [c.name]: v })))
-      return h('div', { class: 'setting' }, details)
+      h('p', { class: 'hint', style: { margin: '4px 0 8px' } }, c.help), control(c, value, set))
+      return h('div', { class: 'setting', 'data-name': c.name }, details)
     }
     const slider = c.control === 'slider'
     return h('div', { class: 'setting', 'data-name': c.name }, top,
       control(c, value, v => {
         if (slider) top.querySelector('output').textContent = inWords(c.name, v)
-        change({ [c.name]: v })
+        set(v)
       }), c.control !== 'options' && h('p', { class: 'hint' }, c.help, c.control === 'several' && value.map(v => ` ${c.options[v][1]}`)))
   }
 
@@ -88,10 +96,20 @@ export function setupPanel() {
     if (dragging) return // redrawing now would take the slider out of the person's hand
     const values = setup(), different = differences(values), focus = document.activeElement?.closest?.('[data-name]')?.dataset.name
     const scroll = node.scrollTop
-    put(node, ...Object.entries(info.groups).map(([group, name]) => h('section', {}, h('h2', {}, name),
-      info.controls.filter(c => c.group === group && visible(c, values)).map(c => row(c, values, different)))))
+    const simple = view === 'simple', here = info.controls.filter(c => visible(c, values) && (!simple || c.simple || different.includes(c.name)))
+    const switcher = h('div', { class: 'view' }, choice({ simple: 'Simple', all: 'All settings' }, view, v => { view = v; localStorage.setItem('setup-view', v); draw() }))
+    const sections = simple ? [h('section', {}, here.map(c => row(simpler(c), values, different)))]
+      : Object.entries(info.groups).map(([group, name]) => h('section', {}, h('h2', {}, name), here.filter(c => c.group === group).map(c => row(c, values, different))))
+    put(node, switcher, ...sections)
     node.scrollTop = scroll
     if (focus) node.querySelector(`[data-name="${focus}"] :is(input, [aria-checked=true])`)?.focus({ preventScroll: true })
   }
-  return { node, draw }
+  /** Scroll to one setting and let it flash. */
+  function show(name) {
+    const target = node.querySelector(`[data-name="${name}"]`)
+    if (!target) return
+    target.closest('.setup').scrollHeight > node.clientHeight + 4 && getComputedStyle(node).overflowY === 'auto' ? node.scrollTo({ top: target.offsetTop - 60, behavior: 'smooth' }) : target.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash')
+  }
+  return { node, draw, show }
 }

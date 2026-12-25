@@ -67,6 +67,8 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 #pages svg { width: 19px; height: 19px; flex: none }
 #pages .count { margin-left: auto; font-size: 12.5px; opacity: .8 }
 #rail :focus-visible { outline-color: #5fe0bb }
+.more-pages { font-size: 12.5px; color: var(--rail-ink-2); padding: 14px 12px 4px }
+[data-page=start] :is(#rail-foot .units, #rail-foot .options, #rail-foot .code) { display: none }
 #rail-foot { margin-top: auto; display: grid; gap: 10px; font-size: 13px; color: var(--rail-ink-2); padding: 0 6px }
 #rail-foot .options { background: rgb(0 0 0 / .22) }
 #rail-foot .options button { background: none; flex: 1; color: var(--rail-ink-2) }
@@ -273,6 +275,94 @@ dialog form { display: grid; gap: 14px }
 #toasts { position: fixed; right: 20px; bottom: 20px; display: grid; gap: 8px; z-index: 60 }
 .toast { background: light-dark(#14201c, #eaf0ed); color: light-dark(#fff, #14201c); border-radius: 10px; padding: 10px 14px; font-size: 14px; box-shadow: 0 6px 22px rgb(0 0 0 / .25); max-width: 380px }
 
+/* --- Start ---------------------------------------------------------------------------------------- */
+.start { display: grid; gap: 26px; max-width: 1220px }
+.opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; align-items: center }
+.opening > div:first-child { display: grid; gap: 12px; font-size: 16.5px }
+.opening h1 { font-size: 34px }
+.duel { display: grid; gap: 10px }
+.asked span { display: inline-block; background: var(--sunken); border-radius: 14px 14px 14px 4px; padding: 7px 13px; font-weight: 600 }
+.replies { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.reply { border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; display: grid; gap: 4px; align-content: start; grid-template-rows: auto 1fr auto; font-size: 14px }
+.reply.picked { border-color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--ink-2) }
+.votes { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--ink-2); margin-top: 4px }
+.votes span { display: inline-flex; align-items: center; gap: 5px }
+.votes .person-vote { color: var(--ink); font-weight: 650 }
+.votes .robot { width: 21px }
+.figure, .crowd i { background: var(--ink-2); -webkit-mask: var(--person) center / contain no-repeat; mask: var(--person) center / contain no-repeat }
+:root { --person: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 21'%3E%3Ccircle cx='6' cy='3.4' r='3.2'/%3E%3Cpath d='M6 7.4c-3.4 0-5.6 2-5.6 5.2v7.2c0 .7.5 1.2 1.2 1.2h8.8c.7 0 1.2-.5 1.2-1.2v-7.2c0-3.2-2.2-5.2-5.6-5.2z'/%3E%3C/svg%3E") }
+.figure { width: 11px; height: 19px; background: var(--ink) }
+.step { display: flex; align-items: center; gap: 10px; font-size: 21px; margin-bottom: 12px }
+.step span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: light-dark(#0b3b32, #10705b); color: #fff; font-size: 16px }
+.equation { display: grid; grid-template-columns: minmax(0, .8fr) auto minmax(0, 1.35fr) auto minmax(0, 1fr); gap: 10px }
+.sign { align-self: center; font-size: 34px; font-weight: 700; color: var(--ink-2) }
+.tile { display: flex; flex-direction: column; gap: 10px }
+.tile header { display: flex; gap: 12px; align-items: center; min-height: 62px; font-size: 14.5px; line-height: 1.35 }
+.big { flex: none; font-size: 46px; line-height: 1; font-weight: 780; letter-spacing: -.03em; font-variant-numeric: tabular-nums }
+.sum { box-shadow: inset 0 0 0 2px var(--committee) }
+.crowd { display: flex; flex-wrap: wrap; gap: 3px 2px; align-content: flex-start; flex: 1 0 168px; height: 168px; overflow: hidden }
+.crowd i { width: var(--size); height: calc(1.75 * var(--size)); animation: arrive .3s var(--late) both cubic-bezier(.3, 1.5, .6, 1); transition: background .3s }
+.crowd i.extra { background: var(--committee) }
+@keyframes arrive { from { opacity: 0; transform: translateY(-7px) scale(.5) } }
+.says { font-size: 15px; line-height: 1.45; min-height: 44px }
+.extra { color: var(--committee-ink) }
+.bots { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px }
+.bot { padding: 3px 1px; min-height: 0; border: 0; background: none; border-radius: 9px }
+.bot:hover:not(:disabled) { background: var(--sunken) }
+.robot { width: 100%; max-width: 46px; display: block }
+.robot .face, .marker .face { fill: var(--committee) }
+.robot :is(.aerial, .mouth, .lid), .marker :is(.aerial, .mouth) { fill: none; stroke-width: 2.2; stroke-linecap: round }
+.robot .aerial, .marker .aerial { stroke: var(--committee) } .robot .bulb, .marker .bulb { fill: var(--committee) }
+.robot .eye, .marker .eye { fill: #fff } .robot :is(.mouth, .lid), .marker .mouth { stroke: #fff }
+.robot.asleep .face { fill: none; stroke: var(--axis); stroke-width: 1.6 } .robot.asleep :is(.aerial, .mouth, .lid) { stroke: var(--axis) } .robot.asleep .bulb { fill: var(--axis) }
+.bot .robot:not(.asleep) { animation: wake .28s cubic-bezier(.3, 1.6, .6, 1) }
+@keyframes wake { from { transform: translateY(5px) scale(.85) } }
+.who-counts { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; align-items: center }
+.tasks { margin-top: 10px } .missions.row { grid-template-columns: repeat(auto-fit, minmax(184px, 1fr)); gap: 14px 18px }
+.trying { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; align-items: start }
+.asking { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center }
+.asking label { flex: 1 1 300px; font-size: 16.5px; font-weight: 650 }
+.asking select { width: auto; font-weight: 650; min-height: 32px; padding: 3px 6px }
+.told { margin: 12px 0 6px; font-size: 15.5px; min-height: 47px }
+.lanes text { font-size: 14px } .lanes .light { font-weight: 450; fill: var(--ink-2); font-size: 13px }
+.lane circle { fill: var(--ink-2); fill-opacity: .8 } .lane.helped circle { fill: var(--committee) }
+.lane .newest { animation: drop .45s cubic-bezier(.4, 0, .7, 1); fill-opacity: 1 }
+@keyframes drop { from { transform: translateY(-46px); opacity: 0 } }
+.lane .reach { fill: var(--ink-2); opacity: .45 } .lane.helped .reach { fill: var(--committee); opacity: .7 }
+.lanes .truth { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 4 }
+.missions { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 11px }
+.missions li { display: flex; gap: 10px; font-size: 14.5px; line-height: 1.4; font-weight: 600 }
+.missions p { font-weight: 450; color: var(--ink-2); font-size: 13.5px; margin-top: 3px }
+.tick { flex: none; width: 21px; height: 21px; border-radius: 50%; border: 2px solid var(--axis) }
+.tick.done { border: 0; color: var(--committee) } .tick svg { width: 21px; height: 21px; display: block; stroke-width: 2.3 }
+.more { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center } .more > div { flex: 1 1 420px } .more svg { width: 18px; height: 18px }
+
+.halo { paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round }
+
+/* --- The setup as a picture ------------------------------------------------------------------------- */
+.story { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px }
+.story li { position: relative }
+.story li + li::before { content: ''; position: absolute; left: -14px; top: 56px; width: 9px; height: 9px; border: solid var(--ink-2); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg) }
+.story button { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; text-align: left; border: 0; border-radius: 14px; background: var(--panel); box-shadow: var(--shadow); padding: 11px 13px 12px; font-weight: 450; white-space: normal }
+.story button > b { font-size: 15px }
+.story p { font-size: 13px; line-height: 1.4; color: var(--ink-2) }
+.story .result button { box-shadow: inset 0 0 0 2px var(--committee) }
+.story .new button { animation: news 1.4s ease-out }
+@keyframes news { 0%, 35% { background: var(--committee-wash) } }
+.picture { height: 60px; display: grid; align-items: center }
+.heads { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 1px 2px }
+.heads .robot .face { stroke-width: 2.4 }
+.bubbles, .book { height: 56px; width: 100%; max-width: 128px }
+.bubbles .question { fill: var(--sunken) } .bubbles .answer, .book .pages { fill: none; stroke: var(--ink-2); stroke-width: 1.4 } .words { fill: none; stroke: var(--axis); stroke-width: 1.6; stroke-linecap: round }
+.book .face { fill: var(--committee) } .book .aerial { fill: none; stroke: var(--committee); stroke-width: 2 } .book .bulb { fill: var(--committee) } .book .eye { fill: #fff } .book .mouth { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round }
+.book .cross { stroke: var(--baseline); stroke-width: 3; stroke-linecap: round } .book.cheating .face { fill: var(--baseline) }
+.ballots { display: grid; gap: 4px } .ballots .row { display: flex; align-items: flex-end; gap: 4px; height: 40px }
+.voter { display: grid; justify-items: center; font-size: 11px; line-height: 1 } .voter .robot { max-width: none } .voter.B .face, .voter.B .bulb { fill: var(--ink-2) } .voter.B .aerial { stroke: var(--ink-2) }
+.score { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 2px; max-width: 170px } .score i { font: 700 10.5px/14px inherit; font-style: normal; font-size: 10.5px; line-height: 14px; font-weight: 700; text-align: center; color: #fff; background: var(--ink-2); transition: width .3s } .score .A { background: var(--committee) }
+.worths { display: grid; gap: 7px } .worths > div { display: flex; align-items: center; height: 20px } .worths i { height: 100%; background: var(--ink-2); transition: width .3s } .worths .extra { background: var(--committee) } .worths .less { background: none } .worths b { margin-left: 7px; font-size: 14px; color: var(--ink) } .worths .team b { font-size: 19px }
+.view { margin: -4px 0 0; padding: 14px 0 2px; position: sticky; top: -4px; background: var(--panel); z-index: 1 } .view .options { display: grid }
+.flash { animation: flash 1.6s ease-out; border-radius: 8px } @keyframes flash { 0%, 40% { background: var(--committee-wash); box-shadow: 0 0 0 6px var(--committee-wash) } }
+
 /* --- Smaller windows ------------------------------------------------------------------------------------- */
 @media (max-width: 1240px) {
   body { grid-template-columns: 62px minmax(0, 1fr) }
@@ -280,8 +370,13 @@ dialog form { display: grid; gap: 14px }
   .brand { padding: 0 8px } .brand span { display: none }
   #pages a { justify-content: center; font-size: 0; gap: 0 }
   #rail-foot > :not(.running), .running > :not(.meter) { display: none }
-  #rail-foot { padding: 0 }
+  #rail-foot { padding: 0 } .more-pages { display: none }
   main { padding: 20px 18px 60px }
+}
+@media (max-width: 1080px) {
+  .story { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px } .story li + li::before { display: none }
+  .equation { grid-template-columns: minmax(0, 1fr) } .sign { justify-self: center; line-height: 1 } .trying, .opening { grid-template-columns: minmax(0, 1fr) }
+  .tile header { min-height: 0 } .bots { max-width: 460px; width: 100%; margin: 0 auto }
 }
 @media (max-width: 1160px) { .lab-top, .two { grid-template-columns: minmax(0, 1fr) } .lab { grid-template-columns: 290px minmax(0, 1fr) } }
 @media (max-width: 900px) {
@@ -294,5 +389,8 @@ dialog form { display: grid; gap: 14px }
   .lab, .library, .reader, .answers { grid-template-columns: minmax(0, 1fr) }
   .setup { position: static; max-height: none }
   .list { max-height: 320px }
+  .story { grid-template-columns: minmax(0, 1fr); gap: 8px } .story button { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 2px 12px } .story .picture { grid-area: 1 / 1 / 3 / 2 } .story p { align-self: start }
+  .story .heads { grid-template-columns: repeat(8, minmax(0, 1fr)) } .worths .team b { font-size: 15px } .worths b { margin-left: 4px; font-size: 12px }
+  .opening h1 { font-size: 28px } .asking button { flex: 1 1 auto } .crowd { height: 132px }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }

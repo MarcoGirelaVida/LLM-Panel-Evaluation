@@ -12,8 +12,10 @@ from judgecommittee import blocks as blocks_module
 from judgecommittee import experiments as experiments_module
 from judgecommittee import rules as rules_module
 from judgecommittee.blocks import numbers
+from judgecommittee.estimators import saving_factor
 from judgecommittee.experiments import EXPERIMENTS, Run, experiment
 from judgecommittee.panel import server
+from judgecommittee.panel.polls import polls
 from judgecommittee.panel.server import STATIC, create_app, demo_table
 from judgecommittee.panel.store import ROOT
 from judgecommittee.rules import RULES
@@ -257,3 +259,32 @@ def test_result_says_how_many_votes_the_weights_need(panel):
     )
     few = panel.post("/api/evaluate", json={"setup": {**QUICK, "learn_from": "cheating"}}).json()
     assert few["learned_from"] is None
+
+
+def test_polls_show_what_the_saving_factor_says():
+    """The judges' help makes the polls τ times less variable, and not biased."""
+    rng = np.random.default_rng(3)
+    y = (rng.random(4000) < 0.6).astype(float)
+    s = np.where(rng.random(4000) < 0.8, y, 1 - y)
+    alone, helped = polls(y, s, people=200, tries=20_000)
+    tau = saving_factor(y, s)
+    assert tau > 1.4
+    assert alone.var() / helped.var() == pytest.approx(tau, rel=0.04)
+    assert helped.mean() == pytest.approx(y.mean(), abs=4 * helped.std() / 20_000**0.5)
+
+
+def test_polls_for_the_start_page(panel):
+    question = {"setup": {}, "chatbot": "gpt-4", "people": 100}
+    chatbots = panel.post("/api/evaluate", json={"setup": {}, "draws": 0}).json()["chatbots"]
+    question["chatbot"] = chatbots[0]["name"]
+    team = panel.post("/api/polls", json=question).json()
+    assert len(team["alone"]) == len(team["helped"]) == 200
+    assert team["helped_within"] < team["alone_within"]
+    assert team["worth"] == pytest.approx(chatbots[0]["committee"])
+    # Nobody helps: then the two kinds of polls are the same, and the judges say nothing.
+    nobody = {"members": "chosen", "chosen": []}
+    empty = panel.post("/api/polls", json=question | {"setup": nobody}).json()
+    assert empty["alone"] == empty["helped"] and empty["judges_say"] is None
+    assert empty["worth"] == 1
+    assert panel.post("/api/polls", json=question | {"people": 1}).status_code == 422
+    assert panel.post("/api/polls", json=question | {"chatbot": "x"}).status_code == 422

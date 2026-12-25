@@ -31,6 +31,7 @@ export function put(node, ...children) {
 export const s = (tag, attributes, ...children) => fill(document.createElementNS(SVG, tag), attributes, children)
 
 const PATHS = {
+  start: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM10 8.5l5.5 3.5-5.5 3.5z',
   lab: 'M9 3h6M10 3v6l-5.2 8.6A2.3 2.3 0 0 0 6.8 21h10.4a2.3 2.3 0 0 0 2-3.4L14 9V3M7.5 15h9',
   sweep: 'M3 20h18M5 16l4-6 4 3 6-9',
   experiments: 'M4 5h16M4 12h16M4 19h10M18 16l3.5 2.5L18 21z',

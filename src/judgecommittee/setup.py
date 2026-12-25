@@ -1,7 +1,8 @@
 """One experiment is described by one `Setup`. Its default values are the preregistered analysis.
 
 Every field also says how the control panel shows it (label, help, control). A new setting only has
-to be added here and used in `engine.py`.
+to be added here and used in `engine.py`. A setting with a `simple` label, in everyday words, is also
+part of the panel's simple view, and `simple_options` renames its choices there.
 """
 
 from __future__ import annotations
@@ -39,7 +40,7 @@ class Setup:
         options={
             "best": [
                 "Best judges",
-                "The k judges that agree most often with people on the training pairs.",
+                "The judges that agree most often with people on the pairs they learn from.",
             ],
             "one per family": [
                 "One per family",
@@ -47,10 +48,12 @@ class Setup:
             ],
             "random": [
                 "Random",
-                "k judges drawn at random. A reference: does choosing help at all?",
+                "Judges drawn at random. A reference: does choosing help at all?",
             ],
             "chosen": ["My choice", "Click the seats of the committee to add or remove judges."],
         },
+        simple="Who is in the team?",
+        simple_options={"best": "The best ones", "random": "Drawn by lot"},
     )
     k: int = setting(
         32,
@@ -63,6 +66,7 @@ class Setup:
         step=1,
         shown_if={"members": ["best", "random"]},
         sweep=[1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 28, 32],
+        simple="How many judges?",
     )
     draw: int = setting(
         1,
@@ -74,6 +78,7 @@ class Setup:
         max=50,
         step=1,
         shown_if={"members": ["random"]},
+        simple="Draw again",
         sweep=list(range(1, 21)),
     )
     chosen: tuple[str, ...] = setting(
@@ -83,6 +88,7 @@ class Setup:
         "The judges you picked.",
         "judges",
         shown_if={"members": ["chosen"]},
+        simple="Your judges",
     )
     voting: str = setting(
         "ridge",
@@ -91,6 +97,13 @@ class Setup:
         "How the votes of the members become one score.",
         "options",
         options={name: [name.capitalize(), rule.help] for name, rule in RULES.items()},
+        simple="How do they vote?",
+        simple_options={
+            "majority": "The majority wins",
+            "average": "Clear wins count more",
+            "log-odds": "Better judges count more",
+            "ridge": "Better ones more, copycats less",
+        },
     )
     penalty: float = setting(
         100.0,
@@ -157,6 +170,8 @@ class Setup:
             "length": ["Answer length", "Always votes for the longer answer."],
             "nobody": ["People only", "No judge at all."],
         },
+        simple="Compare the team with",
+        simple_options={"best single": "The best judge alone", "nobody": "No judges at all"},
     )
     baseline_judge: str = setting(
         "gpt-4-1106-preview",
@@ -165,6 +180,7 @@ class Setup:
         "The judge to compare with.",
         "judge",
         shown_if={"baseline": ["one judge"]},
+        simple="Which judge?",
     )
     learn_from: str = setting(
         "other chatbots",
@@ -186,6 +202,12 @@ class Setup:
                 "The graded pairs themselves. Shows how much cheating would fake.",
             ],
         },
+        simple="Where do the judges practise?",
+        simple_options={
+            "other chatbots": "On other chatbots",
+            "same votes": "On the same few votes",
+            "cheating": "On the exam itself",
+        },
     )
     n: int = setting(
         100,
@@ -198,6 +220,7 @@ class Setup:
         step=10,
         shown_if={"learn_from": ["same votes"]},
         sweep=[25, 50, 75, 100, 150, 200, 300],
+        simple="How many people vote per chatbot?",
     )
     min_pairs: int = setting(
         400,
@@ -272,6 +295,7 @@ class Setup:
         step=1,
         unit="%",
         sweep=[0, 5, 10, 15, 20, 25, 30, 40],
+        simple="Careless people",
     )
 
     @classmethod

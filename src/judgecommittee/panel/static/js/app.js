@@ -4,6 +4,7 @@ import { get, post } from './api.js'
 import { choice, h, hideTip, icon, put, seconds, toast, unit } from './ui.js'
 import { fromHash, info, jobs, listen, change, redo, reset, setup, start, undo, describeSetup } from './state.js'
 import { setProvenance } from './card.js'
+import * as Start from './start.js'
 import * as Lab from './lab.js'
 import * as Sweep from './sweep.js'
 import * as Experiments from './experiments.js'
@@ -14,8 +15,9 @@ import * as WhatIf from './whatif.js'
 import * as Guide from './guide.js'
 
 const PAGES = [
-  ['lab', 'Lab', Lab], ['sweep', 'Sweep', Sweep], ['experiments', 'Experiments', Experiments], ['runs', 'Runs', Runs],
-  ['judges', 'Judges', Judges], ['pairs', 'Pairs', Pairs], ['whatif', 'What if', WhatIf], ['guide', 'Guide', Guide],
+  ['start', 'Start', Start, 'The idea as a game'], ['lab', 'Lab', Lab, 'Change every part of the study and see what it brings'],
+  ['sweep', 'Sweep', Sweep, 'Try all values of one switch'], ['experiments', 'Experiments', Experiments, 'Ready-made studies'], ['runs', 'Runs', Runs, 'Results that you saved'],
+  ['judges', 'Judges', Judges, 'Who are the 32 AI judges, and who copies whom?'], ['pairs', 'Pairs', Pairs, 'Read the real questions and answers'], ['whatif', 'What if', WhatIf, 'Make up judges of your own'], ['guide', 'Guide', Guide, 'What everything means, and how to add code'],
 ]
 const main = document.getElementById('page')
 let leave = () => {}, current = ''
@@ -39,8 +41,9 @@ function show() {
 function again() { const old = current; current = ''; const y = scrollY; show(); current = old; scrollTo(0, y) }
 
 function drawNavigation() {
-  put(document.getElementById('pages'), ...PAGES.map(([name, label], i) =>
-    h('a', { href: `#/${name}`, 'aria-current': name === current && 'page', title: `${label} (${i + 1})` }, icon(name), label)))
+  put(document.getElementById('pages'), ...PAGES.flatMap(([name, label, , about], i) => [i === 2 && h('span', { class: 'more-pages' }, 'For research'),
+    h('a', { href: `#/${name}`, 'aria-current': name === current && 'page', title: `${about} (key ${i + 1})` }, icon(name), label)].filter(Boolean)))
+  document.body.dataset.page = current
 }
 
 function drawFoot() {
@@ -51,7 +54,7 @@ function drawFoot() {
       h('span', {}, job.step || 'starting', job.seconds_left ? `, about ${seconds(job.seconds_left)} left` : '', waiting ? `, ${waiting} waiting` : ''),
       h('button', { onclick: () => post(`jobs/${job.id}/stop`) }, 'Stop')),
     info.demo && h('b', {}, 'Demo: these votes are made up.'),
-    h('div', {}, 'Show savings as'),
+    h('div', { class: 'units' }, 'Show savings as'),
     choice({ votes: 'votes', tau: 'τ' }, unit.votes ? 'votes' : 'tau', name => { unit.set(name); drawFoot(); again() }),
     h('button', { onclick: () => {
       const next = theme === 'dark' ? 'light' : 'dark'
@@ -107,7 +110,7 @@ try {
   setProvenance(() => `${info.demo ? 'made-up votes · ' : ''}${describeSetup(setup())} · code ${info.code}`)
   listen(what => { if (what === 'jobs') drawFoot() })
   drawFoot()
-  if (!location.hash) history.replaceState(null, '', '#/lab')
+  if (!location.hash) history.replaceState(null, '', '#/start')
   show()
 } catch (problem) {
   put(main, h('p', { class: 'problem' }, problem.message))
