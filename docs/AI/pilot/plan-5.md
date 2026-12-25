@@ -74,3 +74,11 @@ A rehearsal with made-up answers and scores (`python scripts/run_agents.py --reh
 
 Nothing above changes after the first comparison with human answers. Everything is reported. The judge's answers are uploaded before the comparison. No text of a session goes into this repository:
 they are messages of real people, and the agents' answers have terms of their own.
+
+## What happened during the reading (written before the comparison)
+
+- 38 readers read the 4,512 texts (1,504 sessions, three times), no reader more than one kind of text. Every item was answered. In three of the 4,512 answers the quote was too short or not in the text, so they count as missing.
+- No session was left out.
+- The judge thinks better of the agents when it sees the agent's report: the average of `done` is 61 with the person's words only and 70 with the report. Its two numbers are nearly the same
+  in every reading (correlation 0.97). So `done` against `yes` can't show much.
+- The script was tested with mixed-up human answers: every τ is about 1.00, and both main comparisons contain 1.
