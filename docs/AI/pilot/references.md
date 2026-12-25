@@ -40,7 +40,8 @@ study are in `literature.md`.
 | Chen et al. (PULSE), arXiv 2510.09801 | Closest to study 5 | Predicts satisfaction with coding agents. Does not say where the sessions are cut |
 | Li & Ignatiadis (PAS), arXiv 2502.14166 | Study 6 is not new | A head start with better theory |
 | Zhou et al. (ANCHOR), arXiv 2609.19599 | Study 6 is not new | Ranks a new chatbot without any vote for it |
-| Kargi & Salinas, arXiv 2606.13221 | Study 6 is not new | The same with honest intervals, on 55 chatbots |
+| Kargi & Salinas, arXiv 2606.13221 | Study 6 is not new, and our next question was not either | Honest intervals on 55 chatbots, a test in order of time (Appendix B.5), a committee against the average judge (E.2). These parts were read as text |
+| Li et al. (JudgeFolio), arXiv 2612.10937 | Close to study 1 | Learned weights for 30 judges beat the best single judge in right labels. Not measured in human votes |
 
 **Close, but not the same.** DIAL (arXiv 2609.31215), ANCHOR (2609.19599) and APTE (2612.10590) combine several judges with human
 votes for rankings. None reports what a committee is worth against its best judge, or compares it with twice the data. The

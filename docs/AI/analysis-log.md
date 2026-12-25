@@ -26,7 +26,8 @@ Course rule: record what was tried, what failed, and what AI tools got wrong and
 - **Dead ends / what failed:** study 6 repeats a known idea. None of the three is a contribution of its own
 - **AI mistakes caught:** in study 5 the judge had read text that was written after the person's click, in 609 sessions. A checking agent found it, and the "clear" result (+3.6%) was gone after the repair. A limit in the theory was claimed too broadly. The literature was searched after the studies, not before; the student who started the pilot pointed this out
 - **Deviation from the preregistration:** not part of it
-- **Next:** do old votes still help when a new, stronger chatbot arrives? Data with dates exist (`literature.md`)
+- **Wrong claim, corrected the same night:** the AI recommended "do old votes still help when a stronger chatbot arrives?" as untested. It is tested in an appendix (Conformal Elo, B.5) of a paper that the AI had read only in part. Found by a second literature check before any experiment was run
+- **Next:** the question of study 1 on newer chatbots, with the public judge scores of Conformal Elo (`literature.md`)
 
 ### 2026-12-24: AI-only pilot of the whole project (branch `ai-pilot`)
 - **Who:** started by one team member; Claude Code (cloud), model Claude Opus 5.6, did all the work, with three separate agents as checkers

@@ -66,9 +66,11 @@ So one good judge of today and one good question beat the 32 old judges, for all
 **What is new in all this?** The question of study 1, and the question of study 5. The methods are not. This check came too late, only after the studies. Details:
 `docs/AI/pilot/literature.md`.
 
-**What I would ask next.** *Do old human votes still help when a new, stronger chatbot arrives?* Every new method assumes that a judge is wrong about new chatbots in the same way as about old
-ones. It was tested by leaving out chatbots at random, but in real life the next one is newer and stronger. We found nobody who tested that with real votes in order of time. If old votes
-help, a new chatbot needs few new ones. If not, every release needs its own. The data are public: 135,634 votes on 53 chatbots, with dates.
+**What I would ask next.** *Does the committee still beat its best judge on newer chatbots and with newer judges?* This is your own question on fresh data. One paper compared a committee of eight
+only with the *average* judge, and says that this does not show that it beats every single one. Its judges' scores are public, with 55 chatbots and the human votes.
+
+*Corrected on 25 December:* an earlier version of this page recommended another question, whether old human votes help with a new, stronger chatbot, and said that nobody had tested it in order of time. Somebody has, and the answer
+is yes (Conformal Elo, arXiv 2606.13221, Appendix B.5).
 
 **How far to trust this**
 

@@ -90,9 +90,10 @@ chatbot that one would like to know most about.
 
 \section{What would be worth asking next}
 
-These papers assume that a judge is wrong about a new chatbot in the same way as about the old ones. The last two test it by leaving out chatbots at random. In real life the next chatbot is newer and stronger than all others, as GPT-4 was here. So we would ask:
-\emph{do old human votes still help when a new, stronger chatbot arrives?} Both answers are useful. If yes, a new chatbot needs few new votes. If no, every release needs its own. We found nobody who has tested this for chat with real votes in order of time, and the data are public:
-135{,}634 votes on 53 chatbots with their dates.
+\textbf{A question that we dropped.} Do old human votes still help when a new, stronger chatbot arrives? We first wrote here that nobody had tested this in order of time. That was wrong: an appendix of \cite{kargi2026conformal} does. Old votes do help: the ratings are off by 25 Elo instead of 67. We had read only the first part of the paper.
+
+\textbf{The question that we would ask.} \emph{Does a committee still beat its best judge on newer chatbots?} The same paper compares eight judges with the \emph{average} judge only (an error of 15.9 against 18.5 Elo), without learned weights, and says that this ``does
+not establish superiority over every individual judge''. Its judges' scores are public, with human votes on 55 chatbots.
 
 \textbf{Limitations.} (1)~Readers saw many sessions in one go. (2)~The first reading of study~2 was seen before the second one, so the repair is not blind. The plan, the task and the script did not change. (3)~The sessions of the agents are in many languages, and 47 per agent are few.
 (4)~Studies~1 and~3 use the dataset of our first study again. (5)~Claude Opus planned the studies, was the judge in study~2, and wrote this text.
@@ -103,9 +104,11 @@ folder. The judge's answers are in \texttt{results/}, without the texts of the s
 \section*{Use of AI tools}
 
 Claude Opus 5.6 (Claude Code, paid subscription, in the cloud) did everything here: plans, code, readings, search, figure and text. Three other AI agents computed the studies again with their own code, without seeing our numbers. They got the same numbers and found the mistake
-in study~2 and several claims that were too strong. Most papers were read as automatic summaries of their full text, so check an exact number before you reuse it. Nobody in the group has checked this report yet.
+in study~2 and several claims that were too strong. Most papers were read as automatic summaries, and only the closest ones were searched in full, so check an exact number before you reuse it. Nobody in the group has checked this report yet.
 
+{\small
+\setlength{\bibsep}{3pt}
 \bibliographystyle{unsrtnat}
-\bibliography{refs}
+\bibliography{refs}}
 
 \end{document}

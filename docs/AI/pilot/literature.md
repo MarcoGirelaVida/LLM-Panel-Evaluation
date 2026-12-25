@@ -1,7 +1,7 @@
 # Is it worth it? The six studies against the literature
 
 Written on 25 Dec 2026, after studies 4 to 6 were finished. That order was wrong: this check should have come first, and from now on
-it does. For each study: who has done it, who has answered something close, and would anybody care about the answer?
+it does. **Corrected later that night, after a wrong claim of ours: see "What is left to do".** For each study: who has done it, who has answered something close, and would anybody care about the answer?
 
 **In one line:** studies 1 and 5 ask something that we found nowhere else, study 4 explains why a popular trick gives so little here,
 study 6 repeats a known idea, and studies 2 and 3 are small steps with one open doubt.
@@ -26,6 +26,11 @@ with only the same 100 votes, 32 judges reach 128 and GPT-4 alone 125.
 [Frozen Judges](https://doi.org/10.48550/arXiv.2609.34198) finds for coding agents that judges help much less when two similar versions
 are compared (1.3 times) than when one is measured (1.6 times).
 
+Two more come close, and we had missed the first. [Conformal Elo](https://doi.org/10.48550/arXiv.2606.13221) (Appendix E.2) compares a committee of eight with the *average* judge on 55 chatbots:
+an error of 15.9 Elo against 18.5. Its two best judges alone reach 13.6 and 14.4 in the main table, so a plain average does not seem to beat the best judge (the two tables use slightly different tests). That fits our
+result for the majority vote. [JudgeFolio](https://doi.org/10.48550/arXiv.2612.10937) learns weights for 30 judges and beats the best single judge, but it scores how often the panel
+hits the right label, not how many human votes it saves.
+
 **Asking better questions (studies 2 and 3).** The closest is
 [Human-Residual Steering](https://doi.org/10.48550/arXiv.2610.37868): it changes the inside of a judge with human ratings and then
 reports 38 to 39% more effective votes. It does not test checklists. For the doubt in study 3 (has the new judge seen the public votes?) we
@@ -49,27 +54,34 @@ compares the person's words with the agent's report. The makers of the data name
 
 *By-product.* In 609 of 1,504 sessions our judge had read text that was written **after** the person had clicked. That alone turned an
 unclear result into a "clear" one. [PULSE](https://doi.org/10.48550/arXiv.2510.09801), the closest study of satisfaction with agents,
-does not say where it cuts the sessions. This warning is probably the most useful thing in study 5.
+averages all ratings of a session and does not say whether later text is kept out. This warning is probably the most useful thing in study 5.
 
 **Head start (study 6).** [PAS](https://doi.org/10.48550/arXiv.2502.14166) is the same idea with better theory, and
 [ANCHOR](https://doi.org/10.48550/arXiv.2609.19599) ranks a new chatbot without any vote for it, on 20 chatbots.
-[Conformal Elo](https://doi.org/10.48550/arXiv.2606.13221) does so with honest intervals on 55. All three are stronger than ours.
+[Conformal Elo](https://doi.org/10.48550/arXiv.2606.13221) does so with honest intervals on 55, also in order of time. All three are stronger than ours.
 
 ## What is left to do that would matter
 
-1. **Do old votes still help when a new, stronger chatbot arrives?** *(our recommendation)* ANCHOR and Conformal Elo assume that a judge
-   is wrong in the same way about new chatbots as about old ones. Both test it by leaving out chatbots at random, not in the order in
-   which they appeared, and the second one says that time could break it. Two warnings point to trouble:
-   [on exam questions](https://doi.org/10.48550/arXiv.2605.06939) a borrowed correction can turn a comparison around, and for coding
-   agents it raised the error from 4 to 20 points. In study 6 the strongest chatbot, GPT-4, was the one that was hurt. Nobody seems to
-   have tested it for chat, with real votes and in order of time. Both answers are useful: if it holds, new chatbots need few new votes. If not,
-   every release needs its own. The data exist (135,634 public votes on 53 chatbots, April to July 2025, with dates, CC-BY 4.0).
-2. **A clean test of a strong judge** on votes that are younger than the judge. It settles the doubt of study 3, and the same data as in
-   point 1 can't do it, because those votes are older than today's judges.
+**Withdrawn on 25 Dec: "Do old votes still help when a new, stronger chatbot arrives?"** This was our recommendation for about an hour, with the claim
+that nobody had tested it in order of time. That was wrong. [Conformal Elo](https://doi.org/10.48550/arXiv.2606.13221) does exactly this in
+Appendix B.5, on the very data that we had picked (LMArena 140K). At three dates in May 2025 only older chatbots and older votes are used, and the 20 to 27
+later chatbots are placed by AI judges. **The answer is yes, old votes help:** the corrected ratings are off by 25 Elo on average, against 67
+without the correction, and the 90% intervals contain the truth 93% of the time. In our unit, 25 Elo is an error of about 3.6 points in a win rate near one half. That is what a poll
+of roughly 120 people gives (our own rough conversion, which ignores ties and the luck in the human ratings). What the appendix leaves open is small: it does not show the strongest newcomers separately, and
+its three dates lie within one month. That is not enough for a study of its own, so we did not run it.
+
+*How we missed it.* The tool that reads web pages stopped after 100,000 characters, and this paper is almost twice as long. We had read "random splits" in the main text and taken it
+for everything. After that we searched the full text of the 14 closest papers for the claims in this file that rest on them. One more passage had been missed (see "Committees" above). The other claims that we checked hold.
+
+1. **The question of study 1 on newer chatbots** *(our recommendation now)*. Conformal Elo leaves it open in its own words: its committee test "does not establish superiority over
+   every individual judge", and it only averages the judges, without learned weights. Its judges' scores are
+   [public](https://huggingface.co/datasets/kbora/SoftElo): eight open judges, 55 chatbots, about 18,000 duels that all eight have judged, with the human vote. It would show whether
+   139 against 127 is special to 32 judges and chatbots of 2023. We have not opened these data yet.
+2. **A clean test of a strong judge** on votes that are younger than the judge. It settles the doubt of study 3. The 140K votes can't do it, because they are older than today's judges.
 3. **How often do judges read past the click?** A short check of published satisfaction data sets. Cheap, and a clear warning for others.
 
 Not worth more effort: more judges of the same kind, choosing pairs for a plain average, a better head start.
 
-**Coverage.** About 25 searches (web, OpenAlex, the papers that cite Dorner et al.) on 25 Dec 2026. The papers came to me as automatic
-summaries of their full text, except for the two that I read as text (Frozen Judges, in parts, and the anonymous preprint), so check an
-exact number in the paper before you reuse it. "Not found" is not "does not exist": preprints of the last weeks may be missing.
+**Coverage.** About 35 searches (web, OpenAlex, the papers that cite Dorner et al. and Conformal Elo) on 25 Dec 2026. Most papers came to us as automatic summaries. For the 14 closest ones
+we then searched the full text by keyword and read the passages that matter, but not every page. "Not found" is not "does not exist", as this file shows, and preprints of the
+last weeks may be missing.

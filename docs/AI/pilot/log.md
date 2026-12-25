@@ -241,3 +241,7 @@ would not have been run. From now on the search comes before the plan.
 **The panel for beginners.** Marco also asked for a panel that somebody with almost no knowledge understands by playing with it. New: the Start page, a picture of the setup in five steps, and a simple view of the
 settings. A separate agent without any context then used the panel like a beginner. It understood the idea and listed twelve confusing places. Most are fixed. Left as they are: the
 judges' names, a short "–" while a result is being computed, and research words under "All settings".
+
+**A next question, checked and dropped (25 Dec, later that night).** We had recommended to test whether old human votes help with a new, stronger chatbot. The rule is now to check the literature before anything runs, and
+this time it worked: Appendix B.5 of Conformal Elo has the same test on the same data, and the answer is yes. No experiment was run. Our earlier claim that nobody had done it was wrong, because the
+reading tool had cut the paper after 100,000 characters. From now on, a claim that something is new needs a search of the full text of the closest papers, with their appendices. Corrected in `literature.md`, `summary.md` and `ideas.tex`.
