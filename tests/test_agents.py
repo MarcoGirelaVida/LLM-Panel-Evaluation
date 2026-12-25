@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from judgecommittee.agents import item, predictions, saving, savings, shorten, until
+from judgecommittee.agents import clicked, item, predictions, saving, savings, shorten, until
 
 
 def message(role, node, content, tools=0):
@@ -26,6 +26,27 @@ def test_a_session_ends_with_the_answered_turn():
     assert session.person == ["make a table", "it is empty"]
     assert (session.report, session.tools) == ("now it works", 5)
     assert until(SESSION, "n9") is None
+
+
+def test_the_answer_is_the_last_click_of_the_task():
+    clicks = [
+        (0, "disapprove"),
+        (1, "disapprove"),
+        (1, None),
+        (1, "approve"),
+        (1, "edit"),
+        (1, None),
+    ]
+    turns = [
+        {"node_id": f"n{i}", "task_index": task, "on_active_path": True, "feedback_value": click}
+        for i, (task, click) in enumerate(clicks)
+    ]
+    assert clicked(turns, "n5") == "n3"
+    assert clicked(turns, "n2") == "n1"
+    assert clicked(turns, "n0") == "n0"
+    turns[3]["on_active_path"] = False  # the person took this turn back
+    assert clicked(turns, "n5") == "n1"
+    assert clicked([turns[4], turns[5]], "n5") is None
 
 
 def test_every_reading_shows_only_its_part():

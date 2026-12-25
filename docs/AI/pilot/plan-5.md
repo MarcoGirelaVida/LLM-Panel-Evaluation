@@ -82,3 +82,28 @@ they are messages of real people, and the agents' answers have terms of their ow
 - The judge thinks better of the agents when it sees the agent's report: the average of `done` is 61 with the person's words only and 70 with the report. Its two numbers are nearly the same
   in every reading (correlation 0.97). So `done` against `yes` can't show much.
 - The script was tested with mixed-up human answers: every τ is about 1.00, and both main comparisons contain 1.
+
+## Correction, 25 Dec 2026: the judge had read too much (written before the second reading)
+
+**What was wrong.** The plan says "we look at nothing that came after the answer". That was not true. The dataset gives each answer to the *last* turn of its task, and we cut the sessions there.
+But the person often clicked earlier and then went on talking. In 609 of the 1,504 sessions the judge has seen at least one message that the person wrote after the click.
+
+**An example.** The person clicks *no* after the third message, writes "please fix the chart", and the agent answers "Fixed!". The judge that listens to the person reads "please fix the chart", which was written
+because of the *no*. The judge that listens to the agent reads "Fixed!", a report that the person never graded. Both help the person's side in our second comparison.
+
+**Who found it.** One of the separate checkers, after the comparison. We checked it with our own code: the last click of the task agrees with the answer in 1,489 of 1,494 sessions. In 10 sessions there is no click on record.
+
+**What we have already seen** (old cut): the judge on top of the free numbers 1.064 (97.5% interval: 1.027 to 1.102), person instead of agent 1.036 (1.010 to 1.063). In the 885 sessions
+that were cut in the right place, the second comparison is 1.021 (0.991 to 1.052), so *not* clear. The old numbers are in `results/agents/first_cut/`, and they don't count any more.
+
+**The repair.**
+
+1. Every session now ends at the turn at which the person really clicked. The 10 sessions without a click are left out, so 1,494 sessions remain.
+2. New readers read the 609 changed sessions, again in three versions, with the same task text word for word. The other 885 keep their first reading: their texts have not changed by a single letter.
+3. New readers could be stricter or milder than the old ones. So they also read 120 unchanged sessions, drawn by chance, without being told. If the new numbers for these are more than 3 points higher or lower
+   on average, or their correlation with the old ones is below 0.8, we say so next to the result. These second readings are used for nothing else.
+4. The same two main comparisons, the same script, the same intervals. The repaired result replaces the old one, whatever it is.
+5. The second part of the fourth study (choosing sessions of the agents) and the exploratory numbers used the same reading. They are computed again too.
+6. In the order of the 32 agents, "all other sessions" wrongly held 763 further answers from the sessions that the judge had read. They are now taken out.
+
+This second reading is not blind: we know the old result. That is why nothing else changes.

@@ -46,6 +46,23 @@ class Session:
         }
 
 
+def clicked(turns: Sequence[Mapping[str, Any]], node: str) -> str | None:
+    """The turn at which the person really clicked yes or no.
+
+    The dataset gives every answer to the last turn of its task. The person may have clicked earlier
+    and gone on talking. The answer is the last click of the task, so we look for that one.
+    """
+    place = next(i for i, turn in enumerate(turns) if turn["node_id"] == node)
+    clicks = [
+        str(turn["node_id"])
+        for turn in turns[: place + 1]
+        if turn["task_index"] == turns[place]["task_index"]
+        and turn["on_active_path"]
+        and turn["feedback_value"] in ("approve", "disapprove")
+    ]
+    return clicks[-1] if clicks else None
+
+
 def until(messages: Iterable[Mapping[str, Any]], node: str) -> Session | None:
     """The session up to the turn of the agent after which the person answered."""
     person: list[str] = []

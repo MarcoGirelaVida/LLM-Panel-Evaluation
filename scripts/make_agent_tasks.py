@@ -8,6 +8,11 @@ Writes  data/raw/agent_arena/           the sessions and the outcomes (1.2 GB, n
 
 The rules for the draw are in docs/AI/pilot/plan-5.md. The human answers are not used here, only
 where in the session the person gave them.
+
+The first version cut 609 sessions too late (see "Correction" in plan-5.md). So every session is now
+cut twice: `until(messages, node)` is the old cut, which still decides which sessions are drawn, and
+`until(messages, clicked(...))` is what the judge reads. The files `again-*.json` hold the texts
+that have changed, and some that have not, for new readers.
 """
 
 from __future__ import annotations
@@ -20,8 +25,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pyarrow.parquet as pq  # type: ignore[import-untyped]
 
-from judgecommittee.agents import Session, item, until
+from judgecommittee.agents import Session, clicked, item, until
 from make_judge_tasks import SEXUAL
 
 ROOT = Path(__file__).parents[1]
@@ -41,7 +47,7 @@ FILES = {  # name -> SHA-256
 SEED = 20261226
 PER_AGENT = 47  # sessions for each of the 32 agents
 HEARS = ("person", "agent", "both")
-LEFT_OUT: set[str] = set()  # sessions that a reader reported, see plan-5.md
+ANCHORS = 120  # sessions that are read a second time, to compare old and new readers
 
 WHAT = {
     "person": "Each item shows what a person wrote to an AI agent during one session. You don't "
@@ -85,41 +91,61 @@ def answered() -> pd.DataFrame:
     return asked.sample(frac=1, random_state=SEED).drop_duplicates("session_id")
 
 
+def clicks(answers: pd.DataFrame) -> pd.Series:
+    """For every session: the turn at which the person clicked, or nothing."""
+    turn = [f"turns.list.element.{k}" for k in ("node_id", "task_index", "on_active_path")]
+    columns = ["session_id", *turn, "turns.list.element.feedback_value"]
+    node = answers.set_index("session_id")["node_id"]
+    found = {}
+    for name in FILES:
+        if name.startswith("sessions"):
+            for row in pq.ParquetFile(RAW / f"{name}.parquet").read(columns=columns).to_pylist():
+                if row["session_id"] in node.index:
+                    found[row["session_id"]] = clicked(row["turns"], node[row["session_id"]])
+    return pd.Series(found, name="click", dtype=object)
+
+
 def main() -> None:
     warnings.filterwarnings("ignore", "This pattern is interpreted")
     download()
     columns = ["session_id", "user_pseudonym", "model", "model_organization", "date", "messages"]
     parts = [pd.read_parquet(RAW / f"{f}.parquet", columns=columns) for f in FILES if "sess" in f]
     table = answered().merge(pd.concat(parts), on="session_id", validate="1:1")
+    table["click"] = table["session_id"].map(clicks(table))
     sessions: dict[str, Session] = {}
-    for key, messages, node in zip(
-        table["session_id"], table["messages"], table["node_id"], strict=True
+    cut: dict[str, Session | None] = {}
+    for key, messages, node, click in zip(
+        table["session_id"], table["messages"], table["node_id"], table["click"], strict=True
     ):
         session = until(messages, node)
         if session and not SEXUAL.search(" ".join([*session.person, session.report])):
             sessions[key] = session
+            cut[key] = until(messages, click) if isinstance(click, str) else None
     allowed = table[table["session_id"].isin(sessions)].drop(columns="messages")
     drawn = allowed.groupby("model").head(PER_AGENT).sort_values(["model", "session_id"])
     print(f"{len(table)} answered sessions, {len(allowed)} allowed, {len(drawn)} drawn")
     if len(drawn) != PER_AGENT * drawn["model"].nunique():
         raise SystemExit("not enough sessions for some agent")
     drawn = drawn.reset_index(drop=True).rename_axis("item").reset_index()
-    drawn["left_out"] = drawn["session_id"].isin(LEFT_OUT)
-    numbers = pd.DataFrame([sessions[key].numbers() for key in drawn["session_id"]]).round(5)
+    drawn["left_out"] = [cut[key] is None for key in drawn["session_id"]]
+    drawn["read_again"] = (drawn["click"] != drawn["node_id"]) & ~drawn["left_out"]
+    final = [cut[key] or sessions[key] for key in drawn["session_id"]]
+    numbers = pd.DataFrame([session.numbers() for session in final]).round(5)
     listed = pd.concat([drawn.drop(columns=["signal"]), numbers], axis=1)
+    print(f"{drawn['left_out'].sum()} without a click, {drawn['read_again'].sum()} read again")
 
     private, public = ROOT / "data/processed/agents", ROOT / "results/agents"
     for folder in (private, public):
         folder.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(SEED)
+    same = np.flatnonzero(~drawn["read_again"] & ~drawn["left_out"])
+    again = np.r_[np.flatnonzero(drawn["read_again"]), rng.choice(same, ANCHORS, replace=False)]
     for hears in HEARS:
-        items = [
-            [int(i), item(sessions[drawn["session_id"][i]], hears)]
-            for i in rng.permutation(len(drawn))
-            if not drawn["left_out"][i]
-        ]
-        (private / f"{hears}.json").write_text(json.dumps(items))
-        print(hears, sum(len(str(text)) for _, text in items), "characters")
+        every = [i for i in rng.permutation(len(drawn)) if not drawn["left_out"][i]]
+        for name, chosen in ((hears, every), (f"again-{hears}", rng.permutation(again))):
+            items = [[int(i), item(final[i], hears)] for i in chosen]
+            (private / f"{name}.json").write_text(json.dumps(items))
+            print(name, len(items), sum(len(str(text)) for _, text in items), "characters")
     (private / "tasks.json").write_text(
         json.dumps({hears: TASK.format(what=WHAT[hears]) for hears in HEARS}, indent=2)
     )
