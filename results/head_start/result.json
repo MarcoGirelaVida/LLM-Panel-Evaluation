@@ -1,0 +1,124 @@
+{
+  "main": {
+    "1. error of the committee / with a head start": {
+      "value": 1.7796,
+      "low": 1.2634,
+      "high": 2.5069
+    },
+    "2. worth of 100 votes with a head start / 200": {
+      "value": 1.0989,
+      "low": 0.7649,
+      "high": 1.5787
+    }
+  },
+  "worth, in human votes": {
+    "0 votes, judges alone": {
+      "value": 123.7158,
+      "low": 59.3169,
+      "high": 258.0312
+    },
+    "0 votes, head start": {
+      "value": 123.7158,
+      "low": 59.3169,
+      "high": 258.0312
+    },
+    "25 votes, people alone": {
+      "value": 24.6375,
+      "low": 24.2385,
+      "high": 25.0431
+    },
+    "25 votes, committee": {
+      "value": 33.3632,
+      "low": 32.0308,
+      "high": 34.7511
+    },
+    "25 votes, judges alone": {
+      "value": 124.813,
+      "low": 59.1648,
+      "high": 263.3032
+    },
+    "25 votes, head start": {
+      "value": 156.1016,
+      "low": 93.5489,
+      "high": 260.481
+    },
+    "50 votes, people alone": {
+      "value": 50.8652,
+      "low": 49.7504,
+      "high": 52.0049
+    },
+    "50 votes, committee": {
+      "value": 67.0296,
+      "low": 64.0682,
+      "high": 70.1279
+    },
+    "50 votes, judges alone": {
+      "value": 124.5451,
+      "low": 59.5322,
+      "high": 260.5562
+    },
+    "50 votes, head start": {
+      "value": 183.3146,
+      "low": 119.652,
+      "high": 280.8499
+    },
+    "100 votes, people alone": {
+      "value": 98.7447,
+      "low": 96.9292,
+      "high": 100.5942
+    },
+    "100 votes, committee": {
+      "value": 123.4933,
+      "low": 119.2115,
+      "high": 127.9288
+    },
+    "100 votes, judges alone": {
+      "value": 123.1491,
+      "low": 59.2907,
+      "high": 255.7858
+    },
+    "100 votes, head start": {
+      "value": 219.774,
+      "low": 160.0987,
+      "high": 301.6929
+    },
+    "200 votes, people alone": {
+      "value": 199.6366,
+      "low": 193.286,
+      "high": 206.1958
+    },
+    "200 votes, committee": {
+      "value": 227.2217,
+      "low": 217.1021,
+      "high": 237.813
+    },
+    "200 votes, judges alone": {
+      "value": 124.2905,
+      "low": 58.8209,
+      "high": 262.6302
+    },
+    "200 votes, head start": {
+      "value": 306.2585,
+      "low": 248.1498,
+      "high": 377.9743
+    }
+  },
+  "95% intervals that contain the truth, average and worst chatbot": {
+    "committee": [
+      0.949,
+      0.943
+    ],
+    "head start": [
+      0.944,
+      0.76
+    ],
+    "judges alone": [
+      0.932,
+      0.289
+    ],
+    "people alone": [
+      0.947,
+      0.939
+    ]
+  }
+}
