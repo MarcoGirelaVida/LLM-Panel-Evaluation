@@ -1,0 +1,62 @@
+{
+ "chatbots": {
+  "stretch, learned without the graded chatbot": [
+   1.18,
+   1.2
+  ],
+  "worth of 100 votes": {
+   "judges alone, stretched": [
+    256.7,
+    132.8,
+    496.0
+   ],
+   "head start, stretched": [
+    293.1,
+    177.1,
+    485.1
+   ]
+  },
+  "worth of 100 votes without GPT-4": {
+   "committee": [
+    124.2,
+    120.0,
+    128.5
+   ],
+   "head start": [
+    253.0,
+    202.0,
+    317.0
+   ]
+  },
+  "correlation of the judges' guess with the people": 0.99
+ },
+ "agents": {
+  "worth, in human answers": {
+   "47 people": [
+    34.1,
+    17.3,
+    67.1
+   ],
+   "judge alone": [
+    277.3,
+    59.9,
+    1284.4
+   ],
+   "head start": [
+    323.6,
+    58.2,
+    1799.2
+   ],
+   "the average agent": [
+    91.5,
+    48.6,
+    172.4
+   ],
+   "judge alone, stretched": [
+    250.4,
+    56.2,
+    1114.9
+   ]
+  }
+ }
+}
