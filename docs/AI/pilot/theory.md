@@ -115,6 +115,32 @@ explain the same amount as before, so R² is divided by C + (1 − C)/h. The res
 is noise. This is one reason why MT-Bench, where the truth is a majority of experts, gives larger
 savings than single votes.
 
+## 8. If the judges choose the pairs: τ is at most squared
+
+*Example.* A teacher may look at 100 of 1,000 exams that a machine has graded. Drawing them by chance wastes time on exams where the machine is surely right. It is better
+to look more often where the machine is unsure, and to count these exams less, so that the average stays fair. How much can this help?
+
+Let p be the chance that a person says yes on a pair, as far as the judges' votes can tell, b the average of p (the win rate), and y the vote (0 or 1). Choose each
+pair with a rate u that may depend on the judges' votes. The fair estimate is the average of a score f over all pairs, plus the corrected mistakes of f on the chosen pairs.
+With endless pairs its variance is E[u] · E[(y − f)² / u] / n (Zrnic & Candès 2024).
+
+**The best choice.** By Cauchy–Schwarz, E[u] · E[(y − f)² / u] ≥ (E[e])², where e² = E[(y − f)² | judges] is at least p(1 − p). Both are equal for f = p and
+u = e = √(p(1 − p)). So the largest saving with a choice is
+
+τ_choice = b(1 − b) / (E[√(p(1 − p))])². With pairs drawn by chance it is τ = b(1 − b) / E[p(1 − p)].
+
+**Claim.** τ ≤ τ_choice ≤ τ² / (4b(1 − b)). For a chatbot that wins half of its pairs: **τ ≤ τ_choice ≤ τ².**
+
+*Proof.* Left: (E[e])² ≤ E[e²]. Right: p(1 − p) ≤ ¼, so e ≤ ½ and e² ≤ e / 2. Therefore E[e] ≥ 2E[e²] = 2b(1 − b) / τ, and
+τ_choice ≤ b(1 − b) · τ² / (4b²(1 − b)²) = τ² / (4b(1 − b)). □
+
+- **When is the right side reached?** Only if e is 0 or ½ on every pair: the judges either know the answer for sure or know nothing at all. Real judges are in between.
+- **When does choosing help nothing?** If e is the same on every pair. A yes/no judge that is right equally often when it says yes and when it says no is such a case (p = 0.2 or
+  0.8, for example). It cannot tell us where it is unsure. A committee can: it is unsure where its members disagree.
+- **Twice the data.** By chance we need τ = 2, so R² = ½. With a choice, b = ½ and ideal judges, τ = √2 ≈ 1.41 would be enough, so R² ≈ 0.29.
+
+The formula for the best choice is known. We did not find the claim in the papers that we read, but we did not search for long, and it is a short step from the known formula.
+
 ## What these proofs don't say
 
 - Sections 2 and 3 are about yes/no judges. A committee gives a score, which can be worth more than its
