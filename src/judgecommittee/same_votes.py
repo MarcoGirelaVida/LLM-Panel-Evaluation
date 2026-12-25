@@ -54,8 +54,8 @@ def run_same_votes(engine: Engine, setup: Setup, repeats: int = REPEATS) -> Outc
             weight_sum += weights.mean(axis=1)
             y = human[drawn]
             plain[r] = y.mean()
-            committee[r] = _ppi(y, votes[drawn], votes[hidden], part, weights[0], sign)
-            baseline[r] = _ppi(y, votes[drawn], votes[hidden], part, weights[1], False)
+            committee[r] = ppi_in_parts(y, votes[drawn], votes[hidden], part, weights[0], sign)
+            baseline[r] = ppi_in_parts(y, votes[drawn], votes[hidden], part, weights[1])
         error = ((plain - truth) ** 2).mean()
         rows.append(
             (
@@ -79,7 +79,9 @@ def run_same_votes(engine: Engine, setup: Setup, repeats: int = REPEATS) -> Outc
     )
 
 
-def _ppi(y: Array, seen: Array, hidden: Array, part: Index, weights: Array, sign: bool) -> float:
+def ppi_in_parts(
+    y: Array, seen: Array, hidden: Array, part: Index, weights: Array, sign: bool = False
+) -> float:
     """PPI++ where the pairs of part p are scored with weights learned without part p."""
 
     def score(votes: Array, w: Array) -> Array:

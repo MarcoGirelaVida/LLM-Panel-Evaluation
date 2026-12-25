@@ -1,0 +1,98 @@
+# Plan of the seventh study: the first study again, with newer chatbots and newer judges
+
+25 Dec 2026. Written before any judge was compared with a human vote in these data. Until now we have only counted duels, checked the files, and looked at how
+often the judges agree with *each other*.
+
+## The question
+
+In the first study, 100 human votes were worth 139 with a committee of 32 judges and 127 with the best single judge. Each vote was worth 8.9% more with the committee. But the chatbots were from 2023 and most of the judges
+were weak. **Does the committee still win when chatbots and judges are newer?**
+
+**An example.** Eight friends have all seen the same films. One of them has the best taste. If you want to guess what other people will like, do you ask only that friend, or all eight, and listen more to some than to others? With eight friends who all read the same
+magazine, the other seven add nothing. We ask how much they add when the friends are AI judges.
+
+## Why it is worth asking
+
+We read the ten closest papers in full, with their appendices, and searched four more for this comparison ([literature.md](literature.md)). None answers it, and they point in different directions:
+
+- [Conformal Elo](https://doi.org/10.48550/arXiv.2606.13221) made these data. Its committee is a plain average, and it is compared with the *average* judge. The authors say that this "does not establish superiority over every individual judge".
+- [SkillAggregation](https://doi.org/10.48550/arXiv.2410.10215) finds no real gain over the best judge on older Arena votes (70.7% against 70.8% right), and
+  [Swapping the Judge](https://doi.org/10.48550/arXiv.2611.04090) finds that a majority of five loses to the best judge. Neither learns weights from human votes.
+- [JudgeMoE](https://doi.org/10.48550/arXiv.2610.07109) and [JudgeFolio](https://doi.org/10.48550/arXiv.2612.10937) do learn weights, and win on some tests and not on others. They don't measure human votes saved, and they don't leave out whole chatbots.
+
+Either answer is useful. A committee of eight costs about eight times as much as one judge. If it adds nothing, people should pay for the best judge only.
+
+## Data
+
+The scores that Bora Kargi and David Salinas published with their paper ([kbora/SoftElo](https://huggingface.co/datasets/kbora/SoftElo), CC BY 4.0), on duels from LMArena with the vote of the person who asked.
+
+| | 2024 (`lmarena100k`) | 2025 (`lmarena140k`) |
+|---|---|---|
+| Duels that all judges scored | 18,158 | 18,927 |
+| Chatbots with at least 400 duels | 50 | 48 |
+| Judges | 8 | 7 (without Qwen3-32B) |
+
+The two sets share one chatbot and no duel. Each judge gave both answers six marks from 1 to 10, once in each order. Judges: DeepSeek-V3.2, GPT-OSS-120B, GPT-OSS-20B, Gemma4-26B-A4B, Gemma4-E4B, Llama-3.3-70B, Qwen3-32B, Qwen3.5-27B.
+
+**What we already know.** The paper reports how often each judge agrees with people and how well it sorts the chatbots, so we know roughly which judges are good. It does not report what we test.
+
+## Method
+
+As in the first study, what 100 votes are worth is 100 · τ, with τ = 1 / (1 − ρ²). ρ is the correlation between the score and the human votes in the duels of one chatbot. Two things are different:
+
+- **Ties.** People could call a tie. A vote is +1, 0 or −1, so a tie counts as half a win.
+- **Marks.** A judge's number is the average gap between its marks, bent so that a gap of 6 counts not much more than a gap of 4: tanh(b · gap / 2). The slope b comes from logistic regression.
+
+For each chatbot, everything is learned on the duels in which it does *not* take part: the slopes, the weights and the choice of the best judge.
+
+- **Best judge:** the one that explains most of the other votes. It is chosen without the graded chatbot, as one would have to do in real life.
+- **Committee:** ridge regression on all judges, with the penalty of the first study (100). On made-up votes, penalties from 1 to 1,000 gave the same result within 0.1% (0.2% in the harder test below).
+
+## The two main comparisons
+
+One for 2024 and one for 2025: **how much more is each human vote worth with the committee than with the best judge?** This is the average over the chatbots of log(τ committee / τ best judge). 97.5% intervals because there are two: estimate ± 2.24 · spread, from drawing
+the duels again 2,000 times. The weights and the best judge are learned again each time. The slopes are kept, because they rest on more than 14,000 duels.
+
+How we will read each of them:
+
+- **The committee wins** if the whole interval is above 1.
+- **It wins, but too little to matter** if the whole interval is also below 1.02.
+- *What would prove us wrong:* an interval that contains 1 or lies below it.
+
+We expect a gain of 2 to 6%: less than in the first study, because there are 8 judges and not 32, and they agree more with each other.
+
+**The harder test.** A sceptic can say that the best judge was held back, because it had to put all it knows into one number. So we do the same once more and let every judge, alone or in the committee, use all six marks and its verdict, with learned weights. If this version disagrees with
+the main one, we say so in the same sentence as the main result.
+
+## Rehearsal
+
+We kept the real marks of the judges and invented the people (`--rehearsal`, 200 made-up worlds for each row and each set, 200 bootstrap draws). First number 2024, second 2025:
+
+| Made-up people follow … | Best judge | Committee | True gain | Called better |
+|---|---|---|---|---|
+| one judge, so a committee can't help | 125, 124 | 125, 124 | 0.0%, 0.0% | 0%, 1% |
+| mostly one judge, a little a second one | 123, 122 | 123, 122 | 0.1%, 0.1% | 32%, 42% |
+| all judges alike | 114, 114 | 118, 118 | 3.7%, 3.6% | 100%, 100% |
+
+So there are no false alarms, and the intervals contain the average gain in 95 to 99% of the worlds (they should in 97.5%). With so many duels the test even sees gains of a tenth of a percent, which nobody would care about. That is why the size
+counts, and why we fixed the line of 1.02 above.
+
+## Also reported, but only as a description
+
+- A plain average of the judges (each first turned into its own forecast of the vote), against the best judge and against the committee.
+- Each judge alone, and committees of the best 1, 2, 3 … judges.
+- Slopes, weights and best judge learned on 2024 and used on 2025, with the 7 judges that are in both sets.
+- What happens when nothing can be learned from other chatbots, only from the same 100 votes.
+- Checks: chatbots drawn again instead of duels; without ties; without Qwen3.5-27B, which gave no usable marks on a fifth of the duels and so decides which duels are in our set.
+
+## Limits that we know before we start
+
+- The judges are all open models. Nothing here says how a committee compares with the best closed model.
+- Llama-3.3-70B is a judge and also one of the chatbots in 2025.
+- The judges are newer than the votes. They could have seen some of them in training.
+- Some duels may come from the same person or the same question. The files don't say, so our intervals may be a bit too short.
+- Duels where any judge failed are left out, and those are probably not typical duels.
+
+## Rules
+
+Nothing above changes after the first run on real votes. Everything is reported.
