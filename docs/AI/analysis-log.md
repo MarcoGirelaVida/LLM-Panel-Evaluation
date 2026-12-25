@@ -17,6 +17,17 @@ Course rule: record what was tried, what failed, and what AI tools got wrong and
 
 ---
 
+### 2026-12-25: three more studies of the pilot, checked against the literature (branch `ai-pilot`)
+- **Who:** Claude Code (cloud), model Claude Opus 5.6. Reader agents of the same model were the judge in study 5, three separate agents the checkers, one more played a beginner in the panel
+- **Type:** three new questions, each with a plan and its main comparisons fixed first; the rest is exploratory
+- **Goal:** get more out of the judges without adding more of them
+- **What was done:** `docs/AI/pilot/plan-4.md` to `plan-6.md`, `docs/AI/pilot/literature.md`, `report/pilot/ideas.pdf`, a Start page and a simple view in the panel
+- **Result:** judges choose the pairs: +2.3% per vote (97.5% interval 1.5 to 3.1). A judge of AI agents reads the person instead of the agent: not clear, +1.6% (−0.7 to 4.0). A head start from the judges: error 1.78 times smaller (1.26 to 2.51), but the strongest chatbot is hurt.
+- **Dead ends / what failed:** study 6 repeats a known idea. None of the three is a contribution of its own
+- **AI mistakes caught:** in study 5 the judge had read text that was written after the person's click, in 609 sessions. A checking agent found it, and the "clear" result (+3.6%) was gone after the repair. A limit in the theory was claimed too broadly. The literature was searched after the studies, not before; the student who started the pilot pointed this out
+- **Deviation from the preregistration:** not part of it
+- **Next:** do old votes still help when a new, stronger chatbot arrives? Data with dates exist (`literature.md`)
+
 ### 2026-12-24: AI-only pilot of the whole project (branch `ai-pilot`)
 - **Who:** started by one team member; Claude Code (cloud), model Claude Opus 5.6, did all the work, with three separate agents as checkers
 - **Type:** the preregistered analysis (confirmatory) and extras (exploratory), as a rehearsal. The group has not reviewed it.

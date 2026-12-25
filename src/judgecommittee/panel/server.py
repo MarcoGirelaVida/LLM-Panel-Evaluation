@@ -30,7 +30,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from judgecommittee import studies, theory
+from judgecommittee import saved_studies, studies, theory
 from judgecommittee.data import RAW, load_preference_dissection, to_votes, with_new_judge
 from judgecommittee.engine import Dataset, Engine, Outcome
 from judgecommittee.experiments import EXPERIMENTS, Run, growth, sweep, without_one
@@ -45,7 +45,7 @@ from judgecommittee.simulate import World, as_file_table, make_votes
 from judgecommittee.votes import Votes
 
 STATIC = Path(__file__).parent / "static"
-STUDIES = studies.__name__  # importing the module adds its studies to EXPERIMENTS
+STUDIES = (studies.__name__, saved_studies.__name__)  # importing them fills EXPERIMENTS
 THIS_COMPUTER = ["localhost", "127.0.0.1", "testserver"]
 PORT = 8032
 STARTED = time.time()  # tells the page whether a restart has happened

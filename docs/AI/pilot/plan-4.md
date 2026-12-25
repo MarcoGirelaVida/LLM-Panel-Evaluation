@@ -43,3 +43,18 @@ committee. For the agents it gives +1% to +5%, depending on how good the judge i
 ## Rules
 
 Nothing above changes after the first run on real votes. Everything is reported.
+
+## Corrections, 25 Dec 2026 (written after the results and a separate check)
+
+*Numbers marked with ° were computed by the separate checker only. That code is not in the repository.*
+
+The plan above stays as it was. The two main comparisons are not touched by this. But three sentences in it are wrong or too strong:
+
+- "Judges worth τ by chance are worth at most τ² with a choice." This is only true if τ belongs to the *best possible* use of the judges' votes, and only for a win rate of 50%. The ridge
+  committee is not exactly that. So "this allows up to 1.93" is not a limit. With the real win rates of our chatbots the same formula gives 2.31, and even that is a rough guide only.
+- "A single yes/no judge can't do that." It can, a little: with one judge at a time, choosing makes a vote worth 0.7%° more on average (GPT-4 Turbo: about 2%°).
+- We knew that the method is known, but we looked for its results on plain averages too late. Gligorić et al. ([2408.15204](https://doi.org/10.48550/arXiv.2408.15204)) had already found small gains
+  there: 2% and 8% over a method that doesn't choose. See [literature.md](literature.md).
+
+**What came out:** +2.3% per vote for the committee (97.5% interval: 1.5% to 3.1%), +4.0% for the agents (1.8% to 6.3%, on the repaired readings of study 5). In the test with really hidden votes the
+error was 1.05 times smaller, but 2,000 tries are too few for this number: with 20,000 tries it is 1.03°, as the formula says.

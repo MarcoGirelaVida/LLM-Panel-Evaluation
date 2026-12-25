@@ -117,6 +117,9 @@ savings than single votes.
 
 ## 8. If the judges choose the pairs: τ is at most squared
 
+> **Corrected on 25 Dec 2026,** after a separate check. The proof was right, but we had used the claim too widely. It needs two things that the first version did not say clearly:
+> (1) τ must belong to the *best possible* use of the judges' votes, and (2) there must be endlessly many pairs. The changes are marked with "Corrected".
+
 *Example.* A teacher may look at 100 of 1,000 exams that a machine has graded. Drawing them by chance wastes time on exams where the machine is surely right. It is better
 to look more often where the machine is unsure, and to count these exams less, so that the average stays fair. How much can this help?
 
@@ -129,14 +132,19 @@ u = e = √(p(1 − p)). So the largest saving with a choice is
 
 τ_choice = b(1 − b) / (E[√(p(1 − p))])². With pairs drawn by chance it is τ = b(1 − b) / E[p(1 − p)].
 
-**Claim.** τ ≤ τ_choice ≤ τ² / (4b(1 − b)). For a chatbot that wins half of its pairs: **τ ≤ τ_choice ≤ τ².**
+**Claim.** If f = p, the best possible score, then τ ≤ τ_choice ≤ τ² / (4b(1 − b)). For a chatbot that wins half of its pairs: **τ ≤ τ_choice ≤ τ².**
+
+*Corrected: when may we use it?* For one yes/no judge every fair score is as good as p, so the claim is exact. For a committee we only know the τ of a learned score, such as ridge. That score is
+a bit worse than p, so its τ is a bit too small, and its square can lie below what a choice really reaches. For our committee the number is a rough guide, not a proof.
+And with a fixed pile, like the 1,000 exams above, one can look at *all* doubtful exams. Then the error can become zero, and no limit in terms of τ exists.
 
 *Proof.* Left: (E[e])² ≤ E[e²]. Right: p(1 − p) ≤ ¼, so e ≤ ½ and e² ≤ e / 2. Therefore E[e] ≥ 2E[e²] = 2b(1 − b) / τ, and
 τ_choice ≤ b(1 − b) · τ² / (4b²(1 − b)²) = τ² / (4b(1 − b)). □
 
 - **When is the right side reached?** Only if e is 0 or ½ on every pair: the judges either know the answer for sure or know nothing at all. Real judges are in between.
 - **When does choosing help nothing?** If e is the same on every pair. A yes/no judge that is right equally often when it says yes and when it says no is such a case (p = 0.2 or
-  0.8, for example). It cannot tell us where it is unsure. A committee can: it is unsure where its members disagree.
+  0.8, for example). It cannot tell us where it is unsure. A committee can: it is unsure where its members disagree. *Corrected:* most yes/no judges are not exactly like this,
+  so even one of them can gain a little (on our data less than 1% on average).
 - **Twice the data.** By chance we need τ = 2, so R² = ½. With a choice, b = ½ and ideal judges, τ = √2 ≈ 1.41 would be enough, so R² ≈ 0.29.
 
 The formula for the best choice is known. We did not find the claim in the papers that we read, but we did not search for long, and it is a short step from the known formula.

@@ -1,0 +1,119 @@
+{
+ "id": "20261225-011934-saved-judges-choose-the-pairs",
+ "kind": "experiment",
+ "name": "Saved: judges choose the pairs",
+ "created": "2026-12-25T01:19:34+00:00",
+ "note": "",
+ "starred": false,
+ "code": "6cba5f9+",
+ "setup": {
+  "members": "best",
+  "k": 32,
+  "voting": "ridge",
+  "penalty": 100.0,
+  "length": false,
+  "extras": [],
+  "baseline": "best single",
+  "learn_from": "other chatbots",
+  "min_pairs": 400,
+  "question_types": [],
+  "new_judge_pairs": false,
+  "leave_out": [],
+  "share": 100,
+  "noise": 0
+ },
+ "changes": [],
+ "experiment": "Saved: judges choose the pairs",
+ "arguments": {},
+ "blocks": [
+  {
+   "type": "text",
+   "body": "Yes, but only a little: +2.3%, 97.5% interval +1.5% to +3.1% per human vote for the committee, and +4.0%, 97.5% interval +1.8% to +6.3% on the sessions of AI agents (fifth study)."
+  },
+  {
+   "type": "bars",
+   "title": "What 100 human votes are worth",
+   "rows": [
+    {
+     "label": "32 judges, pairs drawn by chance",
+     "role": "baseline",
+     "value": 138.68,
+     "low": 133.95999999999998,
+     "high": 143.56
+    },
+    {
+     "label": "32 judges choose the pairs",
+     "role": "committee",
+     "value": 141.84,
+     "low": 136.41,
+     "high": 147.49
+    },
+    {
+     "label": "AI agents: sessions drawn by chance",
+     "role": "baseline",
+     "value": 105.36000000000001,
+     "low": 102.50999999999999,
+     "high": 108.28999999999999
+    },
+    {
+     "label": "AI agents: the judge chooses",
+     "role": "committee",
+     "value": 109.59,
+     "low": 105.07,
+     "high": 114.31
+    }
+   ],
+   "axis": "what 100 human votes are worth",
+   "start": 100,
+   "reference": [
+    200.0,
+    "twice the data"
+   ],
+   "note": ""
+  },
+  {
+   "type": "text",
+   "body": "Why so little? Choosing helps if the judges are very sure on some pairs and clueless on others. But ours are almost always “fairly sure”:"
+  },
+  {
+   "type": "bars",
+   "title": "How sure is the committee?",
+   "rows": [
+    {
+     "label": "50% to 60% sure",
+     "value": 9.4,
+     "role": "plain"
+    },
+    {
+     "label": "60% to 70% sure",
+     "value": 7.3999999999999995,
+     "role": "plain"
+    },
+    {
+     "label": "70% to 80% sure",
+     "value": 12.4,
+     "role": "plain"
+    },
+    {
+     "label": "80% to 90% sure",
+     "value": 68.0,
+     "role": "plain"
+    },
+    {
+     "label": "90% to 100% sure",
+     "value": 2.9000000000000004,
+     "role": "plain"
+    }
+   ],
+   "axis": "share of the pairs (%)",
+   "start": 0.0,
+   "reference": null,
+   "note": ""
+  },
+  {
+   "type": "text",
+   "body": "The method is known (active statistical inference). For plain averages others also found small gains: 2% and 8% in Gligorić et al. (2024)."
+  }
+ ],
+ "seconds": 0.0
+}

@@ -241,6 +241,63 @@ def followup_numbers() -> dict[str, str]:
     return values
 
 
+def ideas_numbers() -> dict[str, str]:
+    """The numbers of the third report: choosing pairs, agents, and a head start."""
+    choosing, looked = load("choosing/result"), load("choosing/exploratory")
+    agents, order = load("agents/result"), load("agents/exploratory")
+    start, first_cut = load("head_start/result"), load("agents/first_cut/result")
+    values = {"Sessions": f"{agents['sessions']:,}".replace(",", "{,}")}
+    values["Yes"] = f"{100 * agents['share of yes']:.0f}"
+
+    chosen, chosen_agents = choosing["main"].values()
+    top, person = agents["main"].values()
+    _, leaking = first_cut["main"].values()
+    for name, entry in (
+        ("Choose", chosen),
+        ("ChooseAgents", chosen_agents),
+        ("Judge", top),
+        ("Person", person),
+        ("Leaking", leaking),
+    ):
+        values |= with_interval(name, entry, more)
+    for name, key in (("Chance", "by chance"), ("Chosen", "chosen")):
+        values |= with_interval(name, choosing["τ"][f"committee, {key}"], worth)
+        values |= with_interval(f"{name}Agents", choosing["τ"][f"agents, {key}"], worth)
+    for name, key in (
+        ("OnlyPerson", "only the person"),
+        ("OnlyAgent", "only the agent"),
+        ("AllThree", "all three readings"),
+    ):
+        values |= with_interval(name, agents["τ"][key], worth)
+    share = looked["share of pairs, by how sure the committee is"]
+    values["FairlySure"] = f"{100 * share['80% to 90%']:.0f}"
+    values["VerySure"] = f"{100 * share['90% to 101%']:.0f}"
+
+    correlation = order["order of the 32 agents, correlation with sessions not drawn"]
+    for name, key in (("OrderPeople", "47 people"), ("OrderJudge", "judge, both")):
+        for end, number in zip(("", "Low", "High"), correlation[key], strict=True):
+            values[name + end] = f"{number:.2f}"
+    average = order["average"]
+    values["Stricter"] = f"{100 * average['people'] - average['judge, both']:.0f}"
+
+    better, twice = start["main"].values()
+    values |= with_interval("Error", better, "{:.2f}".format)
+    values |= with_interval("Twice", twice, "{:.2f}".format)
+    for name, key in (
+        ("StartWorth", "head start"),
+        ("StartCommittee", "committee"),
+        ("StartJudges", "judges alone"),
+    ):
+        values |= with_interval(name, start["worth, in human votes"][f"100 votes, {key}"], votes)
+    inside = start["95% intervals that contain the truth, average and worst chatbot"]
+    values["Inside"], values["InsideWorst"] = (f"{100 * v:.0f}" for v in inside["head start"])
+    return values
+
+
+def votes(number: float) -> str:
+    return f"{number:.0f}"
+
+
 def committees_table() -> str:
     rules = pd.read_csv(RESULTS / "preregistered" / "committees.csv", index_col="rule")
     lines = []
@@ -268,7 +325,12 @@ def robustness_table() -> str:
 
 def main() -> None:
     note = "% Written by scripts/write_report_numbers.py from results/. Do not edit by hand.\n"
-    for file, values in (("numbers", numbers()), ("followup-numbers", followup_numbers())):
+    files = {
+        "numbers": numbers(),
+        "followup-numbers": followup_numbers(),
+        "ideas-numbers": ideas_numbers(),
+    }
+    for file, values in files.items():
         lines = [f"\\newcommand{{\\{name}}}{{{value}}}" for name, value in values.items()]
         text = "\n".join(lines).replace("{-", "{$-$")
         (OUT / f"{file}.tex").write_text(note + text + "\n")

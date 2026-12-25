@@ -1,0 +1,84 @@
+{
+ "id": "20261225-011941-saved-a-head-start-from-the-judges",
+ "kind": "experiment",
+ "name": "Saved: a head start from the judges",
+ "created": "2026-12-25T01:19:41+00:00",
+ "note": "",
+ "starred": false,
+ "code": "6cba5f9+",
+ "setup": {
+  "members": "best",
+  "k": 32,
+  "voting": "ridge",
+  "penalty": 100.0,
+  "length": false,
+  "extras": [],
+  "baseline": "best single",
+  "learn_from": "other chatbots",
+  "min_pairs": 400,
+  "question_types": [],
+  "new_judge_pairs": false,
+  "leave_out": [],
+  "share": 100,
+  "noise": 0
+ },
+ "changes": [],
+ "experiment": "Saved: a head start from the judges",
+ "arguments": {},
+ "blocks": [
+  {
+   "type": "text",
+   "body": "The error is 1.78 times smaller than without a head start (97.5% interval 1.26 to 2.51). Whether 100 votes are then worth more than 200 is not clear (1.10 times 200, 0.76 to 1.58)."
+  },
+  {
+   "type": "bars",
+   "title": "What 100 human votes are worth",
+   "rows": [
+    {
+     "label": "people alone",
+     "role": "plain",
+     "value": 98.7447,
+     "low": 96.9292,
+     "high": 100.59420000000001
+    },
+    {
+     "label": "32 judges correct the poll",
+     "role": "baseline",
+     "value": 123.4933,
+     "low": 119.2115,
+     "high": 127.9288
+    },
+    {
+     "label": "the judges' guess alone, no vote",
+     "role": "plain",
+     "value": 123.1491,
+     "low": 59.290699999999994,
+     "high": 255.7858
+    },
+    {
+     "label": "head start and 100 votes",
+     "role": "committee",
+     "value": 219.774,
+     "low": 160.0987,
+     "high": 301.6929
+    }
+   ],
+   "axis": "what 100 human votes are worth",
+   "start": 0,
+   "reference": [
+    200.0,
+    "twice the data"
+   ],
+   "note": ""
+  },
+  {
+   "type": "text",
+   "body": "The price: a head start is right on average, not for every chatbot. The 95% intervals contain the truth in 94% of the polls, but for GPT-4 only in 76%. With only 16 chatbots our own intervals are also too short, above all if one chatbot is as special as GPT-4."
+  },
+  {
+   "type": "text",
+   "body": "Not new: PAS (2502.14166), Conformal Elo (2606.13221) and ANCHOR (2609.19599) do this better. The study only shows what their extra assumption buys and costs here."
+  }
+ ],
+ "seconds": 0.0
+}

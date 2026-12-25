@@ -107,3 +107,20 @@ that were cut in the right place, the second comparison is 1.021 (0.991 to 1.052
 6. In the order of the 32 agents, "all other sessions" wrongly held 763 further answers from the sessions that the judge had read. They are now taken out.
 
 This second reading is not blind: we know the old result. That is why nothing else changes.
+
+## Outcome of the repair, 25 Dec 2026
+
+- **Were the new readers stricter or milder?** No. On the 120 sessions that both groups read, the new numbers are between 2.0 points lower and 0.3 points higher on average, and their correlation with the old ones is 0.90 to 0.96. Both are inside
+  the limits that we had set (3 points, 0.8). Two of the 2,187 new answers could not be used.
+- **Main comparison 1,** the judge on top of the free numbers: **1.054** (97.5% interval: 1.019 to 1.090). Still clear.
+- **Main comparison 2,** the person instead of the agent: **1.017** (0.993 to 1.040). **Not clear any more.** With the mistake it looked clear (1.036, 1.010 to 1.063).
+
+So the leak had made one of our two results. We can't say whether a judge should listen to the person or to the agent's report.
+
+**Other remarks of the checker** that a reader should know:
+
+- The person's words and the agent's report differ in length, too, so "a better witness" would have been too strong in any case.
+- 13 answered turns without any text of the agent were left out, and all of these people had said "no".
+- In 11 reports of agents and 7 texts of people the name of the agent's family appears.
+- For 273 answers the first message of the session belongs to an earlier task.
+- The judge sorts the agents well, but its level is about 13 points too low. Without human answers it would give every agent a wrong grade.

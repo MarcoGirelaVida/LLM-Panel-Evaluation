@@ -1,4 +1,4 @@
-"""The figures of the two draft reports, drawn from saved results.
+"""The figures of the three draft reports, drawn from saved results.
 
     python scripts/draw_report_figures.py
 
@@ -250,10 +250,89 @@ def draw_followup() -> Figure:
     return fig
 
 
+def estimates(ax: Axes, rows: list[tuple[str, dict[str, float], bool]], scale: float = 100) -> None:
+    """One row per estimate with its interval: a green circle for the idea, else a grey diamond."""
+    for y, (_, entry, idea) in enumerate(reversed(rows)):
+        value, low, high = (scale * entry[part] for part in ("value", "low", "high"))
+        color = COMMITTEE if idea else GREY
+        marker, fill, size = ("o", color, 5.0) if idea else ("D", "white", 4.4)
+        ax.plot([low, high], [y, y], color=color, linewidth=1.1, solid_capstyle="butt", zorder=2)
+        ax.plot(value, y, marker, mfc=fill, mec=color, mew=1.1, markersize=size, zorder=3)
+    ax.set_yticks(range(len(rows)), [name for name, _, _ in reversed(rows)])
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+    ax.set_ylim(-0.6, len(rows) - 0.4)
+    ax.grid(axis="x", color=LIGHT, linewidth=0.6)
+    ax.set_axisbelow(True)
+
+
+def draw_ideas() -> Figure:
+    """The third report: judges choose the pairs, person or agent, and a head start."""
+
+    def saved(name: str) -> dict[str, Any]:
+        result: dict[str, Any] = json.loads((ROOT / f"results/{name}/result.json").read_text())
+        return result
+
+    choosing, agents, start = saved("choosing")["τ"], saved("agents"), saved("head_start")
+    first_cut = list(saved("agents/first_cut")["main"].values())[1]
+    repaired = list(agents["main"].values())[1]
+    worths = start["worth, in human votes"]
+    fig, axes = plt.subplots(
+        3, 1, figsize=(WIDTH - 0.12, 4.1), layout="constrained", height_ratios=[4, 2, 4]
+    )
+    estimates(
+        axes[0],
+        [
+            ("32 judges, pairs drawn by chance", choosing["committee, by chance"], False),
+            ("32 judges choose the pairs", choosing["committee, chosen"], True),
+            ("agents, sessions drawn by chance", choosing["agents, by chance"], False),
+            ("agents, the judge chooses", choosing["agents, chosen"], True),
+        ],
+    )
+    axes[0].set_xlim(98, 204)
+    axes[0].set_xlabel("What 100 votes are worth")
+    twice_the_data(axes[0])
+    gains = [
+        {part: entry[part] - 1 for part in ("value", "low", "high")}
+        for entry in (first_cut, repaired)
+    ]
+    estimates(
+        axes[1],
+        [
+            ("judge had read past the click", gains[0], False),
+            ("repaired", gains[1], True),
+        ],
+    )
+    axes[1].axvline(0, color=GREY, linewidth=0.9, zorder=1)
+    axes[1].set_xlim(-2, 8)
+    axes[1].set_xlabel("Gain per vote if the judge reads the person instead of the agent (%)")
+    estimates(
+        axes[2],
+        [
+            ("people alone", worths["100 votes, people alone"], False),
+            ("32 judges correct the poll", worths["100 votes, committee"], False),
+            ("the judges' guess, no votes", worths["100 votes, judges alone"], False),
+            ("head start and 100 votes", worths["100 votes, head start"], True),
+        ],
+        scale=1,
+    )
+    axes[2].set_xlim(50, 310)
+    axes[2].set_xlabel("What 100 votes are worth")
+    twice_the_data(axes[2])
+    for ax, letter in zip(axes, "abc", strict=True):
+        ax.set_title(letter, loc="left", fontweight="bold", fontsize=9, x=-0.52)
+    return fig
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     with plt.rc_context(STYLE):
-        figures = {"chatbots": draw_chatbots, "reasons": draw_reasons, "followup": draw_followup}
+        figures = {
+            "chatbots": draw_chatbots,
+            "reasons": draw_reasons,
+            "followup": draw_followup,
+            "ideas": draw_ideas,
+        }
         for name, draw in figures.items():
             fig = draw()
             fig.savefig(OUT / f"{name}.png", bbox_inches="tight", pad_inches=0.06)

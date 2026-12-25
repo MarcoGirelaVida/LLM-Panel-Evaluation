@@ -29,6 +29,19 @@ None of them is marked as retracted.
 | Cao et al. (JudgeProfile), arXiv 2609.36705 | Reweighting single points brings judges closer to a reference | Full text |
 | Kumar, Insights workshop 2026 | Much of the agreement between judges and people is explained by length and layout | Full text. The DOI was not registered on 24 Dec, so we give the link |
 
+**Added for the third report** (`ideas.tex`). The authors come from arXiv, the content from automatic summaries of the full texts. More papers and what they mean for each
+study are in `literature.md`.
+
+| Paper | What we use it for | What it says |
+|---|---|---|
+| Zrnic & Candès, arXiv 2403.03208 | The method of study 4 | Ask people where the model is unsure, and weight these answers down |
+| Gligorić et al., arXiv 2408.15204 | How much choosing brings elsewhere | 30% and more against people alone. Beyond what the judge gives anyway: 2% and 8% for two plain averages |
+| Arena Team, arXiv 2612.27331 | The data of study 5 | Agents compared at random in real sessions. An automatic replacement for people's judgement is named as open |
+| Chen et al. (PULSE), arXiv 2510.09801 | Closest to study 5 | Predicts satisfaction with coding agents. Does not say where the sessions are cut |
+| Li & Ignatiadis (PAS), arXiv 2502.14166 | Study 6 is not new | A head start with better theory |
+| Zhou et al. (ANCHOR), arXiv 2609.19599 | Study 6 is not new | Ranks a new chatbot without any vote for it |
+| Kargi & Salinas, arXiv 2606.13221 | Study 6 is not new | The same with honest intervals, on 55 chatbots |
+
 **Close, but not the same.** DIAL (arXiv 2609.31215), ANCHOR (2609.19599) and APTE (2612.10590) combine several judges with human
 votes for rankings. None reports what a committee is worth against its best judge, or compares it with twice the data. The
 supplements of ANCHOR and APTE are not public, so they were not read.

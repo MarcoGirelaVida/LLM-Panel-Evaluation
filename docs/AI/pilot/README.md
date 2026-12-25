@@ -6,13 +6,18 @@ preregistration (`README.md` of this repository). The rules of this pilot are in
 everything that was tried, including what failed, is in `log.md`, both next to this file.
 
 **Start here:** `report/pilot/summary.md` (one page), then `report/pilot/report.pdf` (the 4-page draft) and
-`report/pilot/followup.pdf` (two more studies, 3 pages), or open the control panel with `pixi run panel` (manual: `docs/panel.md`).
+`report/pilot/followup.pdf` and `ideas.pdf` (five more studies, 3 pages each), or open the control panel with `pixi run panel` (manual: `docs/panel.md`).
 
 | Study | Question | Plan |
 |---|---|---|
 | 1 | The preregistered one: 32 judges or the best one? | `plan.md` |
 | 2 | More questions for one judge, or more judges? (new data) | `plan-2.md` |
 | 3 | One judge of today against the 32 judges of 2023 | `plan-3.md` |
+| 4 | What if the judges choose the pairs that people vote on? | `plan-4.md` |
+| 5 | Should a judge of AI agents listen to the person or to the agent? (new data) | `plan-5.md` |
+| 6 | What if judges give each chatbot a head start? | `plan-6.md` |
+
+**Is any of this new, and would anybody care?** See `literature.md`. It was written after the studies, which was the wrong order.
 
 ## Run it
 
@@ -30,7 +35,10 @@ pixi run robustness      # the main comparison with one choice changed at a time
 pixi run repeat-runs     # computes the runs saved in the panel again and compares them
 pixi run more-questions  # study 2, from the saved answers of the judges
 pixi run modern-judge    # study 3, from the saved answers of Claude Opus
-pixi run report-files    # the numbers, tables and figures of the two draft reports
+pixi run choose-pairs    # study 4
+pixi run agents          # study 5, from the saved answers of Claude Opus
+pixi run head-start      # study 6
+pixi run report-files    # the numbers, tables and figures of the three draft reports
 ```
 
 The data files go into `data/raw/` and are never committed:
@@ -40,13 +48,14 @@ The data files go into `data/raw/` and are never committed:
 | `preference_dissection.parquet` | `GAIR/preference-dissection` on Hugging Face (accept the terms first) |
 | `mtbench_human.parquet`, `mtbench_gpt4_pair.parquet` | `lmsys/mt_bench_human_judgments` on Hugging Face |
 
-To build the PDFs, run a LaTeX program on `report/pilot/report.tex` and `followup.tex` from inside that folder. We used `pdflatex` and `bibtex`.
+To build the PDFs, run a LaTeX program on `report/pilot/report.tex`, `followup.tex` and `ideas.tex` from inside that folder. We used `pdflatex` and `bibtex`.
 
 ## What to read
 
 | File | What it is |
 |---|---|
-| `plan.md`, `plan-2.md`, `plan-3.md` | The rules of the three studies, each written before its comparison, with dated corrections |
+| `literature.md` | Each study against the literature: new or not, worth it or not, and what to ask next |
+| `plan.md`, `plan-2.md` to `plan-6.md` | The rules of the six studies, each written before its comparison, with dated corrections |
 | `log.md` | Everything that was tried, what failed, and what the AI got wrong |
 | `theory.md` | Short proofs, for example why a yes/no judge needs 82.8% agreement |
 | `references.md` | What each cited paper says, and how close others came to our question |
@@ -63,7 +72,8 @@ To build the PDFs, run a LaTeX program on `report/pilot/report.tex` and `followu
 | `same_votes.py` | What if the committee must learn from the same few votes? |
 | `extras.py` | Checklist, layout and opponent as extra information |
 | `more_questions.py`, `modern_judge.py` | Studies 2 and 3 |
-| `experiments.py`, `studies.py` | The experiments of the panel |
+| `choosing.py`, `agents.py`, `headstart.py` | Studies 4, 5 and 6 |
+| `experiments.py`, `studies.py`, `saved_studies.py` | The experiments of the panel |
 | `theory.py` | The formulas of `theory.md` |
 | `simulate.py` | Made-up votes with a known structure |
 | `panel/` | The control panel: a small server and the web page |

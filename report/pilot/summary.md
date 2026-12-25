@@ -1,6 +1,6 @@
 # The pilot in one page
 
-*AI-only rehearsal, 24 December 2026. Not the group's submission.*
+*AI-only rehearsal, 24 and 25 December 2026. Not the group's submission.*
 
 **The question.** 100 people vote on a chatbot's answers. A judge (a language model) votes on the same answers and on thousands
 more, and we use it to take the luck out of the 100 votes. How many votes are the 100 worth then? And is a committee of 32 judges
@@ -52,13 +52,31 @@ So one good judge of today and one good question beat the 32 old judges, for all
 **The big "but".** These human votes have been public since 2023, so Opus may have seen some of them in its training. We found no clear sign of it, but we can't rule it out. If it knew
 30% of the votes by heart, its lead would be gone. Only human votes that are newer than the judge can settle this.
 
+## Three more ideas (25 December)
+
+| Idea | Result | Verdict after reading the literature |
+|---|---|---|
+| **4. Judges choose the pairs** that people vote on | Each vote is worth 2.3% more (1.5 to 3.1): 142 instead of 139. Clear, but small | Known method. New is only why it gives so little: people's taste is too mixed, no pair is safe to skip |
+| **5. A judge of AI agents listens to the person** instead of the agent's own report (new data, 1,494 sessions) | Can't tell: +1.6% (−0.7 to 4.0). With everything together, 100 answers are worth 106 | We found nobody who had asked this, but there is no answer yet |
+| **6. A head start:** begin at the judges' guess, let votes move it | The error is 1.78 times smaller (1.26 to 2.51). But the interval of GPT-4, the strongest chatbot, contains the truth only 76% of the time | Known, and others do it better. Drop it |
+
+**A mistake that is worth remembering.** In study 5 the first result looked clear (+3.6%). But in 609 sessions the judge had read what the person wrote *after* clicking
+"done" or "not done". A checking agent noticed it. Cut at the click, the clear result was gone.
+
+**What is new in all this?** The question of study 1, and the question of study 5. The methods are not. This check came too late, only after the studies. Details:
+`docs/AI/pilot/literature.md`.
+
+**What I would ask next.** *Do old human votes still help when a new, stronger chatbot arrives?* Every new method assumes that a judge is wrong about new chatbots in the same way as about old
+ones. It was tested by leaving out chatbots at random, but in real life the next one is newer and stronger. We found nobody who tested that with real votes in order of time. If old votes
+help, a new chatbot needs few new ones. If not, every release needs its own. The data are public: 135,634 votes on 53 chatbots, with dates.
+
 **How far to trust this**
 
 - For every study, another AI computed the main numbers again with its own code and got the same. A published result was reproduced to three
   decimals.
 - The method is not new (BACON, 2026, does something very similar for essays). New is the question: committee against best judge, on human preferences.
-- Studies 1 and 3 use one dataset, in which pairs without a clear winner were removed.
-- Claude Opus planned the follow-up, was the judge in it, and wrote about it. Read it with that in mind.
+- Studies 1, 3, 4 and 6 use one dataset, in which pairs without a clear winner were removed.
+- Claude Opus planned studies 2 to 6, was a judge in three of them, and wrote about them. Read it with that in mind.
 - No person has checked it yet. Good places to start: `log.md`, `committees.py`, `evaluate.py`.
 
 **If you redo it.** This dataset has now been fully looked at. Your report has to say that a pilot came first, and which choices you made after seeing

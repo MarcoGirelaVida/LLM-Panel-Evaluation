@@ -1,8 +1,8 @@
 """One experiment is described by one `Setup`. Its default values are the preregistered analysis.
 
 Every field also says how the control panel shows it (label, help, control). A new setting only has
-to be added here and used in `engine.py`. A setting with a `simple` label, in everyday words, is also
-part of the panel's simple view, and `simple_options` renames its choices there.
+to be added here and used in `engine.py`. A setting with a `simple` label, in everyday words, is
+also part of the panel's simple view, and `simple_options` renames its choices there.
 """
 
 from __future__ import annotations

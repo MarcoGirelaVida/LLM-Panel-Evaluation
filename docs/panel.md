@@ -18,10 +18,20 @@ seconds. The browser opens <http://localhost:8032>. Stop it with Ctrl+C.
 Everything runs on your computer. The page only answers to your own browser, and the dataset is never
 sent or committed.
 
+## New here? Two minutes on the Start page
+
+The panel opens on **Start**, which needs no knowledge at all. You put a team together (some people, some AI judges), see how large a
+crowd the team is worth, and press "ask again" to watch how much luck is in a small poll. "Things to find out" gives you small missions.
+
+When you want to change the real study, go to the **Lab**. It opens in the **Simple** view with only the few switches that matter most. Below them a picture in five
+steps shows what the computer does with your setup: *duels, practice, team, vote, result*. It changes with every switch. "All settings"
+shows the rest.
+
 ## The pages
 
 | Page | What it is for |
 |---|---|
+| **Start** | The idea as a game. The polls are made up on your computer, but the judges are as good as in the real data. |
 | **Lab** | Change one thing and see the result: members, voting rule, baseline, where the weights are learned, which data. A trail shows the effect of every change. Pin a result to compare against it. |
 | **Sweep** | One setting over many values as a curve, for example the number of judges from 1 to 32. Optionally one curve per value of a second setting. |
 | **Experiments** | Studies that need more than one setup, for example all 20 committees side by side, or "What else could a judge tell us?". You can add your own. |
@@ -41,7 +51,7 @@ This is exploratory: the preregistered committee only uses votes.
 **One judge of today.** You can also switch on the two answers of Claude Opus 5.6 from the third study: which answer is better, and which
 gives more of what the person needs. Opus read only 1,500 of the 5,240 pairs, so the panel then grades on these pairs. For a fair comparison,
 the committee without Opus has to be graded on them too: switch on "Grade on the pairs that Claude Opus 5.6 read". The
-committee is then worth 135, not 139. The page "Experiments" shows the saved results of the second and the third study.
+committee is then worth 135, not 139. The page "Experiments" shows the saved results of studies 2 to 6 (their names start with "Saved").
 
 ## Preregistered or exploratory
 
@@ -78,8 +88,11 @@ extras.py        information besides the votes: GPT-4's checklist, layout, oppon
 experiments.py   sweeps, and what an experiment is
 studies.py       exploratory studies: why does the committee stop where it stops?
 theory.py        the formulas behind "What if"
+saved_studies.py  the results of studies 2 to 6 as experiments
 panel/server.py  answers the page's questions
-panel/static/    the page: plain JavaScript, no build step
+panel/polls.py   the made-up polls of the Start page
+panel/static/    the page: plain JavaScript, no build step. start.js is the game, story.js the five-step
+                 picture, art.js draws the people and the robots
 ```
 
 The engine gives the same numbers as the first, slower analysis (`analysis.py`). A test checks this for

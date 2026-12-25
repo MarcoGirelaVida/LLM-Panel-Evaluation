@@ -1,0 +1,108 @@
+{
+ "id": "20261225-011938-saved-listen-to-the-person-or-to-the-ai-",
+ "kind": "experiment",
+ "name": "Saved: listen to the person or to the AI agent?",
+ "created": "2026-12-25T01:19:38+00:00",
+ "note": "",
+ "starred": false,
+ "code": "6cba5f9+",
+ "setup": {
+  "members": "best",
+  "k": 32,
+  "voting": "ridge",
+  "penalty": 100.0,
+  "length": false,
+  "extras": [],
+  "baseline": "best single",
+  "learn_from": "other chatbots",
+  "min_pairs": 400,
+  "question_types": [],
+  "new_judge_pairs": false,
+  "leave_out": [],
+  "share": 100,
+  "noise": 0
+ },
+ "changes": [],
+ "experiment": "Saved: listen to the person or to the AI agent?",
+ "arguments": {},
+ "blocks": [
+  {
+   "type": "text",
+   "body": "The judge helps a little: +5.4%, 97.5% interval +1.9% to +9.0% per human answer. Whether it should listen to the person instead of the agent stays open: +1.6%, 97.5% interval -0.7% to +4.0%."
+  },
+  {
+   "type": "bars",
+   "title": "What 100 human answers are worth",
+   "rows": [
+    {
+     "label": "free numbers, such as the length",
+     "role": "plain",
+     "value": 100.02,
+     "low": 99.2,
+     "high": 100.85
+    },
+    {
+     "label": "judge reads the agent's report",
+     "role": "baseline",
+     "value": 103.78,
+     "low": 101.55000000000001,
+     "high": 106.05
+    },
+    {
+     "label": "judge reads the person's words",
+     "role": "committee",
+     "value": 105.49,
+     "low": 102.77000000000001,
+     "high": 108.28
+    },
+    {
+     "label": "judge reads both",
+     "role": "committee",
+     "value": 105.69,
+     "low": 102.81,
+     "high": 108.65
+    },
+    {
+     "label": "all three together",
+     "role": "committee",
+     "value": 106.28999999999999,
+     "low": 103.16000000000001,
+     "high": 109.53
+    }
+   ],
+   "axis": "what 100 human votes are worth",
+   "start": 100,
+   "reference": null,
+   "note": ""
+  },
+  {
+   "type": "text",
+   "body": "A mistake that we found and repaired. At first the judge had read too far: in 609 sessions it saw text that was written after the person had clicked yes or no. With this mistake the second comparison looked clear (+3.6%, 97.5% interval +1.0% to +6.3%). With the texts cut at the click it isn't. The first result stays in results/agents/first_cut."
+  },
+  {
+   "type": "bars",
+   "title": "Which agents are good? Agreement with other sessions of the same agents",
+   "rows": [
+    {
+     "label": "47 people per agent",
+     "role": "plain",
+     "value": 0.324,
+     "low": -0.0433,
+     "high": 0.6011
+    },
+    {
+     "label": "the judge, on the same sessions",
+     "role": "committee",
+     "value": 0.682,
+     "low": 0.5069,
+     "high": 0.828
+    }
+   ],
+   "axis": "correlation (1 = the same order)",
+   "start": 0.0,
+   "reference": null,
+   "note": "Looked up afterwards, not planned. The judge sorts the 32 agents better than 47 answers of people do, but its level is off: it is about 13 points stricter than people."
+  }
+ ],
+ "seconds": 0.0
+}

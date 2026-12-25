@@ -1,0 +1,111 @@
+\documentclass{article}
+
+% Third report of the AI-only pilot. It is not the group's submission.
+% Every number comes from ideas-numbers.tex, which scripts/write_report_numbers.py writes from results/.
+\PassOptionsToPackage{numbers, compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true]{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+\input{ideas-numbers}
+
+\title{Three More Ideas for Cheap Judges:\\ Small Gains, One Repaired Mistake}
+
+\author{%
+  Draft from an AI-only pilot\\
+  \normalfont Written by Claude Opus 5.6 for group 32, 25 December 2026.\\
+  \normalfont This is not the group's submission.
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+A committee of 32 language models makes 100 human votes worth \Chance. Can we get more out of judges without adding more of them? We test three ideas, each with a plan written
+before the comparison. (1)~Judges choose the pairs that people vote on: each vote is worth \Choose\% more. That is clear, but small. (2)~A judge of AI agents listens to the person instead of the
+agent's own report: we can't tell whether this helps. A first result looked clear, but only because the judge had read past the moment of the person's click. (3)~Judges give
+every chatbot a head start: the error is \Error{} times smaller, but the idea is known, and the strongest chatbot is hurt. We checked the literature properly only after the experiments. None of the three is worth a
+paper of its own. We end with the question that we would ask next.
+\end{abstract}
+
+\section{Judges choose the pairs}
+
+A teacher may check 100 of 1,000 exams that a machine has graded. It seems wasteful to check exams on which the machine is surely right. The same holds for votes: ask people more often about the
+pairs on which the judges are unsure, and count these votes less, so that the average stays fair. This is active inference \cite{zrnic2024active}.
+
+\textbf{Result.} If the committee chooses the pairs, 100 votes are worth \Chosen{} instead of \Chance. Each vote is worth \textbf{\Choose\% more} (97.5\% interval \ChooseLow{} to \ChooseHigh;
+Figure~\ref{fig:ideas}a). For the agents of the next section it is \ChooseAgents\% (\ChooseAgentsLow{} to \ChooseAgentsHigh).
+
+\textbf{Why so little?} Choosing helps if judges are very sure about some pairs and clueless about others. Our committee is neither. On \FairlySure\% of the pairs it is 80 to 90\% sure, and on only \VerySure\% it is
+more than 90\% sure. People's taste is too mixed for more. Suppose that the judges are worth $\tau$ with pairs drawn by chance, and that we use their votes in the best possible way. Then a choice makes them worth at most $\tau^2/(4b(1-b))$
+for a chatbot that wins a share $b$ of its pairs. This limit is only reached if the judges are always either certain or clueless (proof in \texttt{docs/AI/pilot/theory.md}). Others saw the same: papers report gains of 30\% and more, but for two plain averages choosing adds only 2\% and
+8\% to what the judge gives anyway \cite{gligoric2024unconfident}.
+
+\section{Whom should a judge listen to?}
+
+A person asks an AI agent to fix a spreadsheet. At the end the person clicks ``done'' or ``not done''. We want a judge to guess this click. It could read what the \emph{person} wrote, or the \emph{agent's} own report.
+Agents like to say that everything worked, so we expected the person's words to be better. The data are \Sessions{} sessions with 32 agents from Agent Arena \cite{arena2026agent}. People said yes in \Yes\% of them. Claude Opus 5.6 read each session in three versions,
+with a different reader for each.
+
+\textbf{Result.} The judge helps a little: each answer is worth \textbf{\Judge\% more} (97.5\% interval \JudgeLow{} to \JudgeHigh) than with free numbers such as the length of the session. Reading the person instead of the agent brings
+\textbf{\Person\%} (\PersonLow{} to \PersonHigh). \textbf{This is not clear.} With all three versions together, 100 answers are worth \AllThree. So a judge can't replace people here.
+
+\textbf{A mistake that we repaired.} At first we had cut each session at the last message of the task. But people often click earlier and write on. In 609 sessions the judge had read text that was written \emph{after} the click, such
+as ``please fix the chart''. With this mistake the comparison looked clear (\Leaking\%, \LeakingLow{} to \LeakingHigh; Figure~\ref{fig:ideas}b). A separate checking agent found it, and we read the 609 sessions again, cut at the click.
+Anybody who predicts the satisfaction of people from a conversation can make this mistake. The closest study that we found \cite{chen2025pulse} does not say where it cuts.
+
+\textbf{What the judge can do (exploratory).} It sorts the 32 agents. We compared its order with other sessions of the same agents. The correlation is \OrderJudge{} (95\% interval \OrderJudgeLow{} to \OrderJudgeHigh) for the judge and \OrderPeople{} (\OrderPeopleLow{} to
+\OrderPeopleHigh) for the 47 people per agent. But the judge is \Stricter{} points stricter than people, so its level is wrong for every agent.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/ideas.png}
+  \caption{\textbf{One small gain, one open question, one gamble.} (a)~Judges choose the pairs. (b)~The judge reads the person instead of the agent, before and after the repair (97.5\% intervals). (c)~A head start from the judges. In
+  (a) and (c), lines are 95\% intervals. Those in (c) are too short, because they rest on only 16 chatbots. ``32 judges'' is worth less in (c) than in (a), because (c) also counts that the judges have seen only a limited number of pairs.}
+  \label{fig:ideas}
+\end{figure}
+
+\section{A head start from the judges}
+
+So far, judges never decide anything: people's votes correct them completely. But if judges are usually only a few points off, we could start from their guess and let people's votes move it step by step.
+How far one vote may move it is learned from the other chatbots.
+
+\textbf{Result.} The error at 100 votes is \textbf{\Error{} times smaller} than for the committee without a head start (97.5\% interval \ErrorLow{} to \ErrorHigh). The 100 votes are worth \StartWorth, but whether this is more than ``twice the
+data'' is \textbf{not clear} (\Twice{} times 200, \TwiceLow{} to \TwiceHigh; Figure~\ref{fig:ideas}c).
+
+\textbf{The price.} A head start is right on average, not for every chatbot. The 95\% intervals contain the truth in \Inside\% of all polls, but for GPT-4 only in \InsideWorst\%. GPT-4 is the strongest chatbot, and the judges learned from weaker ones. So the method fails exactly for the
+chatbot that one would like to know most about.
+
+\textbf{Not new.} The same idea exists with better theory \cite{li2025shrinkage}, for a new chatbot without any vote \cite{zhou2026anchor}, and with honest intervals \cite{kargi2026conformal}. We would not have run this study if we had searched first.
+
+\section{What would be worth asking next}
+
+These papers assume that a judge is wrong about a new chatbot in the same way as about the old ones. The last two test it by leaving out chatbots at random. In real life the next chatbot is newer and stronger than all others, as GPT-4 was here. So we would ask:
+\emph{do old human votes still help when a new, stronger chatbot arrives?} Both answers are useful. If yes, a new chatbot needs few new votes. If no, every release needs its own. We found nobody who has tested this for chat with real votes in order of time, and the data are public:
+135{,}634 votes on 53 chatbots with their dates.
+
+\textbf{Limitations.} (1)~Readers saw many sessions in one go. (2)~The first reading of study~2 was seen before the second one, so the repair is not blind. The plan, the task and the script did not change. (3)~The sessions of the agents are in many languages, and 47 per agent are few.
+(4)~Studies~1 and~3 use the dataset of our first study again. (5)~Claude Opus planned the studies, was the judge in study~2, and wrote this text.
+
+\textbf{Code and data.} \url{https://github.com/MarcoGirelaVida/LLM-Panel-Evaluation}, branch \texttt{ai-pilot}. The plans, with dated corrections, are \texttt{docs/AI/pilot/plan-4.md} to \texttt{plan-6.md}, and the search is \texttt{literature.md} in the same
+folder. The judge's answers are in \texttt{results/}, without the texts of the sessions.
+
+\section*{Use of AI tools}
+
+Claude Opus 5.6 (Claude Code, paid subscription, in the cloud) did everything here: plans, code, readings, search, figure and text. Three other AI agents computed the studies again with their own code, without seeing our numbers. They got the same numbers and found the mistake
+in study~2 and several claims that were too strong. Most papers were read as automatic summaries of their full text, so check an exact number before you reuse it. Nobody in the group has checked this report yet.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

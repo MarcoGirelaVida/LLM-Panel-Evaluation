@@ -77,7 +77,12 @@ def best_saving(chance: Array) -> float:
 
 
 def limit(tau: float, win_rate: float) -> float:
-    """Judges worth τ with pairs drawn by chance are never worth more than this with a choice."""
+    """The most that judges can be worth with a choice, if they are worth τ by chance.
+
+    This holds if τ belongs to the best possible use of the judges' votes (docs/AI/pilot/theory.md,
+    Section 8) and if there are endlessly many pairs. For a learned score such as ridge, whose τ is
+    a bit too small, it is only a rough guide.
+    """
     return tau**2 / (4 * win_rate * (1 - win_rate))
 
 

@@ -58,3 +58,19 @@ would not say that the theorem behind "twice the data" is wrong. It would say wh
 ## Rules
 
 Nothing above changes after the first run on real votes. Everything is reported.
+
+## Corrections, 25 Dec 2026 (written after the results and a separate check)
+
+*Numbers marked with ° were computed by the separate checker only. That code is not in the repository.*
+
+The numbers were confirmed, but they carry less weight than we thought:
+
+- **Comparison 1** is clear: the error is 1.78 times smaller with a head start (97.5% interval: 1.26 to 2.51). **Comparison 2** is not: 100 votes are worth 1.10 times 200 (0.76 to 1.58).
+- With 16 chatbots the intervals are too short, above all if one chatbot is as special as GPT-4. With a more careful method comparison 1 stays clear.
+- For GPT-4 the head start *hurts*: its 100 votes are then worth only about half as much° as without any judge, and the 95% interval contains the truth in only 76% of the polls.
+- "Without GPT-4 it is 253" was looked up afterwards and is no evidence: one may not leave out the chatbot that doesn't fit.
+- "Judges alone" sounds free, but this guess learned from 4,300 to 4,800° human votes on the other chatbots.
+- A head start works without any AI, too. If it starts from the average of the other chatbots, 100 votes are worth 102°, and with the strength of the opponents and the length of the answers 117°. So most of the gain
+  does come from the judges.
+- **Not new.** PAS ([2502.14166](https://doi.org/10.48550/arXiv.2502.14166)), Conformal Elo ([2606.13221](https://doi.org/10.48550/arXiv.2606.13221)) and ANCHOR ([2609.19599](https://doi.org/10.48550/arXiv.2609.19599)) do this,
+  and do it better. We should have looked before we started. See [literature.md](literature.md).

@@ -48,9 +48,13 @@ more-questions-tasks = "python scripts/make_judge_tasks.py"
 more-questions = "python scripts/run_more_questions.py && python scripts/explore_more_questions.py"
 modern-judge-tasks = "python scripts/make_modern_judge_tasks.py"
 modern-judge = "python scripts/run_modern_judge.py && python scripts/explore_modern_judge.py"
+choose-pairs = "python scripts/run_choosing.py"
+agents-tasks = "python scripts/make_agent_tasks.py"
+agents = "python scripts/run_agents.py && python scripts/explore_round_four.py"
+head-start = "python scripts/run_head_start.py && python scripts/explore_head_start.py"
 robustness = "python scripts/run_robustness.py"
 repeat-runs = "python scripts/repeat_saved_runs.py"
-# Everything that the two draft reports read: their numbers, tables and figures.
+# Everything that the three draft reports read: their numbers, tables and figures.
 report-files = "python scripts/write_report_numbers.py && python scripts/draw_report_figures.py"
 
 [activation.env]

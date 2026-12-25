@@ -21,11 +21,12 @@ export function page(main, [part]) {
       ['Likeness', 'Correlation between the votes of two judges on the pairs of one chatbot. High likeness means that the second judge adds little.'],
     ].map(([a, b]) => [h('dt', {}, a), h('dd', {}, b)]))),
     card('pages', 'Pages', h('dl', {}, [
+      ['Start', 'The idea as a game: put a team together and ask the crowd again and again.'],
       ['Lab', 'One setup, its result, and the effect of every change you made.'], ['Sweep', 'One setting over many values, as a curve. Optionally one curve per value of a second setting.'],
       ['Experiments', 'Studies that need more than one setup. You can add your own.'], ['Runs', 'Everything saved. Compare, annotate, repeat, copy a log entry.'],
       ['Judges', 'Skill and likeness of each judge.'], ['Pairs', 'The questions and answers themselves.'], ['What if', 'A small model that shows what would be needed for twice the data.'],
     ].map(([a, b]) => [h('dt', {}, h('a', { href: `#/${a.toLowerCase().replace(' ', '')}` }, a)), h('dd', {}, b)]))),
-    card('keys', 'Keyboard', h('dl', {}, [[['Ctrl', 'Z'], 'undo'], [['Ctrl', 'Y'], 'redo'], [['P'], 'pin the current result (Lab)'], [['S'], 'save the run (Lab)'], [['R'], 'back to the preregistered setup (Lab)'], [['1'], 'to 8: go to a page'], [['?'], 'this guide']]
+    card('keys', 'Keyboard', h('dl', {}, [[['Ctrl', 'Z'], 'undo'], [['Ctrl', 'Y'], 'redo'], [['P'], 'pin the current result (Lab)'], [['S'], 'save the run (Lab)'], [['R'], 'back to the preregistered setup (Lab)'], [['1'], 'to 9: go to a page'], [['?'], 'this guide']]
       .map(([keys, what]) => [h('dt', {}, keys.map(k => [h('kbd', {}, k), ' '])), h('dd', {}, what)]))),
     card('rule', 'Add a voting rule', h('p', {}, 'Write a function in ', h('code', {}, 'src/judgecommittee/rules.py'), '. It gets the training votes and returns one weight per judge. Press “Reload code” at the bottom left, and it appears in the Lab, in sweeps and in the experiments.'),
       code(`@rule("squared", "Weights that grow with the square of a judge's skill.")

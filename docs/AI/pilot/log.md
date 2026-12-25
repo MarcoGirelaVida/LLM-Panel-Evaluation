@@ -215,3 +215,29 @@ most important one: "two questions" is more than needed, the second question alo
 **The largest doubt** is that Opus may know some of the votes from its training. `scripts/explore_modern_judge.py` looks for signs. It finds none that is clear, but it can't rule it out.
 
 **In the panel.** Opus can be switched on in the Lab. A test checks that the Lab gives exactly the numbers of study 3. All eight saved runs still give the same numbers.
+
+
+## 25 Dec 2026, night: studies 4 to 6, the literature, and a new front page for the panel
+
+Marco wrote at 01:13: "Continue (more hypothesis, experiments, you may use the other dataset, try something completely new... You decide, autonomous research)". Plans, results and
+corrections: `plan-4.md` to `plan-6.md`. Report: `report/pilot/ideas.pdf`.
+
+| | Study 4 | Study 5 | Study 6 |
+|---|---|---|---|
+| Idea | The judges choose the pairs for people | The judge reads the person instead of the AI agent | The judges give each chatbot a head start |
+| Data | Preference Dissection, and the agents of study 5 | 1,494 sessions of Agent Arena | Preference Dissection |
+| Main result | +2.3% per vote (1.5 to 3.1) | Not clear: +1.6% (−0.7 to 4.0) | Error 1.78 times smaller (1.26 to 2.51), but not clearly better than twice the data |
+
+**The largest mistake.** In study 5 each session was cut at the last message of the task. People often click earlier and write on, so in 609 sessions the judge had read what came after the click.
+The first result (+3.6%, 1.0 to 6.3) looked clear because of that. The checking agent found it. New readers read the 609 sessions again, cut at the click, with the same task text. The clear result was gone.
+Both versions are in `plan-5.md`.
+
+**Other corrections by the checkers.** The formula for the largest possible gain from choosing pairs was claimed for every way of using the judges. It only holds if their votes are used in the best way
+(`theory.md`, Section 8). The intervals of study 6 are too short, because they rest on 16 chatbots.
+
+**Literature too late.** At 01:56 Marco asked for what should have been done first: check that the work is new and that somebody would care. `literature.md` does this for all six studies. Study 6
+would not have been run. From now on the search comes before the plan.
+
+**The panel for beginners.** Marco also asked for a panel that somebody with almost no knowledge understands by playing with it. New: the Start page, a picture of the setup in five steps, and a simple view of the
+settings. A separate agent without any context then used the panel like a beginner. It understood the idea and listed twelve confusing places. Most are fixed. Left as they are: the
+judges' names, a short "–" while a result is being computed, and research words under "All settings".

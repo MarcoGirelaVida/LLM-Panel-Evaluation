@@ -284,7 +284,8 @@ def test_polls_for_the_start_page(panel):
     # Nobody helps: then the two kinds of polls are the same, and the judges say nothing.
     nobody = {"members": "chosen", "chosen": []}
     empty = panel.post("/api/polls", json=question | {"setup": nobody}).json()
-    assert empty["alone"] == empty["helped"] and empty["judges_say"] is None
+    assert empty["alone"] == empty["helped"]
+    assert empty["judges_say"] is None
     assert empty["worth"] == 1
     assert panel.post("/api/polls", json=question | {"people": 1}).status_code == 422
     assert panel.post("/api/polls", json=question | {"chatbot": "x"}).status_code == 422

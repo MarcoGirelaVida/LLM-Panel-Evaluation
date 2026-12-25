@@ -1,12 +1,15 @@
 """The exploratory studies, on made-up votes."""
 
+import json
 from dataclasses import replace
 
 import numpy as np
 import pytest
 
+from judgecommittee import saved_studies
 from judgecommittee.engine import Engine
 from judgecommittee.estimators import saving_factor
+from judgecommittee.experiments import EXPERIMENTS, Run
 from judgecommittee.panel.server import dataset_from, demo_table
 from judgecommittee.setup import PREREGISTERED
 from judgecommittee.simulate import JUDGE_NAMES
@@ -74,3 +77,15 @@ def test_one_expert_is_the_average_over_the_experts():
     ]
     exact = mtbench_variants(votes, judge, side)["one expert, all pairs kept"]
     assert exact == pytest.approx(np.mean(drawn), rel=0.01)
+
+
+@pytest.mark.parametrize("name", [n for n in EXPERIMENTS if n.startswith("Saved")])
+def test_saved_studies_can_be_shown(engine, name):
+    """The result files in results/ still hold everything that the panel shows."""
+    chosen = EXPERIMENTS[name]
+    assert chosen.function.__module__ == saved_studies.__name__
+    found = chosen.function(Run(engine, PREREGISTERED))
+    assert {"text", "bars"} <= {b["type"] for b in found}
+    json.dumps(found, allow_nan=False)
+    values = [r["value"] for b in found if b["type"] == "bars" for r in b["rows"]]
+    assert all(0 <= v < 400 for v in values)
